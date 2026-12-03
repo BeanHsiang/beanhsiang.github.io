@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+
+    <title>[译]基于模型的机器学习 - 7.5 利用推文本身 | Innovation with tech</title>
+    <meta property="og:title" content="[译]基于模型的机器学习 - 7.5 利用推文本身 - Innovation with tech">
+    <meta property="og:type" content="article">
+        
+    <meta property="article:published_time" content='2026-11-27T10:00:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2026-11-27T10:00:00&#43;08:00'>
+        
+    <meta name="Keywords" content="C#,.Net,Python,Nodejs,Java,Golang,博客,软件架构,云原生,机器学习,数据分析,RPA,自动化,技术管理">
+    <meta name="description" content="[译]基于模型的机器学习 - 7.5 利用推文本身">
+    <meta name="author" content="">
+    <meta property="og:url" content="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/">
+    <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <link rel="stylesheet" href='/css/normalize.css'>
+    <link rel="stylesheet" href='/css/style.css'>
+    <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    
+    
+    
+        <link href="https://cdn.bootcdn.net/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+    
+    
+    
+    
+</head>
+
+<body>
+    <header id="header" class="clearfix">
+    <div class="container">
+        <div class="col-group">
+            <div class="site-name ">
+                
+                    <a id="logo" href="https://beanhsiang.github.io/">
+                        Innovation with tech
+                    </a>
+                
+                <p class="description">一个技术老兵工作的点滴记录，专注、沟通、乐在分享!</p>
+            </div>
+            <div>
+                <nav id="nav-menu" class="clearfix">
+                    <a class="current" href="https://beanhsiang.github.io/">首页</a>
+                    
+                    <a  href="https://beanhsiang.github.io/tools/" title="工具">工具</a>
+                    
+                    <a  href="https://beanhsiang.github.io/archives/" title="归档">归档</a>
+                    
+                    <a  href="https://beanhsiang.github.io/about/" title="关于">关于</a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="body">
+        <div class="container">
+            <div class="col-group">
+
+                <div class="col-8" id="main">
+                    
+<div class="res-cons">
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">[译]基于模型的机器学习 - 7.5 利用推文本身</h1>
+        </header>
+        
+  <time datetime="2026-11-27T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月27日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        
+        <div class="post-meta">
+            <span id="busuanzi_container_page_pv">&nbsp;|
+                <span id="busuanzi_value_page_pv"></span> <span>阅读</span>
+            </span>
+        </div>
+        
+        
+        <div class="post-content">
+            <p>我们的社群<a href="/post/2025-04-21-mbml-introduction/">模型</a>很好地利用了众包工作者所提供的标签。但有一部分信息是我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>尚未利用的：推文本身。我们并不指望能构建一个可以准确标注推文的<a href="/post/2025-04-21-mbml-introduction/">模型</a>——如果我们能做到这一点，那就不需要人类众包工作者了！然而，我们可以构建一个能够较为准确地标注推文的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，尽管其准确度不及人类工作者。这样的<a href="/post/2025-04-21-mbml-introduction/">模型</a>之所以有用，是因为它可以对推文进行<strong>分诊</strong>（triage）——换句话说，判断一条推文是否可能与紧急情况有关，如果是，就把它以高优先级送去标注。</p>
+<p>为了预测每条推文的标签，我们可以构建一个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>。我们可以使用第 4 章中的那个，但我们转而使用一个更简单的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>，它基于以下假设：</p>
+<ul>
+<li>一条推文包含某个特定词语的概率，仅依赖于该推文的真实标签。</li>
+</ul>
+<p>为了对这个假设建模，我们需要一个变量来表示推文中一个被观测到的词语。为了表示一个词语，我们假设我们拥有一个包含所有想要表示的词语的<strong>词汇表</strong>（vocabulary）。然后，推文中的一个词语将被表示为这个词汇表中的一个索引——0 表示词汇表中的第一个词，1 表示第二个词，以此类推。我们将使用一个名为 <code>word</code> 的变量来表示每个词语，并把它放进一个跨越推文中所有词语的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内，同时也放进已有的推文<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内，因为每条推文中的词语各不相同。</p>
+<p>我们还需要一个变量 <code>probWords</code> 来容纳每个词语的概率。由于我们需要为每个可能的真实标签都准备一份词语概率，<code>probWords</code> 需要位于一个跨越标签的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内。图 7.20 展示了由此得到的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，它包含这两个变量，并把它们连接到 <code>trueLabel</code> 变量。这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>是一种<strong>朴素贝叶斯分类器</strong>（naive Bayes classifier），因为它假设每个词语的概率不依赖于推文中其他词语的存在与否。这对于词语来说不是一个特别好的假设，因为某些词语常常一起出现，例如出现在短语中。我们暂且先用它，稍后再讨论如何改进它。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/CrowdSourcing_WordsModel.png">
+            <img class="mx-auto" alt="图 7.20" src="/uploads/CrowdSourcing_WordsModel.png" />
+        </a>
+    </p>
+<p>图 7.20：一个关于每条推文中词语的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，其中一个词语被包含在推文中的概率仅依赖于该推文的真实标签。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/gold_label_19091773_rot.jpg">
+            <img class="mx-auto" alt="金标签很稀缺" src="/uploads/gold_label_19091773_rot.jpg" />
+        </a>
+    </p>
+<p><a href="/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/">金标签</a>很稀缺！</p>
+<p>一个重要的问题是：我们应该用什么数据来训练这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>？我们可以使用<a href="/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/">金标签</a>，但带金标签的推文相对较少。仅在带金标签的推文上训练我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>，就意味着忽略了绝大多数推文。但我们希望能够在所有推文上训练！</p>
+<p>我们的社群<a href="/post/2025-04-21-mbml-introduction/">模型</a>为所有推文（无论它们是否有金标签）都给出了推断标签。如果我们能使用来自这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>的推断标签，我们就可以在所有推文上训练我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>。为了实现这一点，我们可以把图 7.20 的词语<a href="/post/2025-04-21-mbml-introduction/">模型</a>嵌入到我们已有的社群<a href="/post/2025-04-21-mbml-introduction/">模型</a>之中，并在两者之间共享 <code>trueLabel</code> 变量——从而构成一个统一的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。由此得到的组合<a href="/post/2025-04-21-mbml-introduction/">模型</a>如图 7.21 所示。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/CrowdSourcing_BiasedWorkerCommunityWords.png">
+            <img class="mx-auto" alt="图 7.21" src="/uploads/CrowdSourcing_BiasedWorkerCommunityWords.png" />
+        </a>
+    </p>
+<p>图 7.21：我们的组合<a href="/post/2025-04-21-mbml-introduction/">模型</a>，它同时利用来自众包工作者判断的信息和来自推文中词语的信息来推断推文标签。</p>
+<h3 id="加入词语后的结果">加入词语后的结果</h3>
+<p>因为我们的组合<a href="/post/2025-04-21-mbml-introduction/">模型</a>可以使用推断标签进行训练，我们得以在训练集中全部 20,000 条推文上训练它。我们使用一个由训练集中出现至少 10 次的所有词语构成的词汇表，以确保每个词语都有合理数量的数据。为了看看我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>在分诊上的效果如何，我们随后把它应用到验证集上，但不提供任何工作者标签。与先前的<a href="/post/2025-04-21-mbml-introduction/">模型</a>不同，这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>可以在没有任何工作者标签的情况下，通过利用每条推文中的词语给出有意义的预测。由此得到的预测准确率为 66.5%。正如预期，这远低于我们利用工作者标签时所达到的 92.5% 准确率。尽管如此，它对于推文分诊可能仍然有用。为了探究它能有多大用处，让我们看看图 7.22 所示的<a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/">混淆矩阵</a>。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/CrowdSourcing_5MakingUseOfTheTweetsNaiveWordsAndCommunity%283%29_TrainingPercent__100-ValidationNoLabels-ConfusionMatrixPercentage.png">
+            <img class="mx-auto" alt="图 7.22" src="/uploads/CrowdSourcing_5MakingUseOfTheTweetsNaiveWordsAndCommunity%283%29_TrainingPercent__100-ValidationNoLabels-ConfusionMatrixPercentage.png" />
+        </a>
+    </p>
+<p>图 7.22：我们的纯词语<a href="/post/2025-04-21-mbml-introduction/">模型</a>的<a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/">混淆矩阵</a>。</p>
+<p><a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/">混淆矩阵</a>显示，我们的准确率对于不同类型的推文有所不同。例如，预测&quot;负面&quot;推文标签的准确率远高于&quot;中性&quot;推文。假设我们想紧急地检测出&quot;负面&quot;推文，就像在危机情境中检测紧急推文那样。如果我们优先处理那些被我们的词语<a href="/post/2025-04-21-mbml-introduction/">模型</a>推断为&quot;负面&quot;的推文，那么四次中有三次众包工作者会确认这个初步标注——这表明我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>可以提供一种相当有用的分诊形式。</p>
+<p>探究我们的词语<a href="/post/2025-04-21-mbml-introduction/">模型</a>是如何做出预测的，颇具启发性。一种做法是查看某个标签下 <code>probWords</code> 的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">后验分布</a>。具体而言，我们感兴趣的是那些在带某个特定标签的推文中，比在一般推文中更常见的词语。为了找到这类词语，我们可以计算每个词语在 <code>probLabel</code> 中的概率与它在整个数据集中的概率之比。表 7.5 展示了四个标签各自具有最高该比值的十个词语。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/CrowdSourcing_5MakingUseOfTheTweetsNaiveWordsAndCommunity%283%29_TrainingPercent__100-Training-TopTenWords.png">
+            <img class="mx-auto" alt="表 7.5" src="/uploads/CrowdSourcing_5MakingUseOfTheTweetsNaiveWordsAndCommunity%283%29_TrainingPercent__100-Training-TopTenWords.png" />
+        </a>
+    </p>
+<p>表 7.5：对于每个标签，在该标签的推文中相对于一般推文中概率最高的十个词语。</p>
+<p>表 7.5 中的词语讲述了一个引人入胜的故事。&ldquo;正面&quot;一列是个不错的起点——这里排名靠前的词都是带正面情绪的词，以及&quot;finally&rdquo;（终于），它暗示某种糟糕天气终于结束时的宽慰。但令人惊讶的是，关于天气&quot;hot&quot;（炎热）或&quot;sunny&quot;（晴朗）的词并未出现在这一列。事实上，&ldquo;hot&quot;反而出现在&quot;负面&quot;一列中，还伴随着许多脏话。有趣的是，&ldquo;负面&quot;一列还包含&quot;I&rdquo;（我），这表明人们抱怨天气时（&ldquo;I hate the rain&rdquo;，我讨厌下雨）可能倾向于使用比正面表达（&ldquo;What a lovely day today&rdquo;，今天真是美好的一天）更为个人化的语言。&ldquo;中性&quot;一列包含的是一条正式天气预报推文可能会出现的那类词，例如温度和风速——这正是你对一条关于天气的中性推文所期待的。最后，&ldquo;无关&quot;一列似乎识别出了那些在并非关于天气的推文中与天气词语搭配出现的词，例如&quot;Snow Patrol&rdquo;（雪地巡逻，一支摇滚乐队）或&quot;Snow White&rdquo;（白雪公主）。</p>
+<p>这张表帮助我们理解词语<a href="/post/2025-04-21-mbml-introduction/">模型</a>是如何做出预测的，也提示了它可能会犯哪些错误。例如，一条关于&quot;hot dog&rdquo;（热狗）的无关推文，很可能会导致我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>给出错误的&quot;负面&quot;预测。一个有趣的练习是思考如何修改假设 7.5 来应对这类错误。例如，我们可以考虑关于词语共现概率的假设，比如以推文真实标签为条件时&quot;hot&quot;和&quot;dog&quot;一起出现的概率。</p>
+<h3 id="收尾">收尾</h3>
+<p>在本章中，我们开发了一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>，它可以通过把众包工作者分配到由相似工作者组成的社群中，来学习工作者的偏见。这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>随后可以适当地校正工作者偏见，从而给出高准确率的标签。在标注推文的场景中，<a href="/post/2025-04-21-mbml-introduction/">模型</a>还可以利用推文中的词语来执行分诊，以便优先标注最重要的消息。重要的是，一路走来我们了解到：更灵活的<a href="/post/2025-04-21-mbml-introduction/">模型</a>未必是更好的<a href="/post/2025-04-21-mbml-introduction/">模型</a>！</p>
+<p>这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>有若干可以进一步改进的方式。例如，<a href="/post/2025-04-21-mbml-introduction/">模型</a>可以扩展为推断每条推文的标注难度，有点像我们在第 2 章为测验题目所做的那样。它还可以纳入其他种类的信息，例如标注者产出一个标签所花的时长。尽管如此，这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>已经颇具竞争力：Venanzi 等人 [2012] 使用了这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>的一个版本，参加了本章开头所描述的 CrowdScale Shared Task Challenge。由于该<a href="/post/2025-04-21-mbml-introduction/">模型</a>能够把来自众包工作者的标签与来自推文词语的信息结合起来，他们得以在这项挑战中并列第一名。更妙的是，Simpson 等人 [2015] 将这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>的多个变体与若干众包模型作了比较，发现带词语的<a href="/post/2025-04-21-mbml-introduction/">模型</a>在两个不同的、具有挑战性的数据集上是最准确的。因此，在当时，本章开发的<a href="/post/2025-04-21-mbml-introduction/">模型</a>确实是处理众包标签的一个具有竞争力的解决方案。</p>
+<p>更令人兴奋的是，Ramchurn 等人 [2015] 对这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>的一个扩展，实际被用于分析菲律宾环境灾害期间收到的紧急推文实时流——这是基于模型的机器学习的一次极佳应用！</p>
+<h4 id="概念回顾">概念回顾</h4>
+<p><strong>朴素贝叶斯分类器</strong>（naive Bayes classifier）：一种分类<a href="/post/2025-04-21-mbml-introduction/">模型</a>，它以标签变量作为父变量，并为每个特征值设置各自独立的子变量。这些分类器之所以&quot;朴素&quot;，是因为它们做出了这样的假设：在给定标签的条件下，每个特征值都相互独立——这通常是一个糟糕的假设，因为特征值之间往往相互关联。</p>
+<h4 id="参考文献">参考文献</h4>
+<p>[Venanzi et al., 2012] Venanzi, M., Guiver, J., Kazai, G., and Kohli, P. (2012). Bayesian Combination of Crowd-Based Tweet Sentiment Analysis Judgments. In Crowdscale Shared Task Challenge.</p>
+<p>[Simpson et al., 2015] Simpson, E., Venanzi, M., Reece, S., Kohli, P., Guiver, J., Roberts, S., and Jennings, N. R. (2015). Language understanding in the wild: Combining crowdsourcing and machine learning. In 24th International World Wide Web Conference (WWW 2015), pages 992–1002.</p>
+<p>[Ramchurn et al., 2015] Ramchurn, S., Dong Huynh, T., Ikuno, Y., Flann, J., Wu, F., Moreau, L., R. Jennings, N., Fischer, J., Jiang, W., Rodden, T., Simpson, E., Reece, S., and Roberts, S. (2015). HAC-ER: A disaster response system based on human-agent collectives. Journal of Artificial Intelligence Research, 1:533–541.</p>
+<hr>
+<p>下一章：<a href="/post/2026-12-02-mbml-modelanalysis">如何解读模型</a></p>
+
+        </div>
+
+        
+<div class="post-archive">
+    <ul class="post-copyright">
+        <li><strong>本文作者：</strong><a rel="author" href="https://beanhsiang.github.io/">BeanHsiang</a></li>
+        <li style="word-break:break-all"><strong>本文链接：</strong><a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/">https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/</a></li>
+        <li><strong>版权声明：</strong>本作品采用<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议</a>. 进行许可，非商业转载请注明出处（作者，原文链接），商业转载请联系作者获得授权。</li>
+    </ul>
+</div>
+<br/>
+
+
+
+        
+
+<div class="post-archive">
+    <h2>相关文章</h2>
+    <ul class="listing">
+        
+        <li><a href="/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/">[译]基于模型的机器学习 - 7.4 工作者社群</a></li>
+        
+        <li><a href="/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a></li>
+        
+        <li><a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/">[译]基于模型的机器学习 - 7.2 试用工作者模型</a></li>
+        
+        <li><a href="/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/">[译]基于模型的机器学习 - 7.1 众包工作者模型</a></li>
+        
+        <li><a href="/post/2026-11-02-mbml-crowdsourcing/">[译]基于模型的机器学习 - 7 众包的力量</a></li>
+        
+    </ul>
+</div>
+
+
+        <div class="post-meta meta-tags">
+            
+            <ul class="clearfix">
+                
+                <li><a href='/tags/Model-Based' target="_blank">Model-Based</a></li>
+                
+                <li><a href='/tags/Machine-Learning' target="_blank">Machine Learning</a></li>
+                
+            </ul>
+            
+        </div>
+    </article>
+    
+    
+
+    
+    
+    <div class="post bg-white">
+      <script src="https://utteranc.es/client.js"
+            repo= "BeanHsiang/Greedy"
+            issue-term="pathname"
+            theme="github-light"
+            crossorigin="anonymous"
+            async>
+      </script>
+    </div>
+    
+    
+    
+
+</div>
+
+                    <footer id="footer">
+    <div>
+        &copy; 2026 <a href="https://beanhsiang.github.io/">Innovation with tech By BeanHsiang</a>
+        
+    </div>
+    <br />
+    <div>
+        <div class="github-badge">
+            <a href="https://gohugo.io/" target="_black" rel="nofollow"><span class="badge-subject">Powered by</span><span class="badge-value bg-blue">Hugo</span></a>
+        </div>
+        <div class="github-badge">
+            <a href="https://github.com/flysnow-org/maupassant-hugo" target="_black"><span class="badge-subject">Theme</span><span class="badge-value bg-yellowgreen">Maupassant</span></a>
+        </div>
+    </div>
+</footer>
+
+
+    
+    
+    <script type="text/javascript">
+        window.MathJax = {
+            tex2jax: {
+                inlineMath: [['$', '$']],
+                processEscapes: true
+                },
+            TeX: {
+                extensions: ["color.js"]
+                }
+            };
+    </script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script><script src="//cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
+
+<style type="text/css">
+div.highlight {
+    position: relative;
+    margin: 1em 0px;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0 5px;
+    font: inherit;
+    user-select: none;
+    cursor: pointer;
+    border: 0;
+    --radius: 8px;
+}
+
+div.highlight:hover .copy-code,pre:hover .copy-code {
+    display: block;
+}
+
+</style>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+    <script type="text/javascript" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+
+
+
+
+                </div>
+
+                <div id="secondary">
+    <section class="widget">
+        <form id="search" action='https://beanhsiang.github.io/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
+      
+      <input type="text" name="q" maxlength="20" placeholder="Search">
+      <input type="hidden" name="sitesearch" value="https://beanhsiang.github.io/">
+      <button type="submit" class="submit icon-search"></button>
+</form>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title">最近文章</h3>
+<ul class="widget-list">
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" title="用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程" target="_blank">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/" title="[译]基于模型的机器学习 - 7.1 众包工作者模型" target="_blank">[译]基于模型的机器学习 - 7.1 众包工作者模型</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/" title="微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验" target="_blank">微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
+    </li>
+    
+</ul>
+    </section>
+
+    
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
+<ul class="widget-list">
+    
+    <li><a href="https://beanhsiang.github.io/categories/AI-Agent/">AI Agent (3)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Azure-AI/">Azure AI (39)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/FireUG/">FireUG (7)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/GitHub-Copilot/">GitHub Copilot (4)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (53)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
+    
+</ul>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/tags/'>标签</a></h3>
+<div class="tagcloud">
+    
+    <a href="https://beanhsiang.github.io/tags/.NET/">.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/A2A/">A2A</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agent/">Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agentic-AI/">Agentic AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agent/">AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agents/">AI Agents</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AutoGen/">AutoGen</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI/">Azure AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Agent/">Azure AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Search/">Azure AI Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Machine-Learning/">Azure Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-OpenAI/">Azure OpenAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Speech/">Azure Speech</a>
+    
+    <a href="https://beanhsiang.github.io/tags/CSnakes/">CSnakes</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Edge-AI/">Edge AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Evaluation/">Evaluation</a>
+    
+    <a href="https://beanhsiang.github.io/tags/FireUG/">FireUG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Gemini/">Gemini</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GitHub-Copilot/">GitHub Copilot</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Governance/">Governance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o/">GPT-4o</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o-Realtime-Preview/">GPT-4o Realtime Preview</a>
+    
+    <a href="https://beanhsiang.github.io/tags/HydraFusion/">HydraFusion</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Machine-Learning/">Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Magentic-One/">Magentic-One</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MarkItDown/">MarkItDown</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MCP/">MCP</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+    
+    <a href="https://beanhsiang.github.io/tags/ML.NET/">ML.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MLX/">MLX</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Context-Protocol/">Model Context Protocol</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Based/">Model-Based</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Multi-Agent/">Multi-Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Olive/">Olive</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Performance/">Performance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-3/">Phi-3</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-4/">Phi-4</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Prompt-Engineering/">Prompt Engineering</a>
+    
+    <a href="https://beanhsiang.github.io/tags/PydanticAI/">PydanticAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/q-learning/">Q-Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAFT/">RAFT</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAG/">RAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Real-Time-API/">Real-Time API</a>
+    
+    <a href="https://beanhsiang.github.io/tags/reinforcement-learning/">Reinforcement Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Kernel/">Semantic Kernel</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Ranking/">Semantic Ranking</a>
+    
+    <a href="https://beanhsiang.github.io/tags/SLM/">SLM</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Speech-Recognition/">Speech Recognition</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Transcribe/">Transcribe</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Vector-Search/">Vector Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VoiceRAG/">VoiceRAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VS-Code/">VS Code</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VSCode/">VSCode</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Websocket/">Websocket</a>
+    
+    <a href="https://beanhsiang.github.io/tags/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际</a>
+    
+</div>
+    </section>
+
+    
+<section class="widget">
+    <h3 class="widget-title">友情链接</h3>
+    <ul class="widget-list">
+        
+        <li>
+            <a target="_blank" href="https://fireusergroup.com/" title="FireUG">FireUG 技术社区</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://space.bilibili.com/545713776" title="FireUG 技术社区 - B 站">FireUG 技术社区 - B 站</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://www.douyin.com/user/MS4wLjABAAAAYGG_Q3--hpBKc7rq2h-slFNFObDCmrxYc8OF2tl_mV4" title="火油鸡">火油鸡</a>
+        </li>
+        
+    </ul>
+</section>
+
+
+    <section class="widget">
+        <h3 class="widget-title">其它</h3>
+        <ul class="widget-list">
+            <li><a href="https://beanhsiang.github.io/index.xml">文章 RSS</a></li>
+        </ul>
+    </section>
+</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

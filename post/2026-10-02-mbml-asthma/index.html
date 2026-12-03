@@ -101,21 +101,21 @@
         
         
         <div class="post-content">
-            <p>在全球范围内，每年约有 450,000 人死于哮喘。如果我们能够更好地理解是什么导致人们患上哮喘，这将对哮喘的检测、诊断和治疗产生巨大的积极影响。<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>能否帮助我们获得这种更深入的理解呢？</p>
+            <p>在全球范围内，每年约有 450,000 人死于哮喘。如果我们能够更好地理解是什么导致人们患上哮喘，这将对哮喘的检测、诊断和治疗产生巨大的积极影响。<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>能否帮助我们获得这种更深入的理解呢？</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/shutterstock_4721032_small.jpg">
             <img class="mx-auto" alt="哮喘" src="/uploads/shutterstock_4721032_small.jpg" />
         </a>
     </p>
-<p>哮喘是一种非常常见的疾病，在英国约有 5% 的人受其影响 [Anderson et al., 2007]，在美国这一比例约为 7% [Fanta, 2009]。对于患者而言，哮喘可能造成<a href="https://www.who.int/en/news-room/fact-sheets/detail/asthma">极其严重的后果</a>。发展成哮喘的一个已知风险<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>是这个人是否患有过敏，但过敏与哮喘之间的关系尚未被充分理解。若能加深对这一关系的理解，就有可能实现对那类可能导致住院乃至更糟后果的严重哮喘的早期检测。</p>
+<p>哮喘是一种非常常见的疾病，在英国约有 5% 的人受其影响 [Anderson et al., 2007]，在美国这一比例约为 7% [Fanta, 2009]。对于患者而言，哮喘可能造成<a href="https://www.who.int/en/news-room/fact-sheets/detail/asthma">极其严重的后果</a>。发展成哮喘的一个已知风险<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子</a>是这个人是否患有过敏，但过敏与哮喘之间的关系尚未被充分理解。若能加深对这一关系的理解，就有可能实现对那类可能导致住院乃至更糟后果的严重哮喘的早期检测。</p>
 <p><a href="http://www.maas.org.uk/">曼彻斯特哮喘与过敏研究</a>（Manchester Asthma and Allergy Study，MAAS）是一项旨在帮助理解儿童哮喘和过敏成因的研究 [Custovic et al., 2002]。具体而言，该研究的目标是理解为什么有些患有过敏的儿童会发展成哮喘，而另一些却不会。MAAS 是一项出生队列研究——换句话说，参与者是在出生时被招募进入研究的——共包含约 1,000 人。该研究始于 1995 年，并持续至今，不断收集有关研究参与者的最新数据，如今这些参与者已是青年人。可以想见，这些参与者及其家庭为此付出了巨大的奉献与投入——我们和研究团队都对他们心怀由衷的感激！</p>
-<p>在本章中，我们将探讨如何把<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>应用于该研究所收集的数据，从而对儿童过敏的发生进行<a href="/post/2025-04-21-mbml-introduction">建模</a>，并观察它与哮喘发展之间的关系。这类机器学习应用与我们在前几章中考察过的应用不同，因为我们把提升理解本身当作项目的首要目标，而不是在不理解缘由的情况下去预测谁会患上哮喘。值得对这两个形成对照的目标稍作详细说明：</p>
+<p>在本章中，我们将探讨如何把<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>应用于该研究所收集的数据，从而对儿童过敏的发生进行<a href="/post/2025-04-21-mbml-introduction/">建模</a>，并观察它与哮喘发展之间的关系。这类机器学习应用与我们在前几章中考察过的应用不同，因为我们把提升理解本身当作项目的首要目标，而不是在不理解缘由的情况下去预测谁会患上哮喘。值得对这两个形成对照的目标稍作详细说明：</p>
 <ul>
 <li>预测性机器学习——目标是做出预测，而不要求对这些预测给出解释。这类目标在构建那些不需要解释的自动化系统时很常见。</li>
-<li>解释性机器学习——目标是解释或理解数据中的模式。这类目标在开展科学或医学研究时很常见，因为其中有一位希望理解数据背后成因过程的人参与其中（human in the <a href="/post/2026-06-16-mbml-learning-skills_loopiness">loop</a>）。</li>
+<li>解释性机器学习——目标是解释或理解数据中的模式。这类目标在开展科学或医学研究时很常见，因为其中有一位希望理解数据背后成因过程的人参与其中（human in the <a href="/post/2026-06-16-mbml-learning-skills_loopiness/">loop</a>）。</li>
 </ul>
 <p>在某个具体的机器学习项目中，往往同时包含这两种目标的成分。例如，在做预测时，为这些预测提供一些解释可能会很有用。而即便首要目标是提升理解，正如本哮喘项目这样，把这种理解应用于做出预测也可能是有价值的，比如预测某个孩子是否会患上哮喘。</p>
-<p>本章中开发的<a href="/post/2025-04-21-mbml-introduction">模型</a>是与 MAAS 团队合作的成果之一，特别是与 Adnan Custovic 教授和 Angela Simpson 教授的合作，具体描述见 Simpson et al. [2010] 和 Lazic et al. [2013]。</p>
+<p>本章中开发的<a href="/post/2025-04-21-mbml-introduction/">模型</a>是与 MAAS 团队合作的成果之一，特别是与 Adnan Custovic 教授和 Angela Simpson 教授的合作，具体描述见 Simpson et al. [2010] 和 Lazic et al. [2013]。</p>
 <p>你可以使用<a href="https://github.com/dotnet/mbmlbook/tree/main/src/6.%20Understanding%20Asthma">配套源代码</a> [Diethe et al., 2019] 复现本章中的结果。由于我们无法分发本工作中所使用的真实医疗数据，我们提供了一个能给出与真实数据相似结果的合成数据集。</p>
 <h4 id="参考文献">参考文献</h4>
 <p>[Anderson et al., 2007] Anderson, H. R., Gupta, R., Strachan, D. P., and Limb, E. S. (2007). 50 years of asthma: UK trends from 1955 to 2004. Thorax, 62(1):85–90.</p>
@@ -123,9 +123,9 @@
 <p>[Custovic et al., 2002] Custovic, A., Simpson, B. M., Murray, C. S., Lowe, L., and Woodcock, A. (2002). The national asthma campaign manchester asthma and allergy study. Pediatric Allergy and Immunology, 13:32–37.</p>
 <p>[Simpson et al., 2010] Simpson, A., Tan, V., Winn, J., Svensen, M., Bishop, C., Heckerman, D., Buchan, I., and Custovic, A. (2010). Beyond atopy: Multiple patterns of sensitization in relation to asthma in a birth cohort study. American Journal of Respiratory and Critical Care Medicine, 181:1200–1206.</p>
 <p>[Lazic et al., 2013] Lazic, N., Roberts, G., Custovic, A., Belgrave, D., Christopher Bishop, J. W., Curtin, J., Arshad, S. H., and Simpson, A. (2013). Multiple atopy phenotypes and their associations with asthma: Similar findings from two birth cohorts. Allergy, 68, No. 6:764–770.</p>
-<p>[Diethe et al., 2019] Diethe, T., Guiver, J., Zaykov, Y., Kats, D., Novikov, A., and Winn, J. (2019). <a href="/post/2025-04-21-mbml-introduction">Model-Based Machine Learning</a> book, accompanying source code. <a href="https://github.com/dotnet/mbmlbook">https://github.com/dotnet/mbmlbook</a>.</p>
+<p>[Diethe et al., 2019] Diethe, T., Guiver, J., Zaykov, Y., Kats, D., Novikov, A., and Winn, J. (2019). <a href="/post/2025-04-21-mbml-introduction/">Model-Based Machine Learning</a> book, accompanying source code. <a href="https://github.com/dotnet/mbmlbook">https://github.com/dotnet/mbmlbook</a>.</p>
 <hr>
-<p>下一节：<a href="/post/2026-10-07-mbml-asthma_a_model_of_allergies">过敏模型</a></p>
+<p>下一节：<a href="/post/2026-10-07-mbml-asthma_a_model_of_allergies/">过敏模型</a></p>
 
         </div>
 
@@ -326,6 +326,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -347,22 +363,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -388,7 +388,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

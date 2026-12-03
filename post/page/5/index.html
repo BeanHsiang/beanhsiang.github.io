@@ -75,6 +75,139 @@
     <article class="post">
         <header>
             <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-08-25-enabling-a2a-endpoint-and-agent-card-for-a-hosted-agent/" title="为 Foundry 托管代理开启 A2A 端点和 Agent Card" target="_blank">为 Foundry 托管代理开启 A2A 端点和 Agent Card</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-08-25T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年8月25日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>最近在给 Foundry 上的托管代理配置对外能力时，碰到了一个绕不开的问题：怎么让别的 agent 框架也能发现我这个代理、跟它对话。翻了一圈 Microsoft Foundry 的文档，发现官方已经把 Agent-to-Agent（A2A）协议接进了托管代理里，跨框架、跨技术栈的代理之间能直接打通。原文在这儿：<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/enabling-a2a-endpoint-and-agent-card-for-a-hosted-agent/4546979?WT.mc_id=AI-MVP-5003172">Enabling A2A endpoint and Agent Card for a Hosted Agent</a>（原文作者 srisatyakrishna5，发布于 2026 年 8 月 24 日）。我把自己跑通的过程和踩的坑整理了一下。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-25-enabling-a2a-endpoint-and-agent-card-for-a-hosted-agent/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-08-21-mbml-emailclassifier_designing_a_feature_set/" title="[译]基于模型的机器学习 - 4.4 设计特征集" target="_blank">[译]基于模型的机器学习 - 4.4 设计特征集</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-08-21T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年8月21日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>要使用我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>，我们需要设计<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>来变换数据，使其尽可能贴近地符合<a href="/post/2025-04-21-mbml-introduction/">模型</a>中内置的假设（<a href="/post/2026-08-16-mbml-emailclassifier_modelling_multiple_features/">表 4.3</a>）。例如，为满足<a href="/post/2026-08-16-mbml-emailclassifier_modelling_multiple_features/">假设 4.7</a>（即<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>包含与用户行为相关的所有信息），我们需要确保我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>包含所有与预测回复相关的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>。由于一封邮件几乎任何部分都可能有助于做出这样的预测，这意味着我们将不得不在<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>中编码邮件的几乎所有方面。这将包括谁发送了邮件、收件人栏和抄送栏上的收件人、邮件的主题以及邮件的正文，还有关于该邮件所属会话的信息。</p>
+<p>在设计一个新<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>时，我们需要确保：</p>
+<ul>
+<li>该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>捕捉到数据中某个有信息量的方面；</li>
+<li>该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的输出具有适合输入到<a href="/post/2025-04-21-mbml-introduction/">模型</a>的正确形式；</li>
+<li>该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>提供了关于标签的新信息，超出了既有<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>所提供的信息。</li>
+</ul>
+<p>在本节中，我们将展示如何为我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>设计若干新<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>，同时确保它们满足上述前两条标准。在下一节中，我们将展示如何通过在有和没有某些<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的情况下评估系统，来检查第三条标准。</p>
+<h3 id="具有多个状态的特征">具有多个状态的特征</h3>
+<p>到目前为止，我们用一个 ToLine <a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>来表示用户出现在邮件中的位置。这个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>只有两个状态：用户要么在收件人栏中，要么不在。因此这个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>忽略了用户是否在抄送栏中，尽管我们可能预期用户在出现在抄送栏中时比完全不出现时更有可能回复邮件。这个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>还忽略了用户在收件人/抄送栏上的位置。如果用户排在收件人栏的第一位，我们可能预期他比排在一长串收件人末尾时更有可能回复。我们可以用我们的数据集来检验这些直觉，方法是找出在若干情形下所有训练/验证邮件中实际被回复的比例：当用户在收件人栏中排第一、第二或第二之后时，当用户在抄送栏中排第一或其他位置时，以及当用户既不在收件人栏也不在抄送栏时（例如，如果他通过邮件列表收到邮件）。</p>
+<p>图 4.8 绘制了这些比例，显示回复<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>确实会根据适用于哪种情形而有很大变化。这幅图表明，一个能够区分这些情形的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>确实会捕捉到数据中有信息量的方面（即我们上面的第一条标准）。在评估回复比例（例如图 4.8 中的那些）时，重要的是要考虑该比例是从多少封邮件计算得来的，因为从少量邮件计算出的比例不会很准确。为检查这一点，在图 4.8 中我们在每个条形标签下方的括号中显示了邮件数量，表明每个情形都有足够的邮件来准确计算比例，因此我们可以信赖所计算的值。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-21-mbml-emailclassifier_designing_a_feature_set/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-08-16-mbml-emailclassifier_modelling_multiple_features/" title="[译]基于模型的机器学习 - 4.3 建模多个特征" target="_blank">[译]基于模型的机器学习 - 4.3 建模多个特征</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-08-16T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年8月16日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>仅用一个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>时，我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>在预测回复方面并不太准确，因此我们现在将扩展它以处理多个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>。我们可以通过改变<a href="/post/2025-04-21-mbml-introduction/">模型</a>、使多个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>对一封邮件的 <code>score</code> 都有贡献来做到这一点。我们只需决定如何做，这涉及做出一个额外的假设：</p>
+<ul>
+<li>某个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>值的某个特定变化，无论其他<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的值是多少，都会引起相同的 <code>score</code> 变化。</li>
+</ul>
+<p>让我们考虑把这个假设应用于 ToLine <a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>，并考虑把它从 0.0 改为 1.0。这个假设是说，无论其他<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>值是多少，由这个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>值变化所导致的 <code>score</code> 变化总是相同的。这个假设可以在<a href="/post/2025-04-21-mbml-introduction/">模型</a>中这样编码：确保 ToLine <a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>对 <code>score</code> 的贡献总是被加到所有其他<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的贡献之上。由于同样的论证对其他每个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>也成立，这个假设意味着一封邮件的 <code>score</code> 必须是各个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>各自 <code>score</code> 贡献之和。</p>
+<p>因此，在我们的多<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>（图 4.5）中，我们有一个 <code>featureScore</code> 数组，用于保存每封邮件中每个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的 <code>score</code> 贡献。随后我们可以使用一个确定性求和<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子</a>把这些贡献加在一起，得到总 <code>score</code>。由于我们仍希望<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">假设 4.3</a> 对每个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>成立，一个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的 <code>featureScore</code> 可以像之前一样定义为 <code>featureValue</code> 与该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>权重之积。注意，我们添加了一个跨越各<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的新<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板</a>，其中包含该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的权重、<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>值和<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>分数。值和分数也在各邮件<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板</a>内，因为它们逐邮件变化，而权重在外面，因为它在所有邮件间共享。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-16-mbml-emailclassifier_modelling_multiple_features/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-08-11-securing-azure-openai-with-private-endpoints-building-a-zero-trust-ai-architecture/" title="用私有终结点加固 Azure OpenAI：搭建一套零信任 AI 架构" target="_blank">用私有终结点加固 Azure OpenAI：搭建一套零信任 AI 架构</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-08-11T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年8月11日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/20260811114911-174cf0155116462dae1b430ccd25ebae.png">
+            <img class="mx-auto" alt="Secure Azure OpenAI Zero Trust Architecture Lab" src="/uploads/20260811114911-174cf0155116462dae1b430ccd25ebae.png" />
+        </a>
+    </p>
+<p>企业里用 Azure OpenAI 的场景越来越多——内部知识库、自动化流程、客服助手、安全运营，几乎每个团队都想接进去用。但真正让AmalUBasnayake 停下来想一想的是这个问题：怎么让应用安全地访问 AI 服务，同时把不必要的网络暴露降到最低，还能保护好身份、凭据和敏感数据？</p>
+<p>如果 AI 处理的是公司内部数据、敏感系统或者受保护的资源，这个问题就不只是&quot;锦上添花&quot;了。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-11-securing-azure-openai-with-private-endpoints-building-a-zero-trust-ai-architecture/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
                 <a href="https://beanhsiang.github.io/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/" title="[译]基于模型的机器学习 - 4.2 一个用于分类的模型" target="_blank">[译]基于模型的机器学习 - 4.2 一个用于分类的模型</a>
             </h1>
         </header>
@@ -93,14 +226,14 @@
 
 
         <div class="post-content">
-            <p>为一个数据项预测标签（例如“回复”或“不回复”）的问题称为<strong>分类</strong>（classification）。执行<strong>分类</strong>的系统被称为<strong>分类器</strong>（classifier），它们大概是当今使用最广泛的机器学习<a href="/post/2025-04-21-mbml-introduction">算法</a>。可用的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>有许多种，而对某个特定的预测任务，有些会比另一些效果更好。解决<strong>分类</strong>问题的一种常见做法是尝试几种不同的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>，看看哪一种效果最好。这种做法忽略了<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>在相同数据上做出不同预测的根本原因：每个<a href="/post/2025-04-21-mbml-introduction">算法</a>都隐含地对数据做出了不同的假设。遗憾的是，这些假设被隐藏在每个<a href="/post/2025-04-21-mbml-introduction">算法</a>的内部。</p>
-<p>你可能会惊讶地得知，许多<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>都可以被解释为在某个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">概率模型</a>中进行<a href="/post/2026-06-16-mbml-learning-skills_loopiness">近似推断</a>。因此，与其运行一个<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>，我们不如构建相应的<a href="/post/2025-04-21-mbml-introduction">模型</a>，并使用一个<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>来做<strong>分类</strong>。我们为什么要这样做，而不直接使用<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">算法</a>呢？因为一种<a href="/post/2025-04-21-mbml-introduction">基于模型</a>的<strong>分类</strong>方法给我们带来若干好处：</p>
+            <p>为一个数据项预测标签（例如“回复”或“不回复”）的问题称为<strong>分类</strong>（classification）。执行<strong>分类</strong>的系统被称为<strong>分类器</strong>（classifier），它们大概是当今使用最广泛的机器学习<a href="/post/2025-04-21-mbml-introduction/">算法</a>。可用的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>有许多种，而对某个特定的预测任务，有些会比另一些效果更好。解决<strong>分类</strong>问题的一种常见做法是尝试几种不同的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>，看看哪一种效果最好。这种做法忽略了<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>在相同数据上做出不同预测的根本原因：每个<a href="/post/2025-04-21-mbml-introduction/">算法</a>都隐含地对数据做出了不同的假设。遗憾的是，这些假设被隐藏在每个<a href="/post/2025-04-21-mbml-introduction/">算法</a>的内部。</p>
+<p>你可能会惊讶地得知，许多<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>都可以被解释为在某个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">概率模型</a>中进行<a href="/post/2026-06-16-mbml-learning-skills_loopiness/">近似推断</a>。因此，与其运行一个<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>，我们不如构建相应的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，并使用一个<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>来做<strong>分类</strong>。我们为什么要这样做，而不直接使用<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">算法</a>呢？因为一种<a href="/post/2025-04-21-mbml-introduction/">基于模型</a>的<strong>分类</strong>方法给我们带来若干好处：</p>
 <ul>
 <li><strong>分类器</strong>中的假设被显式化。这有助于我们理解<strong>分类器</strong>在做什么，从而让我们可以改进使用它的方式以获得更好的预测准确率。</li>
-<li>我们可以修改<a href="/post/2025-04-21-mbml-introduction">模型</a>来提升其准确率，或赋予它超出原<strong>分类器</strong>能力之外的新能力。</li>
-<li>我们可以使用标准的<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>来同时训练<a href="/post/2025-04-21-mbml-introduction">模型</a>和做出预测。这在修改<a href="/post/2025-04-21-mbml-introduction">模型</a>时特别有用，因为训练和预测<a href="/post/2025-04-21-mbml-introduction">算法</a>会与修改后的<a href="/post/2025-04-21-mbml-introduction">模型</a>保持同步。此外，不同的<a href="/post/2025-04-21-mbml-introduction">算法</a>在速度与准确率之间有不同的权衡。我们可以选择最适合我们需求的<a href="/post/2025-04-21-mbml-introduction">算法</a>，同时保留我们所有的建模假设。</li>
+<li>我们可以修改<a href="/post/2025-04-21-mbml-introduction/">模型</a>来提升其准确率，或赋予它超出原<strong>分类器</strong>能力之外的新能力。</li>
+<li>我们可以使用标准的<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>来同时训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>和做出预测。这在修改<a href="/post/2025-04-21-mbml-introduction/">模型</a>时特别有用，因为训练和预测<a href="/post/2025-04-21-mbml-introduction/">算法</a>会与修改后的<a href="/post/2025-04-21-mbml-introduction/">模型</a>保持同步。此外，不同的<a href="/post/2025-04-21-mbml-introduction/">算法</a>在速度与准确率之间有不同的权衡。我们可以选择最适合我们需求的<a href="/post/2025-04-21-mbml-introduction/">算法</a>，同时保留我们所有的建模假设。</li>
 </ul>
-<p>这些好处并不小——在本章中，你将看到这三点如何都对交付一个成功的系统至关重要。我们将展示如何从零开始、通过对给定数据项时标签如何产生做出一系列假设，来构建一个广泛使用的<strong>分类器</strong>的<a href="/post/2025-04-21-mbml-introduction">模型</a>。随后我们将展示如何扩展这个最初的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction">模型</a>，以实现邮件<strong>分类</strong>系统所需的各种能力。在<a href="/post/2025-04-21-mbml-introduction">模型</a>演化的整个过程中，我们将使用一个标准的<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>（<a href="/post/2026-07-29-mbml-trueskill_a_solution_expectation_propagation">期望传播</a>）来做训练和预测。</p>……
+<p>这些好处并不小——在本章中，你将看到这三点如何都对交付一个成功的系统至关重要。我们将展示如何从零开始、通过对给定数据项时标签如何产生做出一系列假设，来构建一个广泛使用的<strong>分类器</strong>的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。随后我们将展示如何扩展这个最初的<strong>分类</strong><a href="/post/2025-04-21-mbml-introduction/">模型</a>，以实现邮件<strong>分类</strong>系统所需的各种能力。在<a href="/post/2025-04-21-mbml-introduction/">模型</a>演化的整个过程中，我们将使用一个标准的<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>（<a href="/post/2026-07-29-mbml-trueskill_a_solution_expectation_propagation/">期望传播</a>）来做训练和预测。</p>……
         </div>
         <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/" target="_blank">阅读全文</a></p>
     </article>
@@ -190,7 +323,7 @@
 
 
         <div class="post-content">
-            <p>收发电子邮件的庞大数量意味着，一名典型的办公室职员每天要花好几个小时来处理自己的收件箱。源源不断涌入的新邮件很容易让人应接不暇。同时，一封重要邮件淹没在杂乱信息中的可能性也比以往任何时候都大。<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>能否帮助减轻这种信息过载呢？</p>
+            <p>收发电子邮件的庞大数量意味着，一名典型的办公室职员每天要花好几个小时来处理自己的收件箱。源源不断涌入的新邮件很容易让人应接不暇。同时，一封重要邮件淹没在杂乱信息中的可能性也比以往任何时候都大。<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>能否帮助减轻这种信息过载呢？</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/PileOfMail_80130295.jpg">
             <img class="mx-auto" alt="一堆邮件" src="/uploads/PileOfMail_80130295.jpg" />
@@ -224,7 +357,7 @@
 
 
         <div class="post-content">
-            <p>至此，我们似乎已经为本章开头提出的问题找到了一个全面的解决方案。我们有了一个关于多支玩家队伍之间游戏（含平局）的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">概率模型</a>，其中更简单的情形（两名玩家、个人而非队伍、无平局的游戏）作为特例出现。然而，当这个系统面向真实的 beta 测试者部署时，人们发现它的配对并不总是令人满意。特别是，某些玩家的技能值似乎“卡”在了较低的取值上，即使这些玩家已经打了很多游戏并有了很大进步，从而导致糟糕的配对。</p>
+            <p>至此，我们似乎已经为本章开头提出的问题找到了一个全面的解决方案。我们有了一个关于多支玩家队伍之间游戏（含平局）的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">概率模型</a>，其中更简单的情形（两名玩家、个人而非队伍、无平局的游戏）作为特例出现。然而，当这个系统面向真实的 beta 测试者部署时，人们发现它的配对并不总是令人满意。特别是，某些玩家的技能值似乎“卡”在了较低的取值上，即使这些玩家已经打了很多游戏并有了很大进步，从而导致糟糕的配对。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/tennis_779423224.jpg">
             <img class="mx-auto" alt="网球" src="/uploads/tennis_779423224.jpg" />
@@ -257,233 +390,18 @@
 
 
         <div class="post-content">
-            <p>到目前为止，我们已经为两名玩家之间、以其中一方获胜告终的一局游戏构建了一个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">概率模型</a>。为处理 Xbox Live 所需的各种各样的游戏，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>以应对若干额外的复杂性。具体而言，真实游戏可能以平局结束、可能涉及超过两名玩家、并且可能在多支队伍之间进行。现在我们将展示如何扩展最初的<a href="/post/2025-04-21-mbml-introduction">模型</a>以考虑这些复杂性。这种灵活性很好地说明了<a href="/post/2025-04-21-mbml-introduction">基于模型</a>的机器学习方法的强大之处。</p>
-<p>具体来说，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>，使它能够：</p>
+            <p>到目前为止，我们已经为两名玩家之间、以其中一方获胜告终的一局游戏构建了一个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">概率模型</a>。为处理 Xbox Live 所需的各种各样的游戏，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>以应对若干额外的复杂性。具体而言，真实游戏可能以平局结束、可能涉及超过两名玩家、并且可能在多支队伍之间进行。现在我们将展示如何扩展最初的<a href="/post/2025-04-21-mbml-introduction/">模型</a>以考虑这些复杂性。这种灵活性很好地说明了<a href="/post/2025-04-21-mbml-introduction/">基于模型</a>的机器学习方法的强大之处。</p>
+<p>具体来说，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，使它能够：</p>
 <ul>
 <li>在结果为平局时更新技能；</li>
 <li>对团队游戏，更新各个团队成员的技能；</li>
 <li>适用于超过两名玩家的游戏。</li>
 </ul>
-<p><a href="/post/2025-04-21-mbml-introduction">基于模型</a>的方法允许以透明的方式并入这些扩展，从而产生一个能够处理上述所有复杂性、同时仍保持可理解、可维护的解决方案。</p>
+<p><a href="/post/2025-04-21-mbml-introduction/">基于模型</a>的方法允许以透明的方式并入这些扩展，从而产生一个能够处理上述所有复杂性、同时仍保持可理解、可维护的解决方案。</p>
 <h3 id="如果一局游戏可能以平局结束怎么办">如果一局游戏可能以平局结束怎么办？</h3>
-<p>在我们当前的<a href="/post/2025-04-21-mbml-introduction">模型</a>中，在某一局游戏中表现值较高的玩家就是那局的赢家。对于也可能以平局结束的游戏，我们可以引入<strong>平局边界</strong>（draw margin）这一概念来修改这个假设：只有当一名玩家的表现超过另一名玩家至少一个平局边界的值时，他才是赢家。数学上这可以表达为</p>……
+<p>在我们当前的<a href="/post/2025-04-21-mbml-introduction/">模型</a>中，在某一局游戏中表现值较高的玩家就是那局的赢家。对于也可能以平局结束的游戏，我们可以引入<strong>平局边界</strong>（draw margin）这一概念来修改这个假设：只有当一名玩家的表现超过另一名玩家至少一个平局边界的值时，他才是赢家。数学上这可以表达为</p>……
         </div>
         <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-30-mbml-trueskill_extensions_to_the_core_model/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-29-mbml-trueskill_a_solution_expectation_propagation/" title="[译]基于模型的机器学习 - 3.3 一个解法：期望传播" target="_blank">[译]基于模型的机器学习 - 3.3 一个解法：期望传播</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-29T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月29日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>我们已经看到，<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">置信传播</a>使我们能够在<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.10</a> 的<a href="/post/2025-04-21-mbml-introduction">模型</a>中计算变量 <code>Jskill</code> 的精确边缘<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>。虽然 <code>Jskill</code> 的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验分布</a>是一个由两个参数描述的高斯，但<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验</a>分布不是高斯，而是一个需要四个参数的更复杂分布。为阻止参数数量在每局游戏后不断增加，我们需要一种方法用具有固定数量参数的分布来近似这个真实的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验</a>，为此我们选择高斯。这样<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>就会与<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验</a>具有相同的函数形式，模仿<a href="https://www.mbmlbook.com/TrueSkill_Inferring_the_players_skills.html#conjugate">共轭</a><a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验</a>的行为。如果我们能做到这一点，就能把所得的近似<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>当作下一局游戏的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验分布</a>。这样，每个玩家的技能将始终由一个仅受两个参数支配的<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>表示。</p>
-<p>第一个问题是如何用一个高斯来近似一个非<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>。一个简单的解法是求出该非<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>的均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>，然后选一个具有相同均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>的高斯作为我们的近似。事实证明这是一个合理的近似，它可以通过优化两个<a href="/post/2025-04-22-mbml-murder-mystery">概率分布</a>不相似性的某种度量来形式化地推导出来 [Bishop, 2006; Minka, 2005]。</p>
-<p>我们也许会因此想干脆直接用一个高斯来近似 <code>Jskill</code> 的精确<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>。虽然这对<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.10</a> 的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>会令人满意地奏效，但当我们转向更复杂的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>（例如本章后面将遇到的那些）时，它又会失效。具有简单函数形式的消息在穿过<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>后往往会变得更复杂。当我们把<a href="/post/2025-04-21-mbml-introduction">模型</a>扩展到更大、更精巧的图时，很快就会遇到消息无法被精确计算的情形。这类问题可以通过在每个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子节点</a>处局部地做近似来避免，从而使所有消息都具有所需的分布类型。这确保了只要每个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>都能使用适当的分布类型向所有相邻的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">变量节点</a>发送近似消息，<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>就可以被组合成任意的图。</p>
-<p>下面这一小节会深入这类<a href="/post/2026-06-16-mbml-learning-skills_loopiness">近似推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>的数学细节。如果你想跳过这些细节，尽可直接看下一节。</p>
-<blockquote>
-<p><strong>推断深入探讨</strong></p>
-<p>在这个可选小节中，我们引入期望传播这一<a href="/post/2026-06-16-mbml-learning-skills_loopiness">近似推断</a>技术，我们将在本书中广泛使用它。如果你想专注于建模，尽可跳过本小节。</p>
-<p>回到<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.12</a>（为方便起见在图 3.21 中重现），我们看到消息 (6) 是我们遇到的第一个非高斯消息。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessages.png">
-            <img class="mx-auto" alt="图 3.21" src="/uploads/TrueSkill_TwoPlayersMessages.png" />
-        </a>
-    </p>
-<p><em>图 3.21：在应用<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">置信传播</a>计算 <code>Jskill</code> 更新分布时出现的消息。（重现自<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.12</a>。）</em></p>
-<p>因此我们的目标是用一个高斯来近似消息 (6)，从而确保所有后续消息也都是<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>。</p>
-<p>尽管这似乎是一个可取的目标，但也似乎存在一个重大障碍——如<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.17</a> 所示，消息 (6) 的精确形式看起来一点也不像高斯！事实上，它的均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>甚至都没有良好定义（两者都是无穷）。找到一个合理高斯近似的关键在于注意到：消息 (6) 的近似版本随后会作为消息 (7) 和 (8) 的修改形式在图中传递，然后会被向下的消息 (9) 相乘，以确定 <code>Jskill</code> 的（近似）<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验</a>分布。因此我们的目标将是：让消息 (6)（关于 <code>Jperf</code>）的高斯近似在那些被图中其他部分传来的信息认为更可能的区域上最为精确。然而，正如我们刚刚讨论的，我们需要把近似保持在图中生成该消息的局部区域内。消息 (6) 被发送到节点 <code>Jperf</code>，因此我们可以选择我们的近似，使 <code>Jperf</code> 边缘分布的精度最大化。这通过把消息 (6) 乘以图中同一条边上向下的消息得到，后者可如图 3.22 所示计算。注意，求 <code>Fskill</code> 的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验</a>边缘时也需要这些相同的消息，因此计算它们并不引入额外开销。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessagesContext.png">
-            <img class="mx-auto" alt="图 3.22" src="/uploads/TrueSkill_TwoPlayersMessagesContext.png" />
-        </a>
-    </p>
-<p><em>图 3.22：计算将用于为消息 (6) 找高斯近似的“上下文”消息。</em></p>
-<p>让我们更详细地考虑<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>中靠近 <code>Jperf</code> 节点的部分，如图 3.23 所示。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessagesContextZoom.png">
-            <img class="mx-auto" alt="图 3.23a" src="/uploads/TrueSkill_TwoPlayersMessagesContextZoom.png" />
-        </a>
-    </p>
-<p><em>(a)</em></p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessagesContextZoom2.png">
-            <img class="mx-auto" alt="图 3.23b" src="/uploads/TrueSkill_TwoPlayersMessagesContextZoom2.png" />
-        </a>
-    </p>
-<p><em>(b)</em></p>
-<p><em>图 3.23：<code>Jperf</code> 节点周围<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>的细节，展示所涉及的消息：(a) 运行<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">置信传播</a>时；(b) 对来自 <code>GreaterThan</code> <a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>的向上消息做局部高斯近似时。</em></p>
-<p>这里 $e$ 表示此前在<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.20</a> 中所见的精确消息 (6)，$c$ 表示向下的“上下文”消息，$g$ 表示我们所需的对消息 $e$ 的高斯近似。这些消息都只是变量 <code>Jperf</code> 的函数。我们已经看到，我们不能简单地用高斯来近似消息 $e$，因为消息 $e$ 具有无穷的均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>。相反，我们对 <code>Jperf</code> 的边缘分布做高斯近似。精确的边缘由入向消息之积 $ce$ 给出。因此我们把近似消息 $g$ 定义为：使消息 $c$ 与 $g$ 之积给出的 <code>Jperf</code> 边缘分布是对真实边缘的最佳高斯近似，从而</p>
-$$cg = \text{Proj}\left( ce \right). \tag{3.14}$$<p>这里 Proj() 表示“投影”，代表用一个具有相同均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>的高斯替换一个非<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>的过程。这可以看作把精确消息投影到<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>族中“最近”的消息上。两边同除以 $c$，我们于是得到</p>
-$$g = \frac{\text{Proj}\left( ce \right)}{c}. \tag{3.15}$$<p>如何做到这一点的数学细节在 Herbrich 等人 [2007] 中讨论。</p>
-<p>因此我们如下为精确消息 (6) 找到一个高斯近似。首先我们像之前一样计算精确的输出消息 (6)。它在图 3.24 中以蓝色显示。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[2].png">
-            <img class="mx-auto" alt="图 3.24" src="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[2].png" />
-        </a>
-    </p>
-<p><em>图 3.24：蓝色为精确的输出消息 (6)，红色为入向的上下文消息 $c$，绿色为这两条消息之积。</em></p>
-<p>然后我们把它乘以入向的上下文消息 $c$（在图 3.24 中以红色显示）。这给出一个分布（在图 3.24 中以绿色显示），它是非高斯的，但是局部化的，因此具有有限的均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>，从而可以用一个高斯来近似。这条曲线在图 3.25 中重复出现，图 3.25 还展示了具有相同均值和<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">方差</a>的<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[3].png">
-            <img class="mx-auto" alt="图 3.25" src="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[3].png" />
-        </a>
-    </p>
-<p><em>图 3.25：绿色为从图 3.24 复制来的、真实<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">置信传播</a>消息与入向上下文消息之积。橙色为对此积的高斯近似，即 Gaussian(140.4, 28.5²)。</em></p>
-<p>最后，我们把这个<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">高斯分布</a>除以入向的高斯上下文消息 $c$，以生成我们的近似输出消息。因为两个高斯之比本身也是一个高斯 [Bishop, 2006]，所得的输出消息也将是高斯的，这正是我们最初的目标。对于我们这个具体例子，这条消息是一个均值为 160.8、<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">标准差</a>为 40.2 的高斯。近似消息的计算过程总结于图 3.26。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[4].png">
-            <img class="mx-auto" alt="图 3.26" src="/uploads/TrueSkill_3ASolutionExpectationPropagationTheExpectationPropagationMessageExample_Subplots[4].png" />
-        </a>
-    </p>
-<p><em>图 3.26：计算消息 (6) 高斯近似所涉及的步骤。蓝色曲线为精确消息 (6)，红色曲线为入向上下文消息 $c$，橙色曲线为真实消息与上下文消息之积的高斯近似，即 Gaussian(140.4, 28.5²)。最后，紫色曲线为橙色曲线除以红色上下文消息的结果，给出 Gaussian(160.8, 40.2²)。这个高斯随后被用作消息 (6)。</em></p>
-<p>我们看到，总体上我们先乘以入向上下文消息，然后做高斯近似，最后再把上下文消息除掉。因此入向消息所提供的证据仅用于确定高斯近似应当在哪个区域上精确，而不会被直接并入近似消息本身。如果我们恰好有一个<a href="https://www.mbmlbook.com/TrueSkill_Inferring_the_players_skills.html#conjugate">共轭分布</a>，那么投影运算就没有必要，上下文消息也不会产生任何影响。</p>
-<p>既然我们已经为输出消息 (6) 找到了合适的高斯近似，我们就可以继续沿图传递消息，给出相应的近似消息 (7)，如图 3.27 所示。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessagesApprox.png">
-            <img class="mx-auto" alt="图 3.27" src="/uploads/TrueSkill_TwoPlayersMessagesApprox.png" />
-        </a>
-    </p>
-<p><em>图 3.27：计算 <code>Jskill</code> 更新分布时的消息 (5)、(6) 和 (7)。注意以橙色高亮的消息 (6) 和 (7) 不同于<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.18</a> 中的精确消息，它们均为 Gaussian(160.8, 40.2²)。</em></p>
-<p>对新的（近似）版本消息 (8) 的计算同样涉及一个高斯与一个高斯的<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">卷积</a>，结果如图 3.28 所示。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/TrueSkill_TwoPlayersMessagesApprox__1.png">
-            <img class="mx-auto" alt="图 3.28" src="/uploads/TrueSkill_TwoPlayersMessagesApprox__1.png" />
-        </a>
-    </p>
-<p><em>图 3.28：计算 <code>Jskill</code> 更新分布时的消息 (8) 和 (9)。注意除了消息 (6) 和 (7)，消息 (8)（橙色，Gaussian(160.8, 40.5²)）也不同于<a href="/post/2026-07-28-mbml-trueskill_inferring_the_players_skills">图 3.19</a> 中的精确消息。</em></p>
-<p>向下的消息 (9) 保持不变，因此我们最终可以把 <code>Jskill</code> <a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>的高斯近似计算为两个高斯之积，给出最终结果：一个均值为 140.1、<a href="/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games">标准差</a>为 28.5 的高斯。</p>
-<p>这种在消息传递过程中局部近似消息的方法被称为<a href="https://www.mbmlbook.com/TrueSkill_A_solution__expectation_propagation.html#expectation_propagation">期望传播</a>（expectation propagation，简称 EP），由 Minka [2001] 提出。近似是在<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子节点</a>处局部做出的，而且其方式<a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence">独立</a>于图其余部分的结构。因此，只要每个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>都一致地用所需的分布类型（此处为高斯）发送和接收消息，该技术就可以应用于任意结构的图。<a href="https://www.mbmlbook.com/TrueSkill_A_solution__expectation_propagation.html#expectation_propagation">期望传播</a><a href="/post/2025-04-21-mbml-introduction">算法</a>总结于算法 3.1，其中与<a href="/post/2026-06-16-mbml-learning-skills_loopiness">循环置信传播</a>的差异以红色高亮。</p>
-<blockquote>
-<p><strong>算法 3.1：期望传播</strong></p>
-<p><strong>输入</strong>：<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>、要计算边缘的目标变量列表、<a href="/post/2026-06-16-mbml-learning-skills_loopiness">消息传递调度</a>、初始消息值（可选）、每条边的近似分布选择。</p>
-<p><strong>输出</strong>：目标变量的边缘分布。</p>
-<ol>
-<li>把所有消息初始化为均匀（或初始值，若已提供）。</li>
-<li>对消息传递调度中的每一条边：发送下面适当的消息——
-<ul>
-<li><a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">变量节点</a>消息：在其他边上收到的<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">所有消息之积</a>；</li>
-<li><a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子节点</a>消息：计算<a href="/post/2026-06-06-mbml-learning-skills_testing_out_the_model">置信传播</a>消息（见算法 2.1）。乘以上下文消息（在这条边上朝该因子传来的消息）。用矩匹配把它投影到这条边所需的分布类型。把上下文消息除掉。</li>
-<li>观测节点消息：在观测值处的一个<a href="/post/2025-04-22-mbml-murder-mystery">点质量</a>；</li>
-</ul>
-</li>
-<li>直到所有消息收敛。</li>
-<li>在每个目标<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">变量节点</a>处，把所有入向消息之积计算为边缘分布。</li>
-</ol>
-</blockquote>
-</blockquote>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-29-mbml-trueskill_a_solution_expectation_propagation/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-28-mbml-trueskill_inferring_the_players_skills/" title="[译]基于模型的机器学习 - 3.2 推断玩家的技能" target="_blank">[译]基于模型的机器学习 - 3.2 推断玩家的技能</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-28T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月28日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>到目前为止，我们假设已经知道 Jill 和 Fred 的技能，并用这些技能计算了每个玩家成为胜者的<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>。在实践中，我们必须反向推理：我们观察到谁赢得了游戏，并需要用这个信息来了解玩家的技能值。因此，我们转向学习玩家技能这一问题。</p>
-<p>
-        <a data-fancybox="gallery" href="/uploads/chess-153260162.jpg">
-            <img class="mx-auto" alt="下棋" src="/uploads/chess-153260162.jpg" />
-        </a>
-    </p>
-<p><em>在任何游戏中，看到谁胜谁负都会告诉我们关于玩家技能的信息。</em></p>
-<p>给定一局游戏的结果，提高胜者的技能值、降低败者的技能值似乎是合理的。然而，不太清楚的是我们应当做多大的调整。直觉上我们可以这样推理。假设 Jill 是这局游戏的胜者。如果 Jill 的技能显著高于 Fred，那么 Jill 获胜并不令人意外，因此技能值的变化应当相对较小。如果技能相近，那么较大的变化就有道理。然而，如果 Jill 的技能显著低于 Fred，那么这个游戏结果就非常令人意外。这个结果表明我们当前对技能值的评估不太准确，因此我们应当对技能值做大得多的调整。简而言之，意外的程度指示了应当对技能值做多大的改变。我们将看到，在一个合适的<a href="/post/2025-04-21-mbml-introduction">模型</a>中执行<a href="/post/2025-04-21-mbml-introduction">推断</a>会自动给出这种行为。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-28-mbml-trueskill_inferring_the_players_skills/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games/" title="[译]基于模型的机器学习 - 3.1 建模游戏的结果" target="_blank">[译]基于模型的机器学习 - 3.1 建模游戏的结果</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-27T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月27日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>我们的目标是构建一个能够评估在线游戏玩家技能的系统。作为迈向这一目标的第一步，我们需要先考察一个更简单的问题：在已经知道相关玩家技能的情况下，预测一局游戏的结果。这将使我们发展出解决“确定技能”这一更复杂问题所需的许多概念。</p>
-<p>假设 Jill 将在 Xbox Live 上与 Fred 玩一局《光环》。在<a href="/post/2026-01-06-mbml-learning-skills">第 2 章</a>中，我们用一个二值变量来表示一个人的软件开发技能，指示此人是否具备某项特定技能。当我们考虑一个人在《光环》这类典型 Xbox 游戏中的技能时，这种做法就不够用了，因为可能的技能水平存在很宽的谱系。相反，用一个连续值来表示一个人的技能更为合适。因此，我们的第一条建模假设是：</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-27-mbml-trueskill_modelling_the_outcome_of_games/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-26-mbml-trueskill/" title="[译]基于模型的机器学习 - 3 匹配你的对手" target="_blank">[译]基于模型的机器学习 - 3 匹配你的对手</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-26T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月26日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>每一天，全世界数以百万计的玩家登录 Xbox Live®，在数百款不同的游戏里彼此对战。他们的乐趣取决于是否能被匹配到实力相当的其他玩家，从而获得良好的游戏体验。那么，我们如何用<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>来自动匹配实力相近的玩家呢？</p>
-<p>对于游戏而言，在线世界的一大优势在于随时随地都能找到对手，无论白天黑夜。Xbox Live 的一项重要需求，是能够找到技能水平相当的对手，以便让玩家获得愉快的游戏体验。这一需求意味着系统必须有办法估计玩家的技能。然而，要做到这一点会面临一些重大挑战——尤其是，实力更强的玩家并不总能赢得一局游戏。许多游戏都带有运气成分，在某一局中运气可能会偏向较弱的玩家。更普遍地说，一名玩家的表现会因疲劳或热情起伏等<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>而在不同对局之间发生变化。因此，我们不能假设某一局的胜者一定比败者技能更高。另一方面，我们确实预期实力更强的玩家在与较弱玩家的对局中，赢的次数会多于输的次数，所以对局结果确实能提供关于玩家相对技能的有用信息。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-26-mbml-trueskill/" target="_blank">阅读全文</a></p>
     </article>
     
     
@@ -628,6 +546,22 @@ $$g = \frac{\text{Proj}\left( ce \right)}{c}. \tag{3.15}$$<p>如何做到这一�
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -649,22 +583,6 @@ $$g = \frac{\text{Proj}\left( ce \right)}{c}. \tag{3.15}$$<p>如何做到这一�
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -690,7 +608,7 @@ $$g = \frac{\text{Proj}\left( ce \right)}{c}. \tag{3.15}$$<p>如何做到这一�
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

@@ -103,15 +103,15 @@
         <div class="post-content">
             <p>为了撰写本章，我们开发了一个工具，用于收集某个人在给定时间段内收到的全部电子邮件。随后我们用这个工具从 10 位志愿者那里收集了邮件，他们慷慨地同意分享自己的邮件数据——以匿名化的形式，我们稍后会讨论这一点。这是一个相当耗时的过程，因此我们需要仔细规划将如何使用这些宝贵的邮件数据。例如，我们需要决定用哪些数据来训练、用哪些数据来评估系统的准确率。极其重要的一点是，用于训练的数据不能用于评估。如果训练数据被用于评估，它会给出误导性的偏高准确率结果——因为当你已经被告知正确答案时，对一封邮件做出预测要容易得多！为避免这一点，我们需要把数据划分为不同的数据集：</p>
 <ul>
-<li><strong>训练集</strong>（training set），我们将用它来训练<a href="/post/2025-04-21-mbml-introduction">模型</a>；</li>
+<li><strong>训练集</strong>（training set），我们将用它来训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>；</li>
 <li>一个独立的<strong>测试集</strong>（test set），我们将用它来评估对每位用户的预测准确率，从而指示我们对真实用户可能期望达到的水平。</li>
 </ul>
-<p>如果你在一个已训练<a href="/post/2025-04-21-mbml-introduction">模型</a>的<strong>训练集</strong>上评估它，它往往会给出比在<strong>测试集</strong>上更高的准确率结果。训练集上准确率高出的那部分，指示了<a href="/post/2025-04-21-mbml-introduction">模型</a>学到了多少特定于训练集中那批具体数据、而非该类数据总体的东西。如果一个<a href="/post/2025-04-21-mbml-introduction">模型</a>在<strong>训练集</strong>上的准确率显著高于<strong>测试集</strong>，我们就说这个<a href="/post/2025-04-21-mbml-introduction">模型</a>对训练数据发生了<strong>过拟合</strong>（overfitting）。</p>
+<p>如果你在一个已训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>的<strong>训练集</strong>上评估它，它往往会给出比在<strong>测试集</strong>上更高的准确率结果。训练集上准确率高出的那部分，指示了<a href="/post/2025-04-21-mbml-introduction/">模型</a>学到了多少特定于训练集中那批具体数据、而非该类数据总体的东西。如果一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>在<strong>训练集</strong>上的准确率显著高于<strong>测试集</strong>，我们就说这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>对训练数据发生了<strong>过拟合</strong>（overfitting）。</p>
 <p>如果我们只打算评估系统一次，这两个数据集就足够了。然而，我们预期会对系统反复做出更改，并评估每次更改是否提升了预测准确率。如果我们在<strong>测试集</strong>上多次评估、只保留那些提升测试集准确率的更改，我们就会有对<strong>测试集</strong>过拟合的风险。这是因为反复做出提升测试集准确率的更改这一过程，可能会捕捉到特定于测试集与训练集合起来、而非该类数据总体的模式。这种<strong>过拟合</strong>将意味着，在<strong>测试集</strong>上报告的准确率将不再能代表我们对真实用户可能期望的水平。为避免<strong>过拟合</strong>，我们将改为把数据划分为三份，得到第三个数据集：</p>
 <ul>
 <li>一个<strong>验证集</strong>（validation set），我们将用它在开发系统的过程中评估预测准确率。</li>
 </ul>
-<p>我们可以在<strong>验证集</strong>上想评估多少次就评估多少次，以决定对系统做出哪些更改。一旦我们有了一个最终系统，我们就在<strong>测试集</strong>上评估一次。如果结果表明<a href="/post/2025-04-21-mbml-introduction">模型</a>对<strong>验证集</strong>发生了过拟合，那么<strong>测试集</strong>上的准确率结果就会更低，这表明真实用户的准确率会低于我们根据验证集准确率数字可能期望的水平。</p>
+<p>我们可以在<strong>验证集</strong>上想评估多少次就评估多少次，以决定对系统做出哪些更改。一旦我们有了一个最终系统，我们就在<strong>测试集</strong>上评估一次。如果结果表明<a href="/post/2025-04-21-mbml-introduction/">模型</a>对<strong>验证集</strong>发生了过拟合，那么<strong>测试集</strong>上的准确率结果就会更低，这表明真实用户的准确率会低于我们根据验证集准确率数字可能期望的水平。</p>
 <p>如果<strong>测试集</strong>准确率还不够，那么就有必要对系统做进一步更改。这些更改可以再次在<strong>验证集</strong>上评估。到了某个时刻，一个新的候选系统就准备好接受<strong>测试集</strong>评估了。严格来说，此时应当使用一个全新的<strong>测试集</strong>。在实践中，通常在一个<strong>测试集</strong>上评估少数几次是可以接受的，只要记住这些数字可能略偏乐观。然而，如果使用过多，一个<strong>测试集</strong>会因<strong>过拟合</strong>的可能性而变得无用，此时就有必要收集一个新的<strong>测试集</strong>。</p>
 <p>对于我们收集到的邮件数据，我们可以把每位用户的邮件划分为训练集、验证集和<strong>测试集</strong>。由于目标是对到达用户收件箱的邮件做出预测，我们把用户已发送邮件（Sent Mail）和垃圾邮件（Junk）文件夹中的邮件排除在这些数据集之外，因为这类邮件并未到达收件箱。我们还排除了那些被规则自动移动的邮件，因为这类邮件同样没有出现在收件箱中。表 4.1 给出了移除这类非收件箱邮件之后，每位用户训练集、验证集和<strong>测试集</strong>的大小。</p>
 <p>
@@ -131,23 +131,23 @@
 <p>在某些情况下，<strong>匿名化</strong>难以实现。例如，如果我们逐词地对主题和正文进行<strong>匿名化</strong>，这种<strong>匿名化</strong>有可能被词频词典逆转。出于这个原因，我们从本章所用的数据中移除了邮件正文和主题行，以便我们能够在保护志愿者机密性的同时把数据提供下载。我们将保留主题行和正文文本的长度，因为它们对做出预测有用，但不会破坏机密性。如果你希望用一个更完整的邮件数据集做实验，有几个这样的数据集可用，其中一个例子是 <a href="http://www.cs.cmu.edu/~enron/">Enron 邮件数据集</a> [The CALO Project, 2004]。请注意，即便对于这个公开的 Enron 数据集，也有一些邮件“因受影响员工的请求而作为编辑删除工作的一部分被删除”，这再次表明了邮件数据的敏感性！对于这类难以轻易实现<strong>匿名化</strong>的情形，有一种令人振奋的新方法正在开发之中，称为同态加密，它使得可以在不先解密数据的情况下对加密数据进行机器学习。这种方法目前仅处于研究阶段，因此尚未准备好用于真实应用（但如果你好奇，可在专栏 4.1 中了解更多）。</p>
 <blockquote>
 <p><strong>专栏 4.1　同态加密</strong></p>
-<p>同态加密是一种数据加密方式，它允许某些<a href="/post/2025-04-21-mbml-introduction">算法</a>直接在加密数据上运行、给出加密的结果，而数据从不被解密！目前，对可以在数据上运行的<a href="/post/2025-04-21-mbml-introduction">算法</a>种类存在实际的限制——例如，它们可能被要求只由加法或乘法组成（且数量有限）。目前以这种方式运行<a href="/post/2025-04-21-mbml-introduction">算法</a>也有可观的计算开销。尽管有这些限制，使用同态加密运行<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>仍是可能的——例如，Graepel 等人 [2013] 描述了一个完全在加密数据上运行的分类<a href="/post/2025-04-21-mbml-introduction">算法</a>。</p>
-<p>尽管仍处于研究阶段，同态加密在允许机器学习<a href="/post/2025-04-21-mbml-introduction">算法</a>在机密数据上运行方面有着巨大的潜力。</p>
+<p>同态加密是一种数据加密方式，它允许某些<a href="/post/2025-04-21-mbml-introduction/">算法</a>直接在加密数据上运行、给出加密的结果，而数据从不被解密！目前，对可以在数据上运行的<a href="/post/2025-04-21-mbml-introduction/">算法</a>种类存在实际的限制——例如，它们可能被要求只由加法或乘法组成（且数量有限）。目前以这种方式运行<a href="/post/2025-04-21-mbml-introduction/">算法</a>也有可观的计算开销。尽管有这些限制，使用同态加密运行<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>仍是可能的——例如，Graepel 等人 [2013] 描述了一个完全在加密数据上运行的分类<a href="/post/2025-04-21-mbml-introduction/">算法</a>。</p>
+<p>尽管仍处于研究阶段，同态加密在允许机器学习<a href="/post/2025-04-21-mbml-introduction/">算法</a>在机密数据上运行方面有着巨大的潜力。</p>
 </blockquote>
 <p>使用我们经过<strong>匿名化</strong>和裁剪的数据集，意味着我们可以检查、优化或调试系统的任何部分，而无需看到任何机密信息。在某些情况下，这种<strong>匿名化</strong>会使人难以理解系统的行为或调试问题。因此，在这类情况下有一个小的、未经<strong>匿名化</strong>的数据集可供使用是有帮助的。在本章中，我们为此目的使用了我们自己的一部分邮件。对于一个已部署的系统，你也可以请真实用户自愿提供极其有限的、通常属于机密的信息，例如某一封特定的邮件。重要的是要允许用户确切地审阅正在共享哪些信息，并确保这些信息仅用于调试他们所报告问题（例如一次错误的预测）的目的。</p>
-<p>现在我们已经有了以适当<strong>匿名化</strong>形式存在的训练和验证数据集，我们准备好开始开发我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>了。</p>
+<p>现在我们已经有了以适当<strong>匿名化</strong>形式存在的训练和验证数据集，我们准备好开始开发我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>了。</p>
 <h4 id="本页引入概念回顾">本页引入概念回顾</h4>
-<p><strong>训练集（training set）</strong>：所收集数据中将用于<a href="/post/2025-04-21-mbml-introduction">模型</a>训练的部分。</p>
-<p><strong>测试集（test set）</strong>：所收集数据中将用于评估已训练<a href="/post/2025-04-21-mbml-introduction">模型</a>准确率的部分。这种评估应当不常进行，理想情况下只进行一次，以避免对测试集过拟合。</p>
-<p><strong>过拟合（overfitting）</strong>：一种已训练<a href="/post/2025-04-21-mbml-introduction">模型</a>对数据中特定于训练集的模式、而非与同类数据总体相关的模式学得过多的情形。如果一个<a href="/post/2025-04-21-mbml-introduction">模型</a>发生过拟合，它在训练集以外数据集上的预测准确率就会下降。</p>
-<p><strong>验证集（validation set）</strong>：所收集数据中将用于在<a href="/post/2025-04-21-mbml-introduction">模型</a>开发过程中评估其准确率的部分。验证集通常被反复使用，以决定是否对<a href="/post/2025-04-21-mbml-introduction">模型</a>做出更改。这带来了对验证集过拟合的风险，这也是为什么另外拥有一个独立的测试集很重要。</p>
+<p><strong>训练集（training set）</strong>：所收集数据中将用于<a href="/post/2025-04-21-mbml-introduction/">模型</a>训练的部分。</p>
+<p><strong>测试集（test set）</strong>：所收集数据中将用于评估已训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>准确率的部分。这种评估应当不常进行，理想情况下只进行一次，以避免对测试集过拟合。</p>
+<p><strong>过拟合（overfitting）</strong>：一种已训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>对数据中特定于训练集的模式、而非与同类数据总体相关的模式学得过多的情形。如果一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>发生过拟合，它在训练集以外数据集上的预测准确率就会下降。</p>
+<p><strong>验证集（validation set）</strong>：所收集数据中将用于在<a href="/post/2025-04-21-mbml-introduction/">模型</a>开发过程中评估其准确率的部分。验证集通常被反复使用，以决定是否对<a href="/post/2025-04-21-mbml-introduction/">模型</a>做出更改。这带来了对验证集过拟合的风险，这也是为什么另外拥有一个独立的测试集很重要。</p>
 <p><strong>个人身份信息（personally identifiable information）</strong>：任何关于某个人的信息，可用于识别其身份或了解关于其的机密信息。</p>
 <p><strong>匿名化（anonymisation）</strong>：一种对数据进行变换以移除任何个人身份信息、同时保留足够有用信息的过程。例如，邮箱地址可以通过用随机生成的字符串替换来匿名化，使得同一地址总是被替换为同一字符串。这使得可以识别邮件使用的模式，而不必把这些模式与任何给定的发件人或收件人关联起来。</p>
 <h4 id="参考文献">参考文献</h4>
 <p>[The CALO Project, 2004] The CALO Project (2004). Enron email data set. <a href="http://www.cs.cmu.edu/~enron">http://www.cs.cmu.edu/~enron</a>.</p>
 <p>[Graepel et al., 2013] Graepel, T., Lauter, K., and Naehrig, M. (2013). ML confidential: Machine learning on encrypted data. In Kwon, T., Lee, M.-K., and Kwon, D., editors, <em>Information Security and Cryptology - ICISC 2012</em>, volume 7839 of <em>Lecture Notes in Computer Science</em>, pages 1–21. Springer Berlin Heidelberg.</p>
 <hr>
-<p>下一节：<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">一个用于分类的模型</a></p>
+<p>下一节：<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">一个用于分类的模型</a></p>
 
         </div>
 
@@ -348,6 +348,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -369,22 +385,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -410,7 +410,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

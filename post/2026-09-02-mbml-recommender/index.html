@@ -101,7 +101,7 @@
         
         
         <div class="post-content">
-            <p>无论你钟情于音乐、书籍、电影还是电子游戏，一条好的推荐都能带来实实在在的乐趣——还能帮助那些名气不大的作品走入聚光灯下。但一个人眼中的新经典，另一个人可能会一口断定为烂作。能否用一个<a href="/post/2025-04-21-mbml-introduction">模型</a>来理解一个人的喜好与厌恶，理解得足够透彻，从而提供量身定制的推荐呢？</p>
+            <p>无论你钟情于音乐、书籍、电影还是电子游戏，一条好的推荐都能带来实实在在的乐趣——还能帮助那些名气不大的作品走入聚光灯下。但一个人眼中的新经典，另一个人可能会一口断定为烂作。能否用一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>来理解一个人的喜好与厌恶，理解得足够透彻，从而提供量身定制的推荐呢？</p>
 <p>各行各业的零售商都渴望向他们的顾客做出准确、个性化的推荐。然而，开发一套自动推荐系统所需的专业能力和投入，超出了许多零售商——尤其是较小的零售商——的承受范围。作为替代方案，这类零售商可以转向云端，利用在线推荐服务。</p>
 <p>在微软，<a href="https://azure.microsoft.com/en-us/services/machine-learning/">Azure 机器学习</a>团队希望让开发者和数据科学家能够轻松地把预测分析和机器学习嵌入到他们的应用程序中。该团队的解决方案是一个基于云的平台，用于构建和探索分析流水线，这些流水线由若干机器学习构件搭建而成（图 5.1）。至关重要的是，该平台还允许把这些流水线部署为 Web 服务，随后便可在应用程序内部访问它们。面对自动推荐的旺盛需求，Azure ML 团队希望拥有用于构建推荐系统的构件，并且这些构件要足够灵活，以满足不同客户的需求。</p>
 <p>
@@ -111,13 +111,13 @@
     </p>
 <p>图 5.1：目标——让在 Azure 机器学习中构建定制化推荐服务成为可能。</p>
 <p>潜在客户对推荐系统需要满足的要求各不相同。有些客户只想根据用户曾经喜欢或不喜欢的其他物品来做推荐。有些客户则掌握了关于每件物品的额外信息（例如一部电影的类型），并希望系统把这些信息也纳入考量。类似地，有些客户拥有关于其用户的附加数据（例如年龄或性别），希望用这些数据来改进推荐。此外，有些用户反馈以星级评分的形式出现，而另一些反馈系统只允许用户对物品表示喜欢或不喜欢。除此之外，被推荐的物品也五花八门，从书籍、电影这类传统零售商品，到餐厅和在线服务。</p>
-<p>我们需要构建一个能够满足所有这些要求的<a href="/post/2025-04-21-mbml-introduction">模型</a>。在本章中，我们将展示如何开发这样一个灵活的<a href="/post/2025-04-21-mbml-introduction">模型</a>，以及如何用它来做出个性化的推荐。作为示例，我们将以电影作为要推荐的物品，因为电影推荐已经被深入研究过，而且有免费可用的电影评分数据集。我们将从一个能够预测喜欢或不喜欢的初始<a href="/post/2025-04-21-mbml-introduction">模型</a>入手，然后对它加以扩展，以满足上文提到的那些额外的客户需求。我们将在本章中开发的<a href="/post/2025-04-21-mbml-introduction">模型</a>紧密地基于 Stern 等人 [2009] 提出的 Matchbox 模型。</p>
+<p>我们需要构建一个能够满足所有这些要求的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。在本章中，我们将展示如何开发这样一个灵活的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，以及如何用它来做出个性化的推荐。作为示例，我们将以电影作为要推荐的物品，因为电影推荐已经被深入研究过，而且有免费可用的电影评分数据集。我们将从一个能够预测喜欢或不喜欢的初始<a href="/post/2025-04-21-mbml-introduction/">模型</a>入手，然后对它加以扩展，以满足上文提到的那些额外的客户需求。我们将在本章中开发的<a href="/post/2025-04-21-mbml-introduction/">模型</a>紧密地基于 Stern 等人 [2009] 提出的 Matchbox 模型。</p>
 <p>你可以使用<a href="https://github.com/dotnet/mbmlbook/tree/main/src/5.%20Making%20Recommendations">配套源代码</a> [Diethe et al., 2019] 复现本章中的所有结果。</p>
 <h4 id="参考文献">参考文献</h4>
 <p>[Stern et al., 2009] Stern, D., Herbrich, R., and Graepel, T. (2009). Matchbox: Large Scale Bayesian Recommendations. In Proceedings of the 18th International World Wide Web Conference.</p>
-<p>[Diethe et al., 2019] Diethe, T., Guiver, J., Zaykov, Y., Kats, D., Novikov, A., and Winn, J. (2019). <a href="/post/2025-04-21-mbml-introduction">Model-Based Machine Learning</a> book, accompanying source code. <a href="https://github.com/dotnet/mbmlbook">https://github.com/dotnet/mbmlbook</a>.</p>
+<p>[Diethe et al., 2019] Diethe, T., Guiver, J., Zaykov, Y., Kats, D., Novikov, A., and Winn, J. (2019). <a href="/post/2025-04-21-mbml-introduction/">Model-Based Machine Learning</a> book, accompanying source code. <a href="https://github.com/dotnet/mbmlbook">https://github.com/dotnet/mbmlbook</a>.</p>
 <hr>
-<p>下一节：<a href="/post/2026-09-06-mbml-recommender_learning_about_people_and_movies">学习用户和电影</a></p>
+<p>下一节：<a href="/post/2026-09-06-mbml-recommender_learning_about_people_and_movies/">学习用户和电影</a></p>
 
         </div>
 
@@ -318,6 +318,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -339,22 +355,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -380,7 +380,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

@@ -101,23 +101,23 @@
         
         
         <div class="post-content">
-            <p>回到<a href="/post/2025-04-22-mbml-murder-mystery">第 1 章</a>处理谋杀之谜时，我们首先从犯罪现场收集证据，然后运用我们自己的知识来构建这起谋杀的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">概率模型</a>。我们以观测变量的形式，把犯罪现场的证据整合进<a href="/post/2025-04-21-mbml-introduction">模型</a>，并执行<a href="/post/2025-04-21-mbml-introduction">推断</a>来回答我们关心的查询：每个嫌疑人是凶手的<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>是多少？随后我们评估<a href="/post/2025-04-21-mbml-introduction">推断</a>的结果是否足够好——也就是说，<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>是否高到足以认定谋杀已被侦破？当结果不够好时，我们便收集更多数据、扩展<a href="/post/2025-04-21-mbml-introduction">模型</a>、重新运行<a href="/post/2025-04-21-mbml-introduction">推断</a>，最终达到了我们的目标<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>。</p>
-<p>在<a href="/post/2026-01-06-mbml-learning-skills">第 2 章</a>评估求职者技能时，我们从参加真实测试的人那里收集数据并对这些数据进行了可视化。然后我们基于对人们如何做测试的知识建立了一个<a href="/post/2025-04-21-mbml-introduction">模型</a>。我们运行了<a href="/post/2025-04-21-mbml-introduction">推断</a>，并评估出结果不够好。我们诊断了问题、扩展了<a href="/post/2025-04-21-mbml-introduction">模型</a>，然后对原始<a href="/post/2025-04-21-mbml-introduction">模型</a>和扩展后的<a href="/post/2025-04-21-mbml-introduction">模型</a>都进行了评估，以量化改进程度，并检查改进后的<a href="/post/2025-04-21-mbml-introduction">模型</a>是否达到了我们的成功标准。</p>
-<p>我们可以从这两个例子出发进行归纳，定义出任何<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>应用所需的步骤：</p>
+            <p>回到<a href="/post/2025-04-22-mbml-murder-mystery/">第 1 章</a>处理谋杀之谜时，我们首先从犯罪现场收集证据，然后运用我们自己的知识来构建这起谋杀的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">概率模型</a>。我们以观测变量的形式，把犯罪现场的证据整合进<a href="/post/2025-04-21-mbml-introduction/">模型</a>，并执行<a href="/post/2025-04-21-mbml-introduction/">推断</a>来回答我们关心的查询：每个嫌疑人是凶手的<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>是多少？随后我们评估<a href="/post/2025-04-21-mbml-introduction/">推断</a>的结果是否足够好——也就是说，<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>是否高到足以认定谋杀已被侦破？当结果不够好时，我们便收集更多数据、扩展<a href="/post/2025-04-21-mbml-introduction/">模型</a>、重新运行<a href="/post/2025-04-21-mbml-introduction/">推断</a>，最终达到了我们的目标<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>。</p>
+<p>在<a href="/post/2026-01-06-mbml-learning-skills/">第 2 章</a>评估求职者技能时，我们从参加真实测试的人那里收集数据并对这些数据进行了可视化。然后我们基于对人们如何做测试的知识建立了一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>。我们运行了<a href="/post/2025-04-21-mbml-introduction/">推断</a>，并评估出结果不够好。我们诊断了问题、扩展了<a href="/post/2025-04-21-mbml-introduction/">模型</a>，然后对原始<a href="/post/2025-04-21-mbml-introduction/">模型</a>和扩展后的<a href="/post/2025-04-21-mbml-introduction/">模型</a>都进行了评估，以量化改进程度，并检查改进后的<a href="/post/2025-04-21-mbml-introduction/">模型</a>是否达到了我们的成功标准。</p>
+<p>我们可以从这两个例子出发进行归纳，定义出任何<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>应用所需的步骤：</p>
 <ol>
-<li>收集用于训练和评估<a href="/post/2025-04-21-mbml-introduction">模型</a>的数据。</li>
+<li>收集用于训练和评估<a href="/post/2025-04-21-mbml-introduction/">模型</a>的数据。</li>
 <li>收集知识，以帮助做出恰当的建模假设。</li>
 <li>可视化数据，以更好地理解它、检查数据问题，并获得对有用建模假设的洞见。</li>
-<li>构建一个<a href="/post/2025-04-21-mbml-introduction">模型</a>，使其捕捉关于问题领域的知识，并与你对数据的理解相一致。</li>
-<li>执行<a href="/post/2025-04-21-mbml-introduction">推断</a>，利用数据来固定其他变量的取值，从而对我们关心的变量做出预测。</li>
-<li>使用某种<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">评估指标</a>来评估结果，看它们是否满足目标应用的成功标准。</li>
+<li>构建一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>，使其捕捉关于问题领域的知识，并与你对数据的理解相一致。</li>
+<li>执行<a href="/post/2025-04-21-mbml-introduction/">推断</a>，利用数据来固定其他变量的取值，从而对我们关心的变量做出预测。</li>
+<li>使用某种<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">评估指标</a>来评估结果，看它们是否满足目标应用的成功标准。</li>
 </ol>
 <p>在（通常的）系统第一次未能满足成功标准的情况下，还需要额外的两个步骤：</p>
 <ol start="7">
-<li>诊断那些正在降低预测准确度的问题。<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">可视化</a>是一个强大的工具，能把数据、<a href="/post/2025-04-21-mbml-introduction">模型</a>或<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>的问题暴露出来。<a href="/post/2025-04-21-mbml-introduction">推断</a>问题也可以用从<a href="/post/2025-04-21-mbml-introduction">模型</a>采样得到的合成数据来诊断（正如我们在<a href="/post/2026-01-06-mbml-learning-skills">第 2 章</a>中所看到的）。在这个阶段，如果<a href="/post/2025-04-21-mbml-introduction">推断</a><a href="/post/2025-04-21-mbml-introduction">算法</a>耗时过长而无法完成，可能还需要诊断性能问题。</li>
-<li>改进系统——这可能意味着改进数据、<a href="/post/2025-04-21-mbml-introduction">模型</a>、<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">可视化</a>、<a href="/post/2025-04-21-mbml-introduction">推断</a>或评估。</li>
+<li>诊断那些正在降低预测准确度的问题。<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">可视化</a>是一个强大的工具，能把数据、<a href="/post/2025-04-21-mbml-introduction/">模型</a>或<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>的问题暴露出来。<a href="/post/2025-04-21-mbml-introduction/">推断</a>问题也可以用从<a href="/post/2025-04-21-mbml-introduction/">模型</a>采样得到的合成数据来诊断（正如我们在<a href="/post/2026-01-06-mbml-learning-skills/">第 2 章</a>中所看到的）。在这个阶段，如果<a href="/post/2025-04-21-mbml-introduction/">推断</a><a href="/post/2025-04-21-mbml-introduction/">算法</a>耗时过长而无法完成，可能还需要诊断性能问题。</li>
+<li>改进系统——这可能意味着改进数据、<a href="/post/2025-04-21-mbml-introduction/">模型</a>、<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">可视化</a>、<a href="/post/2025-04-21-mbml-introduction/">推断</a>或评估。</li>
 </ol>
-<p>这两个阶段需要不断重复，直到系统达到目标应用所需的性能水平。当使用自动化<a href="/post/2025-04-21-mbml-introduction">推断</a>软件时，<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>可以让这种反复改进的过程快得多，因为扩展或修改一个<a href="/post/2025-04-21-mbml-introduction">模型</a>非常容易，而<a href="/post/2025-04-21-mbml-introduction">推断</a>随后就可以立即应用到修改后的<a href="/post/2025-04-21-mbml-introduction">模型</a>上。这使得我们可以对若干个<a href="/post/2025-04-21-mbml-introduction">模型</a>进行快速探索，而其中每一个若靠手工编写代码都会非常缓慢。</p>
+<p>这两个阶段需要不断重复，直到系统达到目标应用所需的性能水平。当使用自动化<a href="/post/2025-04-21-mbml-introduction/">推断</a>软件时，<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>可以让这种反复改进的过程快得多，因为扩展或修改一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>非常容易，而<a href="/post/2025-04-21-mbml-introduction/">推断</a>随后就可以立即应用到修改后的<a href="/post/2025-04-21-mbml-introduction/">模型</a>上。这使得我们可以对若干个<a href="/post/2025-04-21-mbml-introduction/">模型</a>进行快速探索，而其中每一个若靠手工编写代码都会非常缓慢。</p>
 <p>这个机器学习生命周期的各个阶段可以用一张流程图来说明：</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/Lifecycle.png">
@@ -126,7 +126,7 @@
     </p>
 <p>当我们继续进入下一个案例研究时，请把这张生命周期流程图记在心里——它将持续作为解决机器学习问题的模板而发挥作用。</p>
 <hr>
-<p>下一章：<a href="/post/2026-07-26-mbml-trueskill">匹配你的对手</a></p>
+<p>下一章：<a href="/post/2026-07-26-mbml-trueskill/">匹配你的对手</a></p>
 
         </div>
 
@@ -327,6 +327,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -348,22 +364,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -389,7 +389,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

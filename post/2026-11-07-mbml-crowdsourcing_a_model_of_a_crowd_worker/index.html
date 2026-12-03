@@ -108,7 +108,7 @@
         </a>
     </p>
 <p>表 7.1：可用于标注每条消息的九个主要类别。主要类别又被进一步细分为总共 50 个次级类别（详见 Morrow 等人 [2011]）。</p>
-<p>此外，每条消息还允许拥有多个标签，例如&quot;缺水&quot;和&quot;医疗紧急情况&rdquo;——它们可以是主类别和次类别的混合。这些标注上的复杂性会使得开发<a href="/post/2025-04-21-mbml-introduction">模型</a>更加困难，却不会带来太多价值。与其去处理这些复杂性，不如在开发<a href="/post/2025-04-21-mbml-introduction">模型</a>时采用一种更简单的设定：每条消息从一组可能的标签中获得单一一个标签。</p>
+<p>此外，每条消息还允许拥有多个标签，例如&quot;缺水&quot;和&quot;医疗紧急情况&rdquo;——它们可以是主类别和次类别的混合。这些标注上的复杂性会使得开发<a href="/post/2025-04-21-mbml-introduction/">模型</a>更加困难，却不会带来太多价值。与其去处理这些复杂性，不如在开发<a href="/post/2025-04-21-mbml-introduction/">模型</a>时采用一种更简单的设定：每条消息从一组可能的标签中获得单一一个标签。</p>
 <h3 id="一种更简单的设定">一种更简单的设定</h3>
 <p>从大量带噪声的众包标注中推断出高质量标签的问题，出现在许多应用中。为了考察不同方法在大规模场景下的效果，一家名为 CrowdFlower（现更名为 Appen）的公司早在 2013 年就举办了 CrowdScale 共享任务挑战赛（CrowdScale Shared Task Challenge）。在这场竞赛中，不同的系统相互比拼，看谁能在给定大量带噪声标注的情况下，为一组消息推断出最好的标签。为了这场竞赛，CrowdFlower 创建了一个关于天气的推文数据集，附带约 55 万条来自不同众包工作者的标注（这在当时是一个前所未有的数量）。为了评估所推断标签的质量，CrowdFlower 还提供了一组高质量的标签用作基准真值。在众包的语境下，这样的标签常被称为<strong>金标签</strong>（gold labels），以区别于工作者提供的标签。</p>
 <p>
@@ -148,31 +148,31 @@
     </p>
 <p>表 7.3：来自 CrowdFlower 数据集的样本数据，包含 (a) 经挑选后很可能与天气相关的推文，(b) 工作者标签，以及 (c) 金标签。</p>
 <h3 id="使用两个以上的标签">使用两个以上的标签</h3>
-<p>在这个天气设定中，每条推文的真实标签可以取四个可能值之一：正面、负面、中性或无关。我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>中需要有一个变量来表示这个真实标签，我们把它称为 <code>trueLabel</code>。像往常一样，我们会记录下构建这个<a href="/post/2025-04-21-mbml-introduction">模型</a>时所做的所有假设。于是我们的第一个假设是：</p>
+<p>在这个天气设定中，每条推文的真实标签可以取四个可能值之一：正面、负面、中性或无关。我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>中需要有一个变量来表示这个真实标签，我们把它称为 <code>trueLabel</code>。像往常一样，我们会记录下构建这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>时所做的所有假设。于是我们的第一个假设是：</p>
 <ul>
 <li>每条推文都有一个真实标签，它是以下集合之一：正面、负面、中性或无关。</li>
 </ul>
-<p>由于 <code>trueLabel</code> 可以取多于两个的值，我们需要使用<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>作为该变量的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验分布</a>或<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>。回想一下，我们第一次遇到<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>是在 6.5 节，当时我们处理的是一个同样可以取多于两个值的致敏类别变量。需要记住的重要一点是，<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>是 <a href="/post/2025-04-22-mbml-murder-mystery">Bernoulli 分布</a>针对具有多于两个可能值的变量的扩展。</p>
-<p>在推断一条推文具有哪个标签时，知道某些标签是否比其他标签更常见是非常有用的。例如，如果这组推文经过挑选使其尽可能相关，那么我们可能会预期&quot;无关&quot;标签会较少出现。我们可以把这一知识纳入<a href="/post/2025-04-21-mbml-introduction">模型</a>，方法是学习一条推文取每个标签的<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>——实际上这意味着学习一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>的参数。我们此前在 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">2.6 节</a>遇到过类似情形，当时我们用一个 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">beta 分布</a>来学习一个 Bernoulli 分布取真的<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>。在这里，我们想要学习与一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>中每个可能值相关联的概率。我们需要一种 beta 分布的扩展形式，它能够处理学习一组加起来等于 1 的概率值。幸运的是，这样的分布确实存在：它被称为 <strong>Dirichlet 分布</strong>（Dirichlet distribution）——其<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">概率密度函数</a>由下式给出：</p>
-$$\mathit{Dirichlet}(\mathbf{x}; \boldsymbol{\alpha}) = \frac{x_1^{\alpha_1} x_2^{\alpha_2} \dots x_K^{\alpha_K}}{\mathrm{B}(\boldsymbol{\alpha})} \quad (7.1)$$<p>其中 $K$ 是该变量可以取值的个数，$\mathbf{x}$ 是一个加起来等于 1 的概率值数组，$\boldsymbol{\alpha}$ 是作为该分布参数的计数数组。这里的 $\mathrm{B}(\boldsymbol{\alpha})$ 是我们在 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">beta 分布</a>密度中遇到过的 beta 函数的多变量形式（见 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">2.6 节</a>）。当 $K$ 为 2 时，式 (7.1) 就与式 (2.22) 给出的 beta 密度完全相同——这意味着 beta 分布恰好等同于 $K=2$ 的 Dirichlet 分布。</p>
-<p>对于我们的设定，我们有四个可能的标签，因此 $K$ 等于 4。我们想要为这四个可能的标签各学习一个概率，即一个包含四个概率的数组。既然我们想要学习这个数组，就需要为它创建一个<a href="/post/2025-04-22-mbml-murder-mystery">随机变量</a>——我们把它称为 <code>probLabel</code>。注意，这个变量的取值是一个概率值数组，而不仅仅是一个值。我们需要为 <code>probLabel</code> 选择一个<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验分布</a>，以便在看到任何数据之前，把我们关于这个概率数组的知识编码进去。既然我们不想事先对这些概率做任何假设，我们可以选择一个均匀的 Dirichlet 分布，它对任何加起来等于 1 的概率值数组都赋予相等的概率。这样一个均匀 Dirichlet 分布可以通过把所有计数参数都设为 1 来创建，写作 $\mathit{Dirichlet}(1,1,1,1)$。</p>
-<p>我们现在已经为<a href="/post/2025-04-21-mbml-introduction">模型</a>定义了两个变量：为每条推文定义的 <code>trueLabel</code> 变量，以及给出每个标签概率的一个单一的、全局的 <code>probLabel</code> 变量。我们可以把这些变量连接成一个如图 7.3 所示的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>，其中 <code>Discrete</code> <a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>定义了 <code>trueLabel</code> 上的一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>，其参数是概率数组 <code>probLabel</code>。由于每条推文都有一个标签，<code>trueLabel</code> 变量位于跨越所有推文的一个<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">板块</a>（plate）之内。</p>
+<p>由于 <code>trueLabel</code> 可以取多于两个的值，我们需要使用<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>作为该变量的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">先验分布</a>或<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">后验分布</a>。回想一下，我们第一次遇到<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>是在 6.5 节，当时我们处理的是一个同样可以取多于两个值的致敏类别变量。需要记住的重要一点是，<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>是 <a href="/post/2025-04-22-mbml-murder-mystery/">Bernoulli 分布</a>针对具有多于两个可能值的变量的扩展。</p>
+<p>在推断一条推文具有哪个标签时，知道某些标签是否比其他标签更常见是非常有用的。例如，如果这组推文经过挑选使其尽可能相关，那么我们可能会预期&quot;无关&quot;标签会较少出现。我们可以把这一知识纳入<a href="/post/2025-04-21-mbml-introduction/">模型</a>，方法是学习一条推文取每个标签的<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>——实际上这意味着学习一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>的参数。我们此前在 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">2.6 节</a>遇到过类似情形，当时我们用一个 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">beta 分布</a>来学习一个 Bernoulli 分布取真的<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>。在这里，我们想要学习与一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>中每个可能值相关联的概率。我们需要一种 beta 分布的扩展形式，它能够处理学习一组加起来等于 1 的概率值。幸运的是，这样的分布确实存在：它被称为 <strong>Dirichlet 分布</strong>（Dirichlet distribution）——其<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">概率密度函数</a>由下式给出：</p>
+$$\mathit{Dirichlet}(\mathbf{x}; \boldsymbol{\alpha}) = \frac{x_1^{\alpha_1} x_2^{\alpha_2} \dots x_K^{\alpha_K}}{\mathrm{B}(\boldsymbol{\alpha})} \quad (7.1)$$<p>其中 $K$ 是该变量可以取值的个数，$\mathbf{x}$ 是一个加起来等于 1 的概率值数组，$\boldsymbol{\alpha}$ 是作为该分布参数的计数数组。这里的 $\mathrm{B}(\boldsymbol{\alpha})$ 是我们在 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">beta 分布</a>密度中遇到过的 beta 函数的多变量形式（见 <a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">2.6 节</a>）。当 $K$ 为 2 时，式 (7.1) 就与式 (2.22) 给出的 beta 密度完全相同——这意味着 beta 分布恰好等同于 $K=2$ 的 Dirichlet 分布。</p>
+<p>对于我们的设定，我们有四个可能的标签，因此 $K$ 等于 4。我们想要为这四个可能的标签各学习一个概率，即一个包含四个概率的数组。既然我们想要学习这个数组，就需要为它创建一个<a href="/post/2025-04-22-mbml-murder-mystery/">随机变量</a>——我们把它称为 <code>probLabel</code>。注意，这个变量的取值是一个概率值数组，而不仅仅是一个值。我们需要为 <code>probLabel</code> 选择一个<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">先验分布</a>，以便在看到任何数据之前，把我们关于这个概率数组的知识编码进去。既然我们不想事先对这些概率做任何假设，我们可以选择一个均匀的 Dirichlet 分布，它对任何加起来等于 1 的概率值数组都赋予相等的概率。这样一个均匀 Dirichlet 分布可以通过把所有计数参数都设为 1 来创建，写作 $\mathit{Dirichlet}(1,1,1,1)$。</p>
+<p>我们现在已经为<a href="/post/2025-04-21-mbml-introduction/">模型</a>定义了两个变量：为每条推文定义的 <code>trueLabel</code> 变量，以及给出每个标签概率的一个单一的、全局的 <code>probLabel</code> 变量。我们可以把这些变量连接成一个如图 7.3 所示的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>，其中 <code>Discrete</code> <a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子</a>定义了 <code>trueLabel</code> 上的一个<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>，其参数是概率数组 <code>probLabel</code>。由于每条推文都有一个标签，<code>trueLabel</code> 变量位于跨越所有推文的一个<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>（plate）之内。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/CrowdSourcing_DirichletDiscrete.png">
             <img class="mx-auto" alt="图 7.3" src="/uploads/CrowdSourcing_DirichletDiscrete.png" />
         </a>
     </p>
-<p>图 7.3：一个<a href="/post/2025-04-21-mbml-introduction">模型</a>，其中一条推文的真实标签取每个可能值的概率由概率数组 <code>probLabel</code> 给出。</p>
-<p>在图 7.3 的<a href="/post/2025-04-21-mbml-introduction">模型</a>中，两个变量都没有被观测。特别是，我们并不观测 <code>trueLabel</code>，因为我们需要从工作者的标签来推断它。因此，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>，把众包工作者及其标签也包含进来。</p>
+<p>图 7.3：一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>，其中一条推文的真实标签取每个可能值的概率由概率数组 <code>probLabel</code> 给出。</p>
+<p>在图 7.3 的<a href="/post/2025-04-21-mbml-introduction/">模型</a>中，两个变量都没有被观测。特别是，我们并不观测 <code>trueLabel</code>，因为我们需要从工作者的标签来推断它。因此，我们需要扩展我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，把众包工作者及其标签也包含进来。</p>
 <h3 id="纳入众包工作者的标签">纳入众包工作者的标签</h3>
 <p>
         <a data-fancybox="gallery" href="/uploads/blocks-159778631-crop.jpg">
             <img class="mx-auto" alt="积木" src="/uploads/blocks-159778631-crop.jpg" />
         </a>
     </p>
-<p>我们可以把前几章中<a href="/post/2025-04-21-mbml-introduction">模型</a>的组成部分当作构建新<a href="/post/2025-04-21-mbml-introduction">模型</a>的积木来使用。</p>
-<p>在本章中，我们会发现自己在复用前几章开发的<a href="/post/2025-04-21-mbml-introduction">模型</a>片段。能够借用已有的模型组件，是<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>一个非常有用的优势。这意味着，我们往往可以用大块的、预先存在的部件来构建<a href="/post/2025-04-21-mbml-introduction">模型</a>，而不必每次都从零开始设计。</p>
-<p>我们需要对这样一种情形建模：一个众包工作者正试图弄清一条推文的正确标签。这与第 2 章中的情形类似，当时一名考生正试图弄清一道题目的正确答案。在那个<a href="/post/2025-04-21-mbml-introduction">模型</a>中，我们假设考生要么具备回答某道题所需的技能，要么不具备。在这里，我们将做一个类似的假设：</p>
+<p>我们可以把前几章中<a href="/post/2025-04-21-mbml-introduction/">模型</a>的组成部分当作构建新<a href="/post/2025-04-21-mbml-introduction/">模型</a>的积木来使用。</p>
+<p>在本章中，我们会发现自己在复用前几章开发的<a href="/post/2025-04-21-mbml-introduction/">模型</a>片段。能够借用已有的模型组件，是<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>一个非常有用的优势。这意味着，我们往往可以用大块的、预先存在的部件来构建<a href="/post/2025-04-21-mbml-introduction/">模型</a>，而不必每次都从零开始设计。</p>
+<p>我们需要对这样一种情形建模：一个众包工作者正试图弄清一条推文的正确标签。这与第 2 章中的情形类似，当时一名考生正试图弄清一道题目的正确答案。在那个<a href="/post/2025-04-21-mbml-introduction/">模型</a>中，我们假设考生要么具备回答某道题所需的技能，要么不具备。在这里，我们将做一个类似的假设：</p>
 <ul>
 <li>当一个工作者查看一条推文时，他要么能够弄清真实标签是什么，要么不能。</li>
 </ul>
@@ -185,25 +185,25 @@ $$\mathit{Dirichlet}(\mathbf{x}; \boldsymbol{\alpha}) = \frac{x_1^{\alpha_1} x_2
 <ul>
 <li>如果一个工作者无法确定真实标签，他将均匀随机地选择一个标签。</li>
 </ul>
-<p>根据假设 7.3，如果 <code>isCorrect</code> 为真，那么 <code>workerLabel</code> 就只是 <code>trueLabel</code> 的一份拷贝。但根据假设 7.4，如果 <code>isCorrect</code> 为假，那么 <code>workerLabel</code> 必须转而服从均匀分布。为了在这两种建模 <code>workerLabel</code> 的方式之间切换，我们可以使用<a href="https://www.mbmlbook.com/Asthma_Modelling_with_gates.html#gate">门</a>（gate），就像我们在上一章（6.4 节）所做的那样。对于假设 7.3，我们需要一个在 <code>isCorrect</code> 为真时开启的门，其中包含一个 <code>Copy</code> 因子，把 <code>trueLabel</code> 的值拷贝到 <code>workerLabel</code> 中。<code>Copy</code> 因子是一个<a href="/post/2026-05-19-mbml-learning-skills_a_model_is_a_set_of_assumptions">确定性因子</a>，它赋予子变量取与父变量相同值的概率 1.0，赋予所有其他值的概率 0.0。为了对假设 7.4 建模，我们需要第二个门，它在 <code>isCorrect</code> 为假时开启，并包含一个 <code>Uniform</code> 因子，赋予 <code>workerLabel</code> 一个均匀的<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>。针对单条推文得到的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>如图 7.4 所示。</p>
+<p>根据假设 7.3，如果 <code>isCorrect</code> 为真，那么 <code>workerLabel</code> 就只是 <code>trueLabel</code> 的一份拷贝。但根据假设 7.4，如果 <code>isCorrect</code> 为假，那么 <code>workerLabel</code> 必须转而服从均匀分布。为了在这两种建模 <code>workerLabel</code> 的方式之间切换，我们可以使用<a href="https://www.mbmlbook.com/Asthma_Modelling_with_gates.html#gate">门</a>（gate），就像我们在上一章（6.4 节）所做的那样。对于假设 7.3，我们需要一个在 <code>isCorrect</code> 为真时开启的门，其中包含一个 <code>Copy</code> 因子，把 <code>trueLabel</code> 的值拷贝到 <code>workerLabel</code> 中。<code>Copy</code> 因子是一个<a href="/post/2026-05-19-mbml-learning-skills_a_model_is_a_set_of_assumptions/">确定性因子</a>，它赋予子变量取与父变量相同值的概率 1.0，赋予所有其他值的概率 0.0。为了对假设 7.4 建模，我们需要第二个门，它在 <code>isCorrect</code> 为假时开启，并包含一个 <code>Uniform</code> 因子，赋予 <code>workerLabel</code> 一个均匀的<a href="https://www.mbmlbook.com/Asthma_Discovering_sensitization_classes.html#discrete_distribution">离散分布</a>。针对单条推文得到的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>如图 7.4 所示。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/CrowdSourcing_SingleTweetLabel.png">
             <img class="mx-auto" alt="图 7.4" src="/uploads/CrowdSourcing_SingleTweetLabel.png" />
         </a>
     </p>
-<p>图 7.4：针对单条推文的所有工作者标签的<a href="/post/2025-04-21-mbml-introduction">模型</a>。每个工作者要么能正确地弄清真实标签，要么不能，如 <code>isCorrect</code> 所示。如果他们能弄清真实标签，就把它拷贝到自己的标签中（右侧的门），否则就均匀随机地挑选一个标签（左侧的门）。得到的标签存储在 <code>workerLabel</code> 中——它显示为阴影，因为这些标签的取值对系统而言是已知的。</p>
+<p>图 7.4：针对单条推文的所有工作者标签的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。每个工作者要么能正确地弄清真实标签，要么不能，如 <code>isCorrect</code> 所示。如果他们能弄清真实标签，就把它拷贝到自己的标签中（右侧的门），否则就均匀随机地挑选一个标签（左侧的门）。得到的标签存储在 <code>workerLabel</code> 中——它显示为阴影，因为这些标签的取值对系统而言是已知的。</p>
 <h3 id="完善模型">完善模型</h3>
-<p>图 7.4 的<a href="/post/2025-04-21-mbml-introduction">模型</a>没有为 <code>isCorrect</code> 变量提供<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验</a>。我们本可以直接选一个，并假设，比如说，工作者在一定比例的时间里是正确的。但我们会做得更精细一些，让<a href="/post/2025-04-21-mbml-introduction">模型</a>去学习每个工作者正确的概率。我们把它称为该工作者的<strong>能力</strong>（ability），并把它放进一个跨越所有工作者的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">板块</a>中，以便为每个工作者赋予各自的能力。我们要做的假设是：</p>
+<p>图 7.4 的<a href="/post/2025-04-21-mbml-introduction/">模型</a>没有为 <code>isCorrect</code> 变量提供<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">先验</a>。我们本可以直接选一个，并假设，比如说，工作者在一定比例的时间里是正确的。但我们会做得更精细一些，让<a href="/post/2025-04-21-mbml-introduction/">模型</a>去学习每个工作者正确的概率。我们把它称为该工作者的<strong>能力</strong>（ability），并把它放进一个跨越所有工作者的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>中，以便为每个工作者赋予各自的能力。我们要做的假设是：</p>
 <ul>
 <li>一些工作者能够比其他人更经常地确定真实标签，但大多数工作者在大多数时候都能做到。</li>
 </ul>
-<p>由于我们预期大多数工作者在大多数时候都能确定真实标签，我们将给 <code>ability</code> 一个偏好高于 50% 的概率的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">先验分布</a>。$\mathit{Beta}(2,1)$ 分布在这里是一个合理的选择。现在我们可以把<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>图 7.3 和图 7.4，连同这个新的 <code>ability</code> 变量，组合起来，得到图 7.5 的总体<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>。在这里，我们把图 7.4 的单条推文<a href="/post/2025-04-21-mbml-introduction">模型</a>放进了一个跨越推文的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">板块</a>之内，加入了来自图 7.3 的 <code>probLabel</code>，并把 <code>ability</code> 变量作为 <code>isCorrect</code> 的父节点添加进来。</p>
+<p>由于我们预期大多数工作者在大多数时候都能确定真实标签，我们将给 <code>ability</code> 一个偏好高于 50% 的概率的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">先验分布</a>。$\mathit{Beta}(2,1)$ 分布在这里是一个合理的选择。现在我们可以把<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>图 7.3 和图 7.4，连同这个新的 <code>ability</code> 变量，组合起来，得到图 7.5 的总体<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>。在这里，我们把图 7.4 的单条推文<a href="/post/2025-04-21-mbml-introduction/">模型</a>放进了一个跨越推文的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内，加入了来自图 7.3 的 <code>probLabel</code>，并把 <code>ability</code> 变量作为 <code>isCorrect</code> 的父节点添加进来。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/CrowdSourcing_HonestWorker.png">
             <img class="mx-auto" alt="图 7.5" src="/uploads/CrowdSourcing_HonestWorker.png" />
         </a>
     </p>
-<p>图 7.5：一组众包工作者标注一组推文的总体<a href="/post/2025-04-21-mbml-introduction">模型</a>。每个工作者有不同的能力，表示他们会正确标注的推文所占的比例。</p>
+<p>图 7.5：一组众包工作者标注一组推文的总体<a href="/post/2025-04-21-mbml-introduction/">模型</a>。每个工作者有不同的能力，表示他们会正确标注的推文所占的比例。</p>
 <p>像往常一样，我们现在应当花点时间回顾一下我们的建模假设。它们汇总在表 7.4 中。</p>
 <ul>
 <li>每条推文都有一个真实标签，它是以下集合之一：正面、负面、中性或无关。</li>
@@ -212,20 +212,20 @@ $$\mathit{Dirichlet}(\mathbf{x}; \boldsymbol{\alpha}) = \frac{x_1^{\alpha_1} x_2
 <li>如果一个工作者无法确定真实标签，他将均匀随机地选择一个标签。</li>
 <li>一些工作者能够比其他人更经常地确定真实标签，但大多数工作者在大多数时候都能做到。</li>
 </ul>
-<p>表 7.4：我们的众包工作者<a href="/post/2025-04-21-mbml-introduction">模型</a>中所编码的五个假设。</p>
+<p>表 7.4：我们的众包工作者<a href="/post/2025-04-21-mbml-introduction/">模型</a>中所编码的五个假设。</p>
 <p>假设 7.1 是由设定给定的，因此是一个安全的假设。假设 7.2 看起来也很安全，因为工作者要么能弄清正确标签，要么不能。假设 7.3 是一个合理的假设——如果我们相信工作者是真心想要提供帮助、而非故意提供错误的值。如果我们转而相信存在一些试图破坏正确标注的工作者，那么我们就需要重新审视这个假设。假设 7.4 是一个简化假设——在实践中，工作者很少会随机挑选，而更可能做出最佳猜测——这个假设很可能值得日后加以改进。最后，假设 7.5 看起来是一个合理的假设，只要我们相信这项标注任务对大多数工作者在大多数时候来说足够容易。如果并非如此，那么无论如何我们大概都会陷入麻烦！</p>
-<p>我们现在有了一个完整的<a href="/post/2025-04-21-mbml-introduction">模型</a>，准备好试用它了——请继续阅读，看看它效果如何。</p>
+<p>我们现在有了一个完整的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，准备好试用它了——请继续阅读，看看它效果如何。</p>
 <h4 id="概念回顾">概念回顾</h4>
 <p><strong>金标签</strong>（gold labels）：在判断众包工作者提供的标签是否正确时，用作&quot;金标准&quot;的、质量非常高的标签。</p>
 <p><strong>情感分析</strong>（sentiment analysis）：从一段书面文字中确定一个人的情感、态度或观点的任务。</p>
-<p><strong>Dirichlet 分布</strong>（Dirichlet distribution）：定义在一组加起来等于 1 的连续概率值上的一种概率分布。Dirichlet 分布是 beta 分布的一种扩展，能够处理具有多于两个值的变量。Dirichlet 分布的<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities">概率密度函数</a>为：</p>
+<p><strong>Dirichlet 分布</strong>（Dirichlet distribution）：定义在一组加起来等于 1 的连续概率值上的一种概率分布。Dirichlet 分布是 beta 分布的一种扩展，能够处理具有多于两个值的变量。Dirichlet 分布的<a href="/post/2026-07-24-mbml-learning-skills_learning_the_guess_probabilities/">概率密度函数</a>为：</p>
 $$\mathit{Dirichlet}(\mathbf{x}; \boldsymbol{\alpha}) = \frac{x_1^{\alpha_1} x_2^{\alpha_2} \dots x_K^{\alpha_K}}{\mathrm{B}(\boldsymbol{\alpha})} \quad (7.1)$$<p>其中 $K$ 是该变量可以取值的个数，$\mathbf{x}$ 是一个加起来等于 1 的概率值数组，$\boldsymbol{\alpha}$ 是作为该分布参数的计数数组。这里的 $\mathrm{B}(\boldsymbol{\alpha})$ 是我们在 beta 分布密度中遇到过的 beta 函数的多变量形式（见 2.6 节）。当 $K$ 为 2 时，Dirichlet 分布退化为 beta 分布。</p>
 <p>Dirichlet 分布的均值是经过缩放、使其各元素之和等于 1 的计数数组——换句话说，它是 $\boldsymbol{\alpha} / \sum_k \alpha_k$。均值给出了分布质心的位置，而计数之和控制着分布的分散程度，其中更大的和意味着更窄的分布。</p>
 <h4 id="参考文献">参考文献</h4>
-<p>[Morrow et al., 2011] Morrow, N., Mock, N., Papendieck, A., and Kocmich, N. (2011). <a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence">Independent</a> Evaluation of the Ushahidi Haiti Project.</p>
+<p>[Morrow et al., 2011] Morrow, N., Mock, N., Papendieck, A., and Kocmich, N. (2011). <a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence/">Independent</a> Evaluation of the Ushahidi Haiti Project.</p>
 <p>[Liu, 2012] Liu, B. (2012). Sentiment Analysis and Opinion Mining. Synthesis Lectures on Human Language Technologies, 5(1):1–167.</p>
 <hr>
-<p>下一节：<a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model">试用工作者模型</a></p>
+<p>下一节：<a href="/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/">试用工作者模型</a></p>
 
         </div>
 
@@ -426,6 +426,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -447,22 +463,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -488,7 +488,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

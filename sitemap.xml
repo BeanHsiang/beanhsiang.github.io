@@ -2,11 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
     <loc>https://beanhsiang.github.io/categories/</loc>
-    <lastmod>2026-11-11T12:00:00+08:00</lastmod>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
   </url><url>
     <loc>https://beanhsiang.github.io/</loc>
-    <lastmod>2026-11-11T12:00:00+08:00</lastmod>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/tags/Machine-Learning/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/tags/Model-Based/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/post/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/tags/</loc>
+    <lastmod>2026-11-27T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/</loc>
+    <lastmod>2026-11-22T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/</loc>
+    <lastmod>2026-11-17T10:00:00+08:00</lastmod>
+  </url><url>
+    <loc>https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/</loc>
+    <lastmod>2026-11-12T10:00:00+08:00</lastmod>
   </url><url>
     <loc>https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/</loc>
     <lastmod>2026-11-11T12:00:00+08:00</lastmod>
@@ -17,12 +44,6 @@
     <loc>https://beanhsiang.github.io/tags/Microsoft-Foundry/</loc>
     <lastmod>2026-11-11T12:00:00+08:00</lastmod>
   </url><url>
-    <loc>https://beanhsiang.github.io/post/</loc>
-    <lastmod>2026-11-11T12:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://beanhsiang.github.io/tags/</loc>
-    <lastmod>2026-11-11T12:00:00+08:00</lastmod>
-  </url><url>
     <loc>https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/</loc>
     <lastmod>2026-11-10T12:00:00+08:00</lastmod>
   </url><url>
@@ -30,15 +51,6 @@
     <lastmod>2026-11-08T12:00:00+08:00</lastmod>
   </url><url>
     <loc>https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/</loc>
-    <lastmod>2026-11-07T10:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://beanhsiang.github.io/tags/Machine-Learning/</loc>
-    <lastmod>2026-11-07T10:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://beanhsiang.github.io/tags/Model-Based/</loc>
-    <lastmod>2026-11-07T10:00:00+08:00</lastmod>
-  </url><url>
-    <loc>https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/</loc>
     <lastmod>2026-11-07T10:00:00+08:00</lastmod>
   </url><url>
     <loc>https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/</loc>

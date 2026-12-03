@@ -30,7 +30,7 @@
     
     
     
-	<meta name="generator" content="Hugo 0.170.0">
+	<meta name="generator" content="Hugo 0.171.0">
 </head>
 
 <body>
@@ -70,6 +70,129 @@
                 <div class="col-8" id="main">
                     
 <div class="res-cons">
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-27T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月27日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>我们的社群<a href="/post/2025-04-21-mbml-introduction/">模型</a>很好地利用了众包工作者所提供的标签。但有一部分信息是我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>尚未利用的：推文本身。我们并不指望能构建一个可以准确标注推文的<a href="/post/2025-04-21-mbml-introduction/">模型</a>——如果我们能做到这一点，那就不需要人类众包工作者了！然而，我们可以构建一个能够较为准确地标注推文的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，尽管其准确度不及人类工作者。这样的<a href="/post/2025-04-21-mbml-introduction/">模型</a>之所以有用，是因为它可以对推文进行<strong>分诊</strong>（triage）——换句话说，判断一条推文是否可能与紧急情况有关，如果是，就把它以高优先级送去标注。</p>
+<p>为了预测每条推文的标签，我们可以构建一个<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>。我们可以使用第 4 章中的那个，但我们转而使用一个更简单的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>，它基于以下假设：</p>
+<ul>
+<li>一条推文包含某个特定词语的概率，仅依赖于该推文的真实标签。</li>
+</ul>
+<p>为了对这个假设建模，我们需要一个变量来表示推文中一个被观测到的词语。为了表示一个词语，我们假设我们拥有一个包含所有想要表示的词语的<strong>词汇表</strong>（vocabulary）。然后，推文中的一个词语将被表示为这个词汇表中的一个索引——0 表示词汇表中的第一个词，1 表示第二个词，以此类推。我们将使用一个名为 <code>word</code> 的变量来表示每个词语，并把它放进一个跨越推文中所有词语的<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内，同时也放进已有的推文<a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板块</a>之内，因为每条推文中的词语各不相同。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-22T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月22日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>在上一节中，我们的带偏见工作者<a href="/post/2025-04-21-mbml-introduction/">模型</a>由于缺乏数据而未能提升准确率。更具体地说，每个工作者都没有足够的数据，让<a href="/post/2025-04-21-mbml-introduction/">模型</a>去学习一个能表示其偏见的个性化<a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence/">条件概率表</a>。要思考如何解决这个问题，请回想 6.5 节，当时我们在学习儿童如何获得或失去过敏。我们没有去学习每个孩子获得或失去每种过敏的概率，而是把孩子们分成若干类别，并为一个类别中的所有孩子学习共同的概率。我们在这里可以使用完全相同的技巧！</p>
+<p>把我们的工作者分组似乎是合理的，因为我们可能会预期，存在若干具有相似行为的工作者<strong>社群</strong>（communities）。我们在为图 7.9 挑选工作者混淆矩阵时就看到了这一点——许多工作者的混淆矩阵非常相似。例如，似乎存在一个非常细心、给出质量很高标签的工作者社群，另一个在判断哪些推文相关或不相关上会犯错的社群，一个较小的、会混淆&quot;中性&quot;和&quot;负面&quot;标签的工作者社群，等等。如果我们把<a href="/post/2025-04-21-mbml-introduction/">模型</a>切换为学习整个社群（而非个别工作者）的<a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence/">条件概率表</a>，那么我们训练每个 CPT 就会有多得多的数据。更多的数据将意味着推断出的 CPT 更确定，从而有望带来更好的准确率。这正是 Venanzi 等人 [2014] 所采取的方法，他们开发了一个与我们现在将要探讨的<a href="/post/2025-04-21-mbml-introduction/">模型</a>非常相似的模型。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-17T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月17日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>我们已经发现，一些众包工作者对于具有某个特定真实标签的推文，会偏向于某些错误的标签。例如，一些工作者倾向于把本应标注为&quot;正面&quot;或&quot;负面&quot;的推文赋予&quot;中性&quot;标签。这与我们的假设 7.4 相矛盾，后者声称：如果一个工作者无法确定真实标签，他将均匀随机地选择一个标签。事实上，工作者并不是随机选择标签的。他们转而以一种依赖于真实标签的、带偏见的方式来选择标签。如果我们查看图 7.9 中的混淆矩阵，就能看到每个工作者所犯的错误种类各不相同。这些混淆矩阵清晰地描述了每个工作者所犯的错误。要是我们能让<a href="/post/2025-04-21-mbml-introduction/">模型</a>学到每个工作者的混淆矩阵就好了，那样它就可以利用这一点来提升准确率。例如，对于把真实标签为&quot;负面&quot;的推文错误地赋予&quot;中性&quot;标签的工作者，我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>可以学到：当该工作者提供&quot;中性&quot;标签时，这实际上是&quot;负面&quot;标签的证据。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-12T02:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月12日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>为了试用这个<a href="/post/2025-04-21-mbml-introduction/">模型</a>，我们必须定义一些训练集和验证集。对于验证集，我们需要知道正确标签，才能评估我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。因此，我们的验证集必须只包含那些我们拥有金标签的推文。我们将使用 950 条带金标签推文中的 70% 作为验证集，这样如果我们想在训练中使用金标签，仍有一些金标签可用。至于训练集，我们将使用剩下 30% 的带金标签推文，再加上从其余推文中随机挑选的一部分，使总数达到 20,000 条推文。这些数据集的完整统计如下：</p>
+<ul>
+<li>训练集：20,000 条推文，来自 1,788 名工作者的 54,440 个标签；</li>
+<li>验证集：683 条推文，来自 764 名工作者的 3,637 个标签。</li>
+</ul>
+<p>为了训练我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，我们将把 20,000 条训练集推文作为观测数据。目前，我们在训练期间不会以任何方式使用金标签。正如我们在全书中一贯所做的那样，我们将使用<a href="/post/2026-07-29-mbml-trueskill_a_solution_expectation_propagation/">期望传播</a>来推断所有未观测变量上的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs/">后验分布</a>。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" target="_blank">阅读全文</a></p>
+    </article>
+    
     
     
     <article class="post">
@@ -262,129 +385,6 @@
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-11-02T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年11月2日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>2010 年，一场 7.0 级地震袭击了海地，造成大量人员伤亡和大范围破坏。随后展开的人道主义援助工作因通信系统、交通设施和电力网络的损毁而受阻。来自受灾地区人们发出的消息，成为救援人员至关重要的信息来源。但这些消息需要经过分诊和归类——而承担这项工作的志愿者，其能力、偏见和细心程度各不相同。在未来的危机中，<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>能否利用这些相互矛盾且充满噪声的信息，来推断出地面上的真实状况呢？</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-10-31T14:00:00Z" class="post-meta meta-date dt-published">
-    2026年10月31日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/GitHub-Copilot' target="_blank">GitHub Copilot</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>VS Code 最近把 Agent 的执行安全问题摆到了更显眼的位置：Copilot Agent 不再只是生成文本，它还可能执行终端命令、启动语言服务器、调用 MCP Server，并访问网络。于是，很多人第一次遇到 <code>Permission denied</code>、命令无法启动、依赖下载失败，或者看到“Allow Outside Sandbox”时，往往不知道这是权限问题、沙箱策略问题，还是运行环境缺少依赖。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-10-27T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年10月27日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>既然我们的建模工具箱里有了<a href="/post/2026-10-22-mbml-asthma_modelling_with_gates">门</a>，我们就可以扩展过敏<a href="/post/2025-04-21-mbml-introduction">模型</a>，让不同的孩子能够拥有不同的过敏获得与丢失模式。你也许还记得，在<a href="/post/2026-10-12-mbml-asthma_trying_out_the_model">第 6.2 节</a>中，我们想要做的模型改动是编码这个修改后的假设：</p>
-<blockquote>
-<p><strong>5</strong> 与特定<a href="/post/2026-10-07-mbml-asthma_a_model_of_allergies">过敏原</a>初始致敏、获得致敏或保持致敏相关的<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>，对每个<strong>致敏类别</strong>中的所有孩子都是相同的。</p>
-</blockquote>
-<p>这个假设要求每个孩子都属于某个致敏类别，但我们并不知道每个孩子属于哪个类别。我们可以用一个针对每个孩子的 <code>sensClass</code> <a href="/post/2025-04-22-mbml-murder-mystery">随机变量</a>来表示这种未知的类别归属，它取值为 $0, 1, 2, \dots$，取决于孩子在类别 0、类别 1，等等。因为这个变量可以取多于两个的值，我们不能用 <a href="/post/2025-04-22-mbml-murder-mystery">Bernoulli 分布</a>来表示它的不确定取值。相反，我们需要一个<strong>离散分布</strong>（discrete distribution），它是 Bernoulli 分布向“取多于两个值的变量”的推广。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-10-22T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年10月22日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>
-        <a data-fancybox="gallery" href="/uploads/shutterstock_326319896_small.jpg">
-            <img class="mx-auto" alt="门" src="/uploads/shutterstock_326319896_small.jpg" />
-        </a>
-    </p>
-<p><em>门允许<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>的一部分被打开或关闭。</em></p>
-<p>在上一节中，我们看到了如何通过手工推断一个“在多个可选过程之间做选择”的<a href="/post/2025-04-22-mbml-murder-mystery">随机变量</a>上的<a href="/post/2025-05-12-mbml-murder-mystery_updating_our_beliefs">后验分布</a>，来比较这些可选过程。现在我们将看到如何通过定义一个合适的<a href="/post/2025-04-21-mbml-introduction">模型</a>、并在该模型内执行<a href="/post/2025-04-21-mbml-introduction">推断</a>来完成同样的计算。为此，我们需要一种新的建模结构，它允许在模型中表示各种可选项。我们可以用来做这件事的建模结构称为<strong>门</strong>（gate），如 Minka and Winn [2009] 所述。</p>
-<p>门把<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>的一部分包围起来，并根据一个称为<strong>选择变量</strong>（selector variable）的随机变量的状态来打开或关闭这部分。当选择变量取某个特定值（称为<strong>键</strong>，key）时，门是打开的；对所有其他取值，门是关闭的。图 6.11 的因子图中展示了一个门的例子。门以一个虚线矩形表示，键值（<code>true</code>）位于左上角。选择变量 <code>selector</code> 有一条边连接到门——边上的箭头表明门被视为选择变量的子节点。当 <code>selector</code> 等于 <code>true</code> 时，门是打开的，于是 <code>x</code> 服从 Bernoulli(0.2) 分布。否则门是关闭的，<code>x</code> 服从<a href="/post/2025-04-22-mbml-murder-mystery">均匀分布</a>，因为此时它没有连接到任何<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
 
 
 
@@ -493,6 +493,22 @@
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -514,22 +530,6 @@
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -555,7 +555,7 @@
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

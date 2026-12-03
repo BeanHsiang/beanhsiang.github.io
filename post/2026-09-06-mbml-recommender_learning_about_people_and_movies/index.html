@@ -107,7 +107,7 @@
             <img class="mx-auto" alt="表 5.1" src="/uploads/LikeDislikeTable.png" />
         </a>
     </p>
-<p><em>表 5.1：一张表格，显示用于训练推荐系统的那类数据。每一行是一部电影，每一列是一个人。填充的单元格表示某人已经说出他喜欢或不喜欢某部电影。空白的单元格表示我们没有任何关于这个人是否喜欢这部电影的信息，因此正是我们可以做出喜欢/不喜欢预测的地方。为某人一列中的每个空白单元格都做出这样的预测，就能让我们为那个人做出电影推荐——例如，推荐那部这个人最有可能喜欢（<a href="/post/2025-04-22-mbml-murder-mystery">概率</a>最高）的电影。</em></p>
+<p><em>表 5.1：一张表格，显示用于训练推荐系统的那类数据。每一行是一部电影，每一列是一个人。填充的单元格表示某人已经说出他喜欢或不喜欢某部电影。空白的单元格表示我们没有任何关于这个人是否喜欢这部电影的信息，因此正是我们可以做出喜欢/不喜欢预测的地方。为某人一列中的每个空白单元格都做出这样的预测，就能让我们为那个人做出电影推荐——例如，推荐那部这个人最有可能喜欢（<a href="/post/2025-04-22-mbml-murder-mystery/">概率</a>最高）的电影。</em></p>
 <p>表 5.1 中的空白单元格表示我们不知道这个人是否喜欢这部电影。这样的空白单元格必然存在——我们不可能就每一部电影都去询问每一个人，而且即便我们这样做了，也总会有某个人还没看过的电影。我们的推荐系统的目标，可以被看作是填补这些空白单元格。换句话说，给定一个人和一部电影，预测他会喜欢还是不喜欢那部电影。那么，我们该如何着手做出这样的预测呢？</p>
 <h3 id="刻画电影">刻画电影</h3>
 <p>让我们从思考如何刻画一部电影开始。直观地讲，我们可以假设每部电影都具有某些<strong>特质</strong>（trait），比如它是逃避现实的还是写实的、是动作片还是情感片、是搞笑的还是严肃的。如果我们把某个特定的特质想象成一条线，我们就可以想象把电影放置在那条线上，就像这样：</p>
@@ -139,36 +139,36 @@
         </a>
     </p>
 <p><em>图 5.5：一个被放置在线中间的人，会被预期并不在意一部电影是动作片还是情感片。</em></p>
-<p>我们希望用这样一种方法来做出个性化的推荐。问题在于，我们并不知道电影落在线上的什么位置，也不知道人落在线上的什么位置。幸运的是，我们可以用<a href="/post/2025-04-21-mbml-introduction">基于模型的机器学习</a>，借助一个合适的<a href="/post/2025-04-21-mbml-introduction">模型</a>来推断出这两者。</p>
+<p>我们希望用这样一种方法来做出个性化的推荐。问题在于，我们并不知道电影落在线上的什么位置，也不知道人落在线上的什么位置。幸运的是，我们可以用<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>，借助一个合适的<a href="/post/2025-04-21-mbml-introduction/">模型</a>来推断出这两者。</p>
 <h3 id="一个特质的模型">一个特质的模型</h3>
-<p>让我们为刚才描述的动作/情感特质构建一个<a href="/post/2025-04-21-mbml-introduction">模型</a>。首先，让我们陈述几条从上面的描述中得出的假设：</p>
+<p>让我们为刚才描述的动作/情感特质构建一个<a href="/post/2025-04-21-mbml-introduction/">模型</a>。首先，让我们陈述几条从上面的描述中得出的假设：</p>
 <ol>
 <li>每部电影都可以由它在特质线上的位置来刻画，这个位置表示为一个连续数值。</li>
 <li>一个人的偏好可以由他在特质线上的位置来刻画，同样表示为一个连续数值。</li>
 </ol>
-<p>在我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>中，我们将用一个 <code>trait</code> 变量来表示每部电影在特质线上的位置。由于它在各部电影之间被复制，这个变量需要放在一个 movies <a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data">板</a>之内。我们还需要一个变量来表示这个人在线上的位置，我们将称之为 <code>preference</code>，因为它编码了这个人关于该特质的偏好。为了做出预测，我们需要一个变量来表示这个人被预期在多大程度上喜欢每部电影。我们将称之为 <code>affinity</code> 变量，并假设这个变量取正值意味着我们预期这个人喜欢这部电影，取负值意味着我们预期这个人不喜欢这部电影。</p>
+<p>在我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>中，我们将用一个 <code>trait</code> 变量来表示每部电影在特质线上的位置。由于它在各部电影之间被复制，这个变量需要放在一个 movies <a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板</a>之内。我们还需要一个变量来表示这个人在线上的位置，我们将称之为 <code>preference</code>，因为它编码了这个人关于该特质的偏好。为了做出预测，我们需要一个变量来表示这个人被预期在多大程度上喜欢每部电影。我们将称之为 <code>affinity</code> 变量，并假设这个变量取正值意味着我们预期这个人喜欢这部电影，取负值意味着我们预期这个人不喜欢这部电影。</p>
 <p>我们需要一种方法把 <code>trait</code> 和 <code>preference</code> 结合起来，从而得到上一节所描述的行为。也就是说，一个 <code>preference</code> 为负（线左端）的人应当偏好 <code>trait</code> 值为负（线左端）的电影。一个 <code>preference</code> 为正（线右端）的人应当偏好 <code>trait</code> 值为正（线右端）的电影。最后，一个 <code>preference</code> 接近零的中性的人，无论电影的 <code>trait</code> 值是多少，都不应偏好任何电影。这种行为可以概括为一条假设：</p>
 <ol start="3">
 <li><code>preference</code> 取正值意味着这个人偏好 <code>trait</code> 取正值的电影（负值的情形反之亦然）。<code>preference</code> 值的绝对大小表示偏好的强度，其中零表示无所谓。</li>
 </ol>
-<p>这条行为假设可以通过把 <code>affinity</code> 定义为 <code>trait</code> 与 <code>preference</code> 的乘积，编码进我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>。因此我们可以用一个乘积<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子</a>把这些变量连接起来，得到图 5.6 的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>。</p>
+<p>这条行为假设可以通过把 <code>affinity</code> 定义为 <code>trait</code> 与 <code>preference</code> 的乘积，编码进我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>。因此我们可以用一个乘积<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子</a>把这些变量连接起来，得到图 5.6 的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/Recommender_OneTraitAffinity.png">
             <img class="mx-auto" alt="图 5.6" src="/uploads/Recommender_OneTraitAffinity.png" />
         </a>
     </p>
-<p><em>图 5.6：单个特质的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>。每部电影都有一个 <code>trait</code> 值，它与这个人的 <code>preference</code> 相乘，得到这个人对那部电影的 <code>affinity</code>。<code>affinity</code> 值越正，意味着这个人越可能喜欢这部电影。</em></p>
-<p>如果你的记性非常好，你可能会注意到，这个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>与上一章中单<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">特征</a><a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">分类器</a>的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>（<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">图 4.1</a>）几乎完全相同。唯一的区别在于，我们这里有一个未观测的 <code>trait</code> 变量，而之前我们有的是一个已观测的 <code>featureValue</code>。从某种意义上说，我们可以把我们的推荐<a href="/post/2025-04-21-mbml-introduction">模型</a>看作是在根据人们的喜欢和不喜欢来学习一部电影的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">特征</a>——这一点我们稍后会更多地讨论。随着我们逐步构建推荐<a href="/post/2025-04-21-mbml-introduction">模型</a>，你会看到它在许多方面都与<a href="/post/2026-08-01-mbml-emailclassifier">第 4 章</a>中的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">分类</a><a href="/post/2025-04-21-mbml-introduction">模型</a>相似。</p>
-<p>有了这个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>，我们希望从关于这个人对电影的喜欢和不喜欢的数据中，同时推断出电影的 <code>trait</code> 值和这个人的 <code>preference</code>。要做任何形式的学习，我们都需要在<a href="/post/2025-04-21-mbml-introduction">模型</a>中拥有某个我们能够观测的变量——更具体地说，我们需要一个能取两个值之一（喜欢或不喜欢）的二值变量。而现在我们只有一个连续的 <code>affinity</code> 变量，而不是一个二值变量。听起来是不是很熟悉？没错！我们早在上一章的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">第 4.2 节</a>中就遇到过完全相同的问题，当时我们想把一个连续的 <code>score</code> 转换成一个二值的回复预测。我们当时的解法是加入高斯噪声，然后对结果做阈值处理，以得到一个二值变量。我们在这里可以使用完全相同的解法：制作一个 <code>affinity</code> 的带噪声版本（称为 <code>noisyAffinity</code>），然后对它做阈值处理，以得到一个二值的 <code>likesMovie</code> 变量。最终结果就是图 5.7 的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>（它与上一章的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification">图 4.4</a>非常相似）。</p>
+<p><em>图 5.6：单个特质的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>。每部电影都有一个 <code>trait</code> 值，它与这个人的 <code>preference</code> 相乘，得到这个人对那部电影的 <code>affinity</code>。<code>affinity</code> 值越正，意味着这个人越可能喜欢这部电影。</em></p>
+<p>如果你的记性非常好，你可能会注意到，这个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>与上一章中单<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a><a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>（<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">图 4.1</a>）几乎完全相同。唯一的区别在于，我们这里有一个未观测的 <code>trait</code> 变量，而之前我们有的是一个已观测的 <code>featureValue</code>。从某种意义上说，我们可以把我们的推荐<a href="/post/2025-04-21-mbml-introduction/">模型</a>看作是在根据人们的喜欢和不喜欢来学习一部电影的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>——这一点我们稍后会更多地讨论。随着我们逐步构建推荐<a href="/post/2025-04-21-mbml-introduction/">模型</a>，你会看到它在许多方面都与<a href="/post/2026-08-01-mbml-emailclassifier/">第 4 章</a>中的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>相似。</p>
+<p>有了这个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>，我们希望从关于这个人对电影的喜欢和不喜欢的数据中，同时推断出电影的 <code>trait</code> 值和这个人的 <code>preference</code>。要做任何形式的学习，我们都需要在<a href="/post/2025-04-21-mbml-introduction/">模型</a>中拥有某个我们能够观测的变量——更具体地说，我们需要一个能取两个值之一（喜欢或不喜欢）的二值变量。而现在我们只有一个连续的 <code>affinity</code> 变量，而不是一个二值变量。听起来是不是很熟悉？没错！我们早在上一章的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">第 4.2 节</a>中就遇到过完全相同的问题，当时我们想把一个连续的 <code>score</code> 转换成一个二值的回复预测。我们当时的解法是加入高斯噪声，然后对结果做阈值处理，以得到一个二值变量。我们在这里可以使用完全相同的解法：制作一个 <code>affinity</code> 的带噪声版本（称为 <code>noisyAffinity</code>），然后对它做阈值处理，以得到一个二值的 <code>likesMovie</code> 变量。最终结果就是图 5.7 的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>（它与上一章的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">图 4.4</a>非常相似）。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/Recommender_OneTraitAffinityNoise.png">
             <img class="mx-auto" alt="图 5.7" src="/uploads/Recommender_OneTraitAffinityNoise.png" />
         </a>
     </p>
-<p><em>图 5.7：扩展后的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder">因子图</a>，它把连续的 <code>affinity</code> 转换成一个二值的 <code>likesMovie</code> 变量，这个变量可以被观测以训练<a href="/post/2025-04-21-mbml-introduction">模型</a>。</em></p>
-<p>我们本可以开始用这个只有一个特质、一个人的<a href="/post/2025-04-21-mbml-introduction">模型</a>，但那不会让我们走得很远——我们只能了解到这个人已经评过分的那些电影，因此也就只能推荐他已经看过的电影。在下一节中，我们将扩展我们的<a href="/post/2025-04-21-mbml-introduction">模型</a>，以处理多个特质和多个人，从而能够更准确地刻画电影，并把许多人汇集在一起的评分信息利用起来，为每个人提供更好的推荐。</p>
+<p><em>图 5.7：扩展后的<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>，它把连续的 <code>affinity</code> 转换成一个二值的 <code>likesMovie</code> 变量，这个变量可以被观测以训练<a href="/post/2025-04-21-mbml-introduction/">模型</a>。</em></p>
+<p>我们本可以开始用这个只有一个特质、一个人的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，但那不会让我们走得很远——我们只能了解到这个人已经评过分的那些电影，因此也就只能推荐他已经看过的电影。在下一节中，我们将扩展我们的<a href="/post/2025-04-21-mbml-introduction/">模型</a>，以处理多个特质和多个人，从而能够更准确地刻画电影，并把许多人汇集在一起的评分信息利用起来，为每个人提供更好的推荐。</p>
 <hr>
-<p>下一节：<a href="/post/2026-09-10-mbml-recommender_multiple_traits_and_multiple_people">多重特质与多人</a></p>
+<p>下一节：<a href="/post/2026-09-10-mbml-recommender_multiple_traits_and_multiple_people/">多重特质与多人</a></p>
 
         </div>
 
@@ -369,6 +369,22 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
     </li>
     
@@ -390,22 +406,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-02-mbml-crowdsourcing/" title="[译]基于模型的机器学习 - 7 众包的力量" target="_blank">[译]基于模型的机器学习 - 7 众包的力量</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-31-vscode-agent-sandbox/" title="VS Code Agent 沙箱：从被拦截到会使用、会配置" target="_blank">VS Code Agent 沙箱：从被拦截到会使用、会配置</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-27-mbml-asthma_discovering_sensitization_classes/" title="[译]基于模型的机器学习 - 6.5 发现致敏类别" target="_blank">[译]基于模型的机器学习 - 6.5 发现致敏类别</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-10-22-mbml-asthma_modelling_with_gates/" title="[译]基于模型的机器学习 - 6.4 用门建模" target="_blank">[译]基于模型的机器学习 - 6.4 用门建模</a>
     </li>
     
 </ul>
@@ -431,7 +431,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (44)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
     

@@ -10,36 +10,22 @@
 		
 		
 		
-			<lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://beanhsiang.github.io/categories/Microsoft-Foundry/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</title>
+				<link>https://beanhsiang.github.io/post/2026-12-03-external-agents-in-microsoft-foundry-are-now-generally-available/</link>
+				<pubDate>Thu, 03 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://beanhsiang.github.io/post/2026-12-03-external-agents-in-microsoft-foundry-are-now-generally-available/</guid>
+				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：外部 Agent 正式可用&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/external-agents-in-microsoft-foundry-are-now-generally-available/4572630?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 aprillk。原文发布于 2026 年 11 月 18 日，更新到 2.0 版。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;我看完这篇更新，最实用的一点是：Agent 搭在别的地方，Foundry 照样能帮你衡量和改进它。&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的外部 Agent 功能正式可用了。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry 的 trace 发到 Application Insights，就可以把它注册到 Foundry，再用这些 trace 做观测和评估，Agent 本身不用搬家，也不用重写。这次正式可用的包括注册、Agent 的 trace 视图、Agent Insights，以及对生产 trace 的持续评估；文章里提到的其他能力还在预览阶段，出现时会单独标注。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</title>
 				<link>https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/</link>
 				<pubDate>Wed, 02 Dec 2026 12:00:00 +0800</pubDate>
 				<guid>https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/</guid>
 				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-model-router-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：model router in Foundry Models&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-model-router-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-co/4573543?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 Kosti，联合撰写 Miseon Park。原文发布于 2026 年 11 月 18 日，11 月 19 日更新到 3.0 版。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;做 AI 应用的人，现在每隔几周就得重新做一次模型选择。新的前沿模型或开源模型一个接一个冒出来，价格、速度、擅长的事都不一样。把所有请求都发给最强的模型，简单请求也得按前沿价格付费，而这类请求往往占了流量的大头；反过来默认用便宜模型，碰上真正难的请求，质量又会掉下来。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</title>
-				<link>https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/</link>
-				<pubDate>Thu, 19 Nov 2026 12:00:00 +0800</pubDate>
-				<guid>https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/</guid>
-				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：外部 Agent 正式可用&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/external-agents-in-microsoft-foundry-are-now-generally-available/4572630?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 aprillk。原文发布于 2026 年 11 月 18 日，更新到 2.0 版。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;我看完这篇更新，最实用的一点是：Agent 搭在别的地方，Foundry 照样能帮你衡量和改进它。&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的外部 Agent 功能正式可用了。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry 的 trace 发到 Application Insights，就可以把它注册到 Foundry，再用这些 trace 做观测和评估，Agent 本身不用搬家，也不用重写。这次正式可用的包括注册、Agent 的 trace 视图、Agent Insights，以及对生产 trace 的持续评估；文章里提到的其他能力还在预览阶段，出现时会单独标注。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>Programmed Training：循环你来写，GPU 交给 Foundry</title>
-				<link>https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/</link>
-				<pubDate>Thu, 19 Nov 2026 12:00:00 +0800</pubDate>
-				<guid>https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/</guid>
-				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-programmed-training-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：Programmed Training&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-programmed-training-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/programmed-training-you-write-the-loop-foundry-runs-the-gpus/4573299?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 coreyhill。原文发布于 2026 年 11 月 18 日，版本 2.0。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的 Programmed Training 进入公开预览。你写训练循环，Foundry 负责跑 GPU。&lt;/p&gt;&#xA;&lt;p&gt;它给开发者一套 Python API，用来编写自定义训练 recipe：采样什么、怎么给回答打分、什么时候更新模型权重，都由你的代码决定。预览内容包括 &lt;a href=&#34;https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/sdk-cheatsheet?WT.mc_id=AI-MVP-5003172&#34;&gt;Fine-Tuning Sessions Python SDK&lt;/a&gt;、公开的&lt;a href=&#34;https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172&#34;&gt;训练 recipe cookbook&lt;/a&gt;，以及对四个开放权重模型的 LoRA 训练：Qwen3.8-27B、Qwen3.6-35B-A3B、gpt-oss-120b 和 Muse-Glimmer-30B。Nemotron Ultra 可按需提供，包括一个 256K 上下文变体；Muse-Glimmer-30B 和 Qwen3.8-27B 的长上下文变体即将推出。&lt;/p&gt;</description>
-			</item>
-			<item>
-				<title>在 Foundry 之外构建的 Agent，如何观测和改进</title>
-				<link>https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/</link>
-				<pubDate>Thu, 19 Nov 2026 12:00:00 +0800</pubDate>
-				<guid>https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/</guid>
-				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-observe-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：观测和改进在 Foundry 之外构建的 Agent&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-observe-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/observe-and-improve-agents-built-outside-foundry/4574508?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 katelynrothney。原文发布于 2026 年 11 月 18 日，版本 1.0。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Agent 搭在 Foundry 外面，Foundry 还能帮上忙吗？能，而且不用迁移。&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的外部 Agent 功能已经正式可用。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry trace 发到 Application Insights，就可以&lt;a href=&#34;https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent?tabs=portal&amp;amp;WT.mc_id=AI-MVP-5003172&#34;&gt;把它注册到 Foundry，用这些 trace 做观测和评估&lt;/a&gt;。Agent 不用搬走，也不用重写。外部 Agent 注册、Agent trace 视图、Insights，以及对生产 trace 的持续评估，现在都已正式可用；文中其他能力仍在预览阶段，出现时会标注。&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</title>

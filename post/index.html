@@ -75,6 +75,40 @@
     <article class="post">
         <header>
             <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-12-02T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年12月2日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：model router in Foundry Models" src="/uploads/2026-11-model-router-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-co/4573543?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 Kosti，联合撰写 Miseon Park。原文发布于 2026 年 11 月 18 日，11 月 19 日更新到 3.0 版。</em></p>
+<p>做 AI 应用的人，现在每隔几周就得重新做一次模型选择。新的前沿模型或开源模型一个接一个冒出来，价格、速度、擅长的事都不一样。把所有请求都发给最强的模型，简单请求也得按前沿价格付费，而这类请求往往占了流量的大头；反过来默认用便宜模型，碰上真正难的请求，质量又会掉下来。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
                 <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
             </h1>
         </header>
@@ -130,6 +164,111 @@
 <p>把我们的工作者分组似乎是合理的，因为我们可能会预期，存在若干具有相似行为的工作者<strong>社群</strong>（communities）。我们在为图 7.9 挑选工作者混淆矩阵时就看到了这一点——许多工作者的混淆矩阵非常相似。例如，似乎存在一个非常细心、给出质量很高标签的工作者社群，另一个在判断哪些推文相关或不相关上会犯错的社群，一个较小的、会混淆&quot;中性&quot;和&quot;负面&quot;标签的工作者社群，等等。如果我们把<a href="/post/2025-04-21-mbml-introduction/">模型</a>切换为学习整个社群（而非个别工作者）的<a href="/post/2025-04-28-mbml-murder-mystery_incorporating_evidence/">条件概率表</a>，那么我们训练每个 CPT 就会有多得多的数据。更多的数据将意味着推断出的 CPT 更确定，从而有望带来更好的准确率。这正是 Venanzi 等人 [2014] 所采取的方法，他们开发了一个与我们现在将要探讨的<a href="/post/2025-04-21-mbml-introduction/">模型</a>非常相似的模型。</p>……
         </div>
         <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-19T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月19日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-external-agents-observe-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：观测和改进在 Foundry 之外构建的 Agent" src="/uploads/2026-11-external-agents-observe-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/observe-and-improve-agents-built-outside-foundry/4574508?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 katelynrothney。原文发布于 2026 年 11 月 18 日，版本 1.0。</em></p>
+<p>Agent 搭在 Foundry 外面，Foundry 还能帮上忙吗？能，而且不用迁移。</p>
+<p>Microsoft Foundry 的外部 Agent 功能已经正式可用。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry trace 发到 Application Insights，就可以<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent?tabs=portal&amp;WT.mc_id=AI-MVP-5003172">把它注册到 Foundry，用这些 trace 做观测和评估</a>。Agent 不用搬走，也不用重写。外部 Agent 注册、Agent trace 视图、Insights，以及对生产 trace 的持续评估，现在都已正式可用；文中其他能力仍在预览阶段，出现时会标注。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-19T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月19日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-programmed-training-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：Programmed Training" src="/uploads/2026-11-programmed-training-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/programmed-training-you-write-the-loop-foundry-runs-the-gpus/4573299?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 coreyhill。原文发布于 2026 年 11 月 18 日，版本 2.0。</em></p>
+<p>Microsoft Foundry 的 Programmed Training 进入公开预览。你写训练循环，Foundry 负责跑 GPU。</p>
+<p>它给开发者一套 Python API，用来编写自定义训练 recipe：采样什么、怎么给回答打分、什么时候更新模型权重，都由你的代码决定。预览内容包括 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/sdk-cheatsheet?WT.mc_id=AI-MVP-5003172">Fine-Tuning Sessions Python SDK</a>、公开的<a href="https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172">训练 recipe cookbook</a>，以及对四个开放权重模型的 LoRA 训练：Qwen3.8-27B、Qwen3.6-35B-A3B、gpt-oss-120b 和 Muse-Glimmer-30B。Nemotron Ultra 可按需提供，包括一个 256K 上下文变体；Muse-Glimmer-30B 和 Qwen3.8-27B 的长上下文变体即将推出。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" target="_blank">阅读全文</a></p>
+    </article>
+    
+    
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-11-19T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月19日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-external-agents-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：外部 Agent 正式可用" src="/uploads/2026-11-external-agents-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/external-agents-in-microsoft-foundry-are-now-generally-available/4572630?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 aprillk。原文发布于 2026 年 11 月 18 日，更新到 2.0 版。</em></p>
+<p>我看完这篇更新，最实用的一点是：Agent 搭在别的地方，Foundry 照样能帮你衡量和改进它。</p>
+<p>Microsoft Foundry 的外部 Agent 功能正式可用了。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry 的 trace 发到 Application Insights，就可以把它注册到 Foundry，再用这些 trace 做观测和评估，Agent 本身不用搬家，也不用重写。这次正式可用的包括注册、Agent 的 trace 视图、Agent Insights，以及对生产 trace 的持续评估；文章里提到的其他能力还在预览阶段，出现时会单独标注。</p>……
+        </div>
+        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" target="_blank">阅读全文</a></p>
     </article>
     
     
@@ -264,127 +403,6 @@
     
     
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" title="用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程" target="_blank">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-11-08T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年11月8日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>线上 Agent 的退化往往没有代码变更做前兆。流量一涨，新类型的请求就会把指令里没写清的地方翻出来，分数掉下去，账单反而涨上来。另一边，新模型的报价更低、效果可能更好，可手工改 prompt 或者原地换个模型，很容易把本来跑得通的工作流弄坏。</p>
-<p>缺的是一套能在上线前拦住坏版本的机制。我把微软 Foundry 官方博客里的做法拆成六步来看：生产 trace 喂给连续评估，Agent Optimizer 在训练集上搜候选版本，留出套件卡发布门禁，CI/CD 通过后走灰度，最后把新版本记为基线。每一步都有对应的命令和检查项，不靠感觉。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/" title="[译]基于模型的机器学习 - 7.1 众包工作者模型" target="_blank">[译]基于模型的机器学习 - 7.1 众包工作者模型</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-11-07T02:00:00Z" class="post-meta meta-date dt-published">
-    2026年11月7日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Model-Based-Machine-Learning' target="_blank">Model-Based Machine Learning</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>在海地地震期间发送的消息，是按照表 7.1 所示的九个主要类别来标注的。每个类别又被进一步细分为若干子类别——例如，&ldquo;基础设施损毁&quot;下设有&quot;建筑物倒塌&quot;&ldquo;结构不稳&quot;&ldquo;道路封堵&quot;&ldquo;桥梁受损&quot;和&quot;通信线路中断&quot;等子类别。其结果是，可以为任何一条给定消息赋予的子类别标签多达 50 个，不过消息也可以只用一个主类别来标注。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/" title="微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验" target="_blank">微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-11-06T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年11月6日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>
-        <a data-fancybox="gallery" href="/uploads/fal-foundry-video-models.png">
-            <img class="mx-auto" alt="fal 与 Microsoft Foundry 联合横幅（图片来源：Microsoft / fal 原文）" src="/uploads/fal-foundry-video-models.png" />
-        </a>
-    </p>
-<p>微软和 fal 最近宣布了一项合作：Kling、LTX、MiniMax 三个系列的视频模型进入 <a href="https://ai.azure.com/?WT.mc_id=AI-MVP-5003172">Microsoft Foundry</a> 公共预览，以 Azure 第一方服务的形式提供，覆盖 text-to-video 和 image-to-video 两类生成方式。我把公告梳理了一遍，下面是值得关注的点。</p>
-<p>视频生成的需求并不统一。创意团队拿到一份文字简报，想多试几种演绎；零售商要把一张定稿的产品图变成几秒钟的动态概念；做应用的开发者则想把图像生成和视频生成串成一条工作流，从描述到画面再到场景。这些场景对画质、运动控制、交付时间和成本的要求各不相同，单靠一个模型撑不起完整的愿景。这也是多模型方案逐渐成为共识的原因。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-11-04T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年11月4日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>本文根据 Naveen Gopalakrishna 发表于 Microsoft Foundry Blog 的<a href="https://techcommunity.microsoft.com/t5/microsoft-foundry-blog/an-engineering-guide-to-claude-code-on-microsoft-foundry-with/ba-p/4569334?WT.mc_id=AI-MVP-5003172">工程指南</a>整理，原文发布日期为 2026 年 11 月 3 日。</p>
-<p>企业接入 Claude Code 时，还要管理登录身份、可用模型、预算和私有网络。Naveen 开发的 Claude Code on Foundry（CCOF）处理的就是这些问题。据原作者介绍，这套架构已在多家企业上线；代码公开在 <a href="https://github.com/naveenneog/CCOF?WT.mc_id=AI-MVP-5003172">CCOF 仓库</a>，但它不是微软产品。</p>
-<p>接入时，先部署环境、验证一名用户，再考虑扩大范围。文中配图来自作者记录的实验室运行，名称和标识符已替换或遮蔽，并非客户生产环境。已有企业部署经验不能代替具体工作负载的容量验证。</p>……
-        </div>
-        <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" target="_blank">阅读全文</a></p>
-    </article>
-    
-    
-    
 
 
 
@@ -429,7 +447,7 @@
         
         
         <li >
-            <a href="https://beanhsiang.github.io/post/page/17/">17</a>
+            <a href="https://beanhsiang.github.io/post/page/18/">18</a>
         </li>
         
     
@@ -493,11 +511,27 @@
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
     </li>
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
     </li>
     
     <li>
@@ -514,22 +548,6 @@
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" title="用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程" target="_blank">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/" title="[译]基于模型的机器学习 - 7.1 众包工作者模型" target="_blank">[译]基于模型的机器学习 - 7.1 众包工作者模型</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/" title="微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验" target="_blank">微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
     </li>
     
 </ul>
@@ -551,7 +569,7 @@
     
     <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (53)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (57)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     

@@ -82,6 +82,125 @@
     <article class="post">
         <header>
             <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-10-09-evaluating-voice-agents-how-reliable-are-foundry-s-multi-turn-evaluators/" target="_blank">语音 Agent 评估：Foundry 多轮评估器到底有多可靠？</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-10-09T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年10月9日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p><em>本文整理自 Microsoft Foundry 博客的 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/evaluating-voice-agents-how-reliable-are-foundrys-multi-turn-evaluators/4559697?WT.mc_id=AI-MVP-5003172">Evaluating Voice Agents: How Reliable Are Foundry&rsquo;s Multi-turn Evaluators?</a>，作者是 Sheng Liu、Shivank Goel 和 Morteza Ziyadi。</em></p>
+<p>做语音 Agent 的团队迟早会撞上一个现实：每天几千通电话，Agent 还隔三差五更新，光靠人工听录音根本跟不上，只能上自动评估。Microsoft Foundry 给的办法是多轮评估器，它会看完整段对话，评估 Agent 的行为和结果。</p>……
+            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-09-evaluating-voice-agents-how-reliable-are-foundry-s-multi-turn-evaluators/" target="_blank">阅读全文</a></p>
+        </div>
+    </article>
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-10-08-closing-the-ai-agent-governance-gap-with-microsoft-foundry/" target="_blank">补上 AI Agent 的治理缺口：用 Microsoft Foundry 和 Azure 服务建立可见性与护栏</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-10-08T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年10月8日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p><em>本文整理自 Microsoft Foundry 博客的 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/closing-the-ai-agent-governance-gap-with-microsoft-foundry/4561827?WT.mc_id=AI-MVP-5003172">Closing the AI Agent Governance Gap with Microsoft Foundry</a>，作者是 Alexandra Miller-Browne。</em></p>
+<p>开发者上线 Agent 的速度，已经快过安全团队给它们登记造册的速度。组织从试点走向同时运行几十个甚至上百个 Agent 之后，总会反复冒出同一个问题：我到底怎么才能看清整个环境里有哪些 AI Agent？</p>
+<p>这篇文章讲的是如何借助 Azure 的现有服务，为 AI 资产建立可见性、护栏和成本归属。读完我最大的感受是，它并没有让你另起炉灶，而是把大多数组织手上已经有的身份、网络和合规控制，接到 Agent 这套新东西上。</p>……
+            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-08-closing-the-ai-agent-governance-gap-with-microsoft-foundry/" target="_blank">阅读全文</a></p>
+        </div>
+    </article>
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-10-06-how-to-make-ai-responses-faster-on-microsoft-foundry-lessons-from-2040-measurements/" target="_blank">如何让 Microsoft Foundry 上的 AI 响应更快：来自 2,040 次测量的经验</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-10-06T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年10月6日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/20261007113827-foundry-faster-responses-title.png">
+            <img class="mx-auto" alt="How to make AI responses faster on Microsoft Foundry" src="/uploads/20261007113827-foundry-faster-responses-title.png" />
+        </a>
+    </p>
+<p><em>题图来自 Microsoft Foundry 博客的 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/how-to-make-ai-responses-faster-on-microsoft-foundry-lessons-from-2040-measureme/4560073?WT.mc_id=AI-MVP-5003172">How to make AI responses faster on Microsoft Foundry: lessons from 2,040 measurements</a>，作者是 Yassine El Ghali。</em></p>
+<p>模型换得更快，应用不一定就更快。这篇文章的作者在 Microsoft Foundry 上把文本、图片、文件、工具和 MCP 几类工作负载都测了一遍，想知道哪些改动真能降低延迟，又不牺牲正确性。我读下来最大的感受是，延迟的来源比我平时想的杂得多：输出长度、重复的 prompt 内容、图片和文档处理、工具选择、连接建立、串行等待，还有多出来的模型请求，都会占时间。</p>……
+            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-06-how-to-make-ai-responses-faster-on-microsoft-foundry-lessons-from-2040-measurements/" target="_blank">阅读全文</a></p>
+        </div>
+    </article>
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
+                <a href="https://beanhsiang.github.io/post/2026-10-05-evaluate-more-spend-less-batching-microsoft-foundry-evaluators/" target="_blank">评估更多，花费更少：把 Microsoft Foundry 评估器合并成一次调用</a>
+            </h1>
+        </header>
+        
+  <time datetime="2026-10-05T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年10月5日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/20261007113027-foundry-composite-eval-title.png">
+            <img class="mx-auto" alt="Evaluate More, Spend Less: Batching Microsoft Foundry Evaluators" src="/uploads/20261007113027-foundry-composite-eval-title.png" />
+        </a>
+    </p>
+<p><em>题图来自 Microsoft Foundry 博客的 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/evaluate-more-spend-less-batching-microsoft-foundry-evaluators-for-efficient-eva/4560841?WT.mc_id=AI-MVP-5003172">Evaluate More, Spend Less: Batching Microsoft Foundry Evaluators for Efficient Evaluation</a>，作者是 Salma Elshafey、Ali Mahmoudzadeh、Kayla Ames、Ahmad Qardahji、Vivek Bhadauria、Morteza Ziyadi 和 April Kwong。</em></p>
+<p>给 Agent 做评估时，同一段对话往往要分别发给好几个评估器。这篇文章讲的是微软 Foundry 团队的一项实验：用一次 Judge 调用同时跑五六个 Microsoft Foundry 评估器，总输入 token 少了 61.25% 到 71.07%，实测运行耗时少了 35.74% 到 46.10%，而且在几个价值较高的评估维度上，前沿 Judge 模型的质量没有明显波动。我把它读完后觉得，数字好看是一回事，更有用的是它顺带给出了哪些评估器适合合并、哪些得留着单独跑。</p>……
+            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-10-05-evaluate-more-spend-less-batching-microsoft-foundry-evaluators/" target="_blank">阅读全文</a></p>
+        </div>
+    </article>
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">
                 <a href="https://beanhsiang.github.io/post/2026-10-03-hydrafusion-deep-dive-multi-model-orchestration-in-github-copilot/" target="_blank">深入理解 GitHub Copilot HydraFusion：从选模型到编排工作流</a>
             </h1>
         </header>
@@ -261,124 +380,6 @@
         </div>
     </article>
     
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-08-11-securing-azure-openai-with-private-endpoints-building-a-zero-trust-ai-architecture/" target="_blank">用私有终结点加固 Azure OpenAI：搭建一套零信任 AI 架构</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-08-11T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年8月11日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>
-        <a data-fancybox="gallery" href="/uploads/20260811114911-174cf0155116462dae1b430ccd25ebae.png">
-            <img class="mx-auto" alt="Secure Azure OpenAI Zero Trust Architecture Lab" src="/uploads/20260811114911-174cf0155116462dae1b430ccd25ebae.png" />
-        </a>
-    </p>
-<p>企业里用 Azure OpenAI 的场景越来越多——内部知识库、自动化流程、客服助手、安全运营，几乎每个团队都想接进去用。但真正让AmalUBasnayake 停下来想一想的是这个问题：怎么让应用安全地访问 AI 服务，同时把不必要的网络暴露降到最低，还能保护好身份、凭据和敏感数据？</p>
-<p>如果 AI 处理的是公司内部数据、敏感系统或者受保护的资源，这个问题就不只是&quot;锦上添花&quot;了。</p>……
-            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-11-securing-azure-openai-with-private-endpoints-building-a-zero-trust-ai-architecture/" target="_blank">阅读全文</a></p>
-        </div>
-    </article>
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-08-06-microsoft-foundry-quota-tiers/" target="_blank">Microsoft Foundry 的 Quota Tiers</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-08-06T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年8月6日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>有一次收到 Azure 的通知邮件，大体内容如下：</p>
-<blockquote>
-<p>Important update: Eligibility for Quota Tier upgrade</p>
-<p>We are pleased to inform you that, based on your recent usage and account standing, your subscription is now eligible for an upgrade from your current Tier (Free Tier) to the next Tier (Tier 1) within our AI Services platform.</p>
-</blockquote>
-<p>我就去翻了翻 Microsoft Foundry 关于配额等级（Quota tiers）的文档，把这次邮件里真正发生的变化记下来，也顺便把几组常用模型的数字放在一起。</p>
-<p>本文整理自 <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/quotas-limits">Microsoft Learn 的 Quotas and limits 文档</a>。该页面显示的更新时间是 2026 年 7 月 29 日；配额表还会调整，部署前最好再看一眼 Foundry 门户里的实时值。</p>……
-            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-08-06-microsoft-foundry-quota-tiers/" target="_blank">阅读全文</a></p>
-        </div>
-    </article>
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-23-design-the-network-before-you-deploy-best-practices-for-microsoft-foundry-standard-agents-byovnet/" target="_blank">先设计网络，再部署：Microsoft Foundry 标准智能体自带 VNet 的实战经验</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-23T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月23日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>只要跟正在把 Microsoft Foundry 往生产环境搬的企业团队聊过，我几乎都会听到同一条底线：智能体不能跑在公网上。它一旦碰到专有数据、内部 API 或者受监管的负载，安全团队就要求把它塞进公司自己的虚拟网络里，藏在专用终结点、中心防火墙和受控 DNS 后面。这种拓扑，也就是一个 Foundry <strong>Standard</strong> 智能体被注入到 <strong>自带（BYO）VNet</strong> 里，正是大多数大型组织真正推到生产的形态。也恰恰是在这里，很多团队的首次部署悄无声息地卡住了。</p>……
-            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-23-design-the-network-before-you-deploy-best-practices-for-microsoft-foundry-standard-agents-byovnet/" target="_blank">阅读全文</a></p>
-        </div>
-    </article>
-    
-    <article class="post">
-        <header>
-            <h1 class="post-title">
-                <a href="https://beanhsiang.github.io/post/2026-07-17-agents-can-learn-with-memory-in-microsoft-foundry-agent-service/" target="_blank">让智能体拥有记忆：Microsoft Foundry Agent Service 的程序性记忆</a>
-            </h1>
-        </header>
-        
-  <time datetime="2026-07-17T04:00:00Z" class="post-meta meta-date dt-published">
-    2026年7月17日
-  </time>
-
-
-<div class="post-meta meta-category">
-  <span>&nbsp;|</span>
-  
-    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
-  
-</div>
-
-
-        <div class="post-content">
-            <p>我最近一直在琢磨一件事：为什么 AI 智能体用起来总有种&quot;似曾相识的挫败感&quot;。</p>
-<p>我们把越来越多的活儿交给它——写材料、排会议、报税，甚至直接上手构建和调试生产系统。它的能力肉眼可见地在变强，可有个毛病始终没治好：同样的坑，它会一次又一次地踩进去。</p>
-<p>举个我自己踩过的例子。智能体执行 <code>python main.py</code>，结果项目是用 <code>uv</code> 管理依赖的，直接甩给我一个 <code>ModuleNotFoundError</code>。它试了好几轮，最后摸索出 <code>uv run python main.py</code> 才是对的。但下周再来一次呢？同样的报错，同样白烧掉的 token 和时间。如果它有&quot;程序性记忆&quot;（Procedural Memory），学一次就够了，然后记住这条：在用 uv 管理的项目里，一律走 <code>uv run</code>。</p>……
-            <p class="readmore"><a href="https://beanhsiang.github.io/post/2026-07-17-agents-can-learn-with-memory-in-microsoft-foundry-agent-service/" target="_blank">阅读全文</a></p>
-        </div>
-    </article>
-    
 
     
 
@@ -473,11 +474,27 @@
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
     </li>
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
     </li>
     
     <li>
@@ -494,22 +511,6 @@
     
     <li>
         <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" title="用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程" target="_blank">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-07-mbml-crowdsourcing_a_model_of_a_crowd_worker/" title="[译]基于模型的机器学习 - 7.1 众包工作者模型" target="_blank">[译]基于模型的机器学习 - 7.1 众包工作者模型</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-06-building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-foundry/" title="微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验" target="_blank">微软携手 fal：在 Microsoft Foundry 中构建下一代多模态 AI 体验</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-04-an-engineering-guide-to-claude-code-on-microsoft-foundry-with-azure-api-management/" title="通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南" target="_blank">通过 Azure API Management 在 Microsoft Foundry 上接入 Claude Code：工程实践指南</a>
     </li>
     
 </ul>
@@ -531,7 +532,7 @@
     
     <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (53)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (57)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     

@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+
+    <title>Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量 | Innovation with tech</title>
+    <meta property="og:title" content="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量 - Innovation with tech">
+    <meta property="og:type" content="article">
+        
+    <meta property="article:published_time" content='2026-12-02T12:00:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2026-12-02T12:00:00&#43;08:00'>
+        
+    <meta name="Keywords" content="C#,.Net,Python,Nodejs,Java,Golang,博客,软件架构,云原生,机器学习,数据分析,RPA,自动化,技术管理">
+    <meta name="description" content="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量">
+    <meta name="author" content="">
+    <meta property="og:url" content="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/">
+    <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <link rel="stylesheet" href='/css/normalize.css'>
+    <link rel="stylesheet" href='/css/style.css'>
+    <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    
+    
+    
+        <link href="https://cdn.bootcdn.net/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+    
+    
+    
+    
+</head>
+
+<body>
+    <header id="header" class="clearfix">
+    <div class="container">
+        <div class="col-group">
+            <div class="site-name ">
+                
+                    <a id="logo" href="https://beanhsiang.github.io/">
+                        Innovation with tech
+                    </a>
+                
+                <p class="description">一个技术老兵工作的点滴记录，专注、沟通、乐在分享!</p>
+            </div>
+            <div>
+                <nav id="nav-menu" class="clearfix">
+                    <a class="current" href="https://beanhsiang.github.io/">首页</a>
+                    
+                    <a  href="https://beanhsiang.github.io/tools/" title="工具">工具</a>
+                    
+                    <a  href="https://beanhsiang.github.io/archives/" title="归档">归档</a>
+                    
+                    <a  href="https://beanhsiang.github.io/about/" title="关于">关于</a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="body">
+        <div class="container">
+            <div class="col-group">
+
+                <div class="col-8" id="main">
+                    
+<div class="res-cons">
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</h1>
+        </header>
+        
+  <time datetime="2026-12-02T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年12月2日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        
+        <div class="post-meta">
+            <span id="busuanzi_container_page_pv">&nbsp;|
+                <span id="busuanzi_value_page_pv"></span> <span>阅读</span>
+            </span>
+        </div>
+        
+        
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：model router in Foundry Models" src="/uploads/2026-11-model-router-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-co/4573543?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 Kosti，联合撰写 Miseon Park。原文发布于 2026 年 11 月 18 日，11 月 19 日更新到 3.0 版。</em></p>
+<p>做 AI 应用的人，现在每隔几周就得重新做一次模型选择。新的前沿模型或开源模型一个接一个冒出来，价格、速度、擅长的事都不一样。把所有请求都发给最强的模型，简单请求也得按前沿价格付费，而这类请求往往占了流量的大头；反过来默认用便宜模型，碰上真正难的请求，质量又会掉下来。</p>
+<p>Agent 把这个问题放大了。一个 Agent 任务可能调用模型几十次，其中不少是例行公事，比如挑下一个工具、总结工具返回了什么，这些调用用不上最强的模型。</p>
+<p>Foundry Models 里的 model router 就是替你选模型的，一次一个请求。你不需要在代码里指定模型，把所有请求都发给 model router，把 model 设成 <code>&quot;auto&quot;</code> 或者你自己的 model router 部署名就行。</p>
+<p>每来一个 prompt，model router 会估算每个模型能答得多好，再按路由模式选一个。路由模式决定你优先优化什么：质量、成本，还是两者兼顾。简单请求交给快速、便宜的模型，难的请求交给更强的模型。它也会把 prompt 缓存算进去：开启会话亲和（预览）后，只要当前模型的缓存大概率还热着、质量也撑得住，对话就留在原模型上，成本和延迟都能降一点。</p>
+<p>八月的更新之后，这个团队主要在两件事上下功夫：让它更容易接入，也更值得信任。现在可以一行代码起步；可以从现有的 API、Agent 框架或编码工具调用；路由池里的模型更多；单个请求也能手动干预；上线前可以评估，上线后可以监控。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-whats-new.png">
+            <img class="mx-auto" alt="model router 的新能力一览：Auto（预览）、Responses 和 Messages API（预览）、Agent 与编码工具、18 个新模型、单请求控制（预览）、会话亲和（预览）、优先使用你的部署（预览）、评估与监控，以及 AI Gateway 中的自动模型选择（预览）。" src="/uploads/2026-11-model-router-whats-new.png" />
+        </a>
+    </p>
+<h2 id="一行代码起步auto预览">一行代码起步：Auto（预览）</h2>
+<p>Auto 就是不用部署的 model router。在发往 Foundry 资源或项目端点的请求里把 <code>model</code> 设成 <code>&quot;auto&quot;</code>，model router 就会为每个请求挑模型。不需要部署任何东西，Auto 在全部 32 个 model router 区域都能用。装好 OpenAI SDK（<code>pip install openai</code>），把 <code>FOUNDRY_RESOURCE_ENDPOINT</code> 和 <code>FOUNDRY_API_KEY</code> 设成资源的端点和密钥就能跑。生产环境建议用 Microsoft Entra ID，不要用密钥。</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#cf222e">import</span> <span style="color:#24292e">os</span>
+</span></span><span style="display:flex;"><span><span style="color:#cf222e">from</span> <span style="color:#24292e">openai</span> <span style="color:#cf222e">import</span> OpenAI
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>client <span style="color:#0550ae">=</span> OpenAI<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    base_url<span style="color:#0550ae">=</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;</span><span style="color:#0a3069">{</span>os<span style="color:#0550ae">.</span>environ<span style="color:#1f2328">[</span><span style="color:#0a3069">&#39;FOUNDRY_RESOURCE_ENDPOINT&#39;</span><span style="color:#1f2328">]</span><span style="color:#0a3069">}</span><span style="color:#0a3069">/openai/v1/&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    api_key<span style="color:#0550ae">=</span>os<span style="color:#0550ae">.</span>environ<span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;FOUNDRY_API_KEY&#34;</span><span style="color:#1f2328">],</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>response <span style="color:#0550ae">=</span> client<span style="color:#0550ae">.</span>responses<span style="color:#0550ae">.</span>create<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    model<span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;auto&#34;</span><span style="color:#1f2328">,</span>  <span style="color:#57606a"># ← That&#39;s it. Model router picks the model for each request.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#6639ba">input</span><span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;Explain retrieval-augmented generation in two sentences.&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">print</span><span style="color:#1f2328">(</span><span style="color:#0a3069">f</span><span style="color:#0a3069">&#34;Model: </span><span style="color:#0a3069">{</span>response<span style="color:#0550ae">.</span>model<span style="color:#0a3069">}</span><span style="color:#0a3069">&#34;</span><span style="color:#1f2328">)</span>  <span style="color:#57606a"># For example: Model: gpt-5.6-luna</span>
+</span></span><span style="display:flex;"><span><span style="color:#6639ba">print</span><span style="color:#1f2328">(</span>response<span style="color:#0550ae">.</span>output_text<span style="color:#1f2328">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>每个响应都会标明是哪个模型回答的。Auto 适合快速起步。如果你需要专属的速率限制、自己的路由模式或模型子集，或者 Data Zone Standard 处理，就部署 model router，把 <code>&quot;auto&quot;</code> 换成部署名，请求代码的其余部分不用动。</p>
+<p>上手文档：<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router?WT.mc_id=AI-MVP-5003172#send-your-first-request-with-auto">用 Auto 发出第一个请求</a></p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-architecture.png">
+            <img class="mx-auto" alt="应用、Agent 或编码工具把 model 设成 auto 或自己的 model router 部署名。model router 应用你的路由模式，从 OpenAI、Anthropic、Microsoft AI、xAI、DeepSeek、Meta、Fireworks、Kimi、GLM 等提供方的 40 多个模型里挑一个，响应会标明是哪个模型。" src="/uploads/2026-11-model-router-architecture.png" />
+        </a>
+    </p>
+<h2 id="用现成的-apiagent-框架和编码工具接入">用现成的 API、Agent 框架和编码工具接入</h2>
+<p>model router 支持你代码里已经在用的几种 API：Responses（预览）、Chat Completions，以及部署在 Foundry 资源里的 Claude 模型所用的 Messages（预览）。</p>
+<p>这让它很适合 Agent。一个 Agent 要完成一个任务会发起很多次模型调用，每次的需求都不一样。对每次调用，model router 分两步处理：</p>
+<ol>
+<li>过滤。检查请求需要什么，比如工具、输出格式、图片输入，以及（如果你要求的话）你设置的每一个参数，只留下能服务这个请求的模型。</li>
+<li>排序。读取请求内容，包括 system message、工具定义和到目前为止的对话，给这些模型排序，再按你的路由模式选一个。</li>
+</ol>
+<p>一句问候可以交给快速、便宜的模型，规划步骤交给推理更强的模型。新增的自适应会话亲和（预览）会在一段很长的 Agent 循环里，逐步判断继续用同一个模型是否划算：如果上一个模型的 prompt 缓存大概率还热着，预估质量又和别的候选模型相当，model router 可能继续用这个模型，提高缓存命中率。每个响应都会标明是哪个模型回答的，Agent 的每一步都能追溯。</p>
+<p>model router 也能接到你正在用的框架里，比如 Foundry Agent Service、Microsoft Agent Framework、LangGraph、OpenAI Agents SDK、Google ADK、CrewAI 和 Claude Agent SDK 等，还支持 GitHub Copilot、Claude Code、Codex、OpenCode 这类编码工具。每接一个需要做一次性的配置，把它指向你的 model router 部署，具体做法见 <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172#github-copilot">GitHub Copilot</a>、<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172#claude-agent-sdk-and-claude-code">Claude Code</a>、<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172#codex">Codex</a> 和 <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172#opencode">OpenCode</a> 的文档。配置好之后，在 model router 上启动 GitHub Copilot CLI 只要一行：</p>
+<pre tabindex="0"><code>copilot --model foundry/model-router
+</code></pre><p>下面是一段加速播放的真实会话。同样的两个提示词，一个是一行代码重命名，一个是多文件重构，分别发给同一个 model router 部署上的四个工具。注意每个终端底部的状态栏：它显示的是 model router 为每个请求挑的模型。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-demo.gif">
+            <img class="mx-auto" alt="加速播放的实录：GitHub Copilot CLI、Claude Code、Codex 和 OpenCode 在各自的终端里并排运行，共用同一个 model router 部署，输入同样的两个提示词。每个终端底部的状态栏显示 model router 为每个请求挑的模型，包括 Claude Opus 5.5、GPT-6.1 Sol 和 DeepSeek-V4.1-Flash。片段最后停在部署的 Microsoft Foundry Monitor 标签页，显示四个工具合计的模型分布。" src="/uploads/2026-11-model-router-demo.gif" />
+        </a>
+    </p>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-apis?WT.mc_id=AI-MVP-5003172">使用 Responses、Chat Completions 和 Messages API</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172#choose-an-integration">接入你的 Agent 框架或编码工具</a></p>
+<h2 id="模型更多提供方更多45-个还在增长">模型更多、提供方更多：45 个，还在增长</h2>
+<p>从八月更新到现在，路由池新增了 18 个模型。截至 2026 年 11 月 17 日，池子里共有来自 OpenAI、Anthropic、Microsoft AI、xAI、DeepSeek、Meta 和 Fireworks 的 45 个模型。新增的是：</p>
+<ul>
+<li>OpenAI：GPT-6 Astra、GPT-6 Sol、GPT-6 Luna、GPT-6.1 Sol、GPT-6.1 Terra 和 GPT-5.1</li>
+<li>Anthropic：Claude Opus 5、Claude Sonnet 5、Claude Fable 5.1、Claude Opus 5.5、Claude Sonnet 5.5 和 Claude Haiku 5.5</li>
+<li>Microsoft AI：MAI-Code-2-Flash</li>
+<li>xAI：Grok 4.6</li>
+<li>DeepSeek：DeepSeek-V4.1-Flash</li>
+<li>Fireworks：来自 Z.ai 的 GLM-5.3 和 GLM-5.3-Flash，以及来自 Moonshot AI 的 Kimi K3</li>
+</ul>
+<p>生产环境的流量很少是均匀的。同一个应用在一个小时里可能遇到简短的事实问题、长文档、代码审查和多步 Agent 任务。想自己给每种请求匹配模型，就得把每个新模型都在自己的负载上测一遍，很容易最后只固定用一两个。model router 替你做这个匹配，按请求来。它由 Microsoft 训练，对能服务每个请求的模型排序，让每个请求都落到合适的模型上。</p>
+<p>使用最新版本（<code>2025-11-18</code>）并启用完整模型池的部署会自动获得新模型（预览），不需要改代码。这些模型不用你自己部署，计费按每个请求选中的模型算，再加上适用的 model router 费用。Claude 和 Fireworks 是例外：要把 Claude 模型加入路由池，得先在 Foundry 资源里部署；要加入 Fireworks 模型，需要管理员先在订阅上启用并接受条款。</p>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-models?WT.mc_id=AI-MVP-5003172">支持的模型</a> · <a href="https://learn.microsoft.com/azure/foundry/foundry-models/whats-new-model-router?WT.mc_id=AI-MVP-5003172">model router 的新变化</a></p>
+<h2 id="需要时手动干预路由预览">需要时手动干预路由（预览）</h2>
+<p>部署上的路由模式和模型子集决定了所有请求的默认行为。现在你也可以对单个请求做干预。带上 <code>Foundry-Features: ModelRouterControls=V1Preview</code> 请求头和 <code>routing_config</code> 对象，就能设置路由模式、缩小模型范围、锁定某个模型，也可以要求选中的模型必须支持请求里的所有参数。</p>
+<div class="highlight"><div style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;">
+<table style="border-spacing:0;padding:0;margin:0;border:0;"><tr><td style="vertical-align:top;padding:0;margin:0;border:0;">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10
+</span></code></pre></td>
+<td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%">
+<pre tabindex="0" style="background-color:#f7f7f7;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>completion <span style="color:#0550ae">=</span> client<span style="color:#0550ae">.</span>chat<span style="color:#0550ae">.</span>completions<span style="color:#0550ae">.</span>create<span style="color:#1f2328">(</span>
+</span></span><span style="display:flex;"><span>    model<span style="color:#0550ae">=</span><span style="color:#0a3069">&#34;auto&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    messages<span style="color:#0550ae">=</span><span style="color:#1f2328">[{</span><span style="color:#0a3069">&#34;role&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;user&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;content&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;Review this contract clause for risks: ...&#34;</span><span style="color:#1f2328">}],</span>
+</span></span><span style="display:flex;"><span>    extra_headers<span style="color:#0550ae">=</span><span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;Foundry-Features&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;ModelRouterControls=V1Preview&#34;</span><span style="color:#1f2328">},</span>
+</span></span><span style="display:flex;"><span>    extra_body<span style="color:#0550ae">=</span><span style="color:#1f2328">{</span><span style="color:#0a3069">&#34;routing_config&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;mode&#34;</span><span style="color:#1f2328">:</span> <span style="color:#0a3069">&#34;quality&#34;</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;models&#34;</span><span style="color:#1f2328">:</span> <span style="color:#1f2328">[</span><span style="color:#0a3069">&#34;gpt-6.1-sol&#34;</span><span style="color:#1f2328">,</span> <span style="color:#0a3069">&#34;gpt-6-astra&#34;</span><span style="color:#1f2328">],</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#0a3069">&#34;require_parameters&#34;</span><span style="color:#1f2328">:</span> <span style="color:#cf222e">True</span><span style="color:#1f2328">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#1f2328">}},</span>
+</span></span><span style="display:flex;"><span><span style="color:#1f2328">)</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>model router 在跨请求层面还做了几件事：</p>
+<ul>
+<li>自适应会话亲和（预览）。带上预览请求头时，会话亲和默认开启。只要上一个模型的 prompt 缓存大概率还热着、预估质量又接近排名第一的模型，对话就会继续留在原模型上。长对话和 Agent 循环里，这能降低成本和延迟，现在 Responses API 也支持了。</li>
+<li>优先用你自己的部署（预览）。当 model router 选中的模型已经在同一个 Foundry 资源里部署过（名称和版本相同），就由你的部署来服务这个请求：OpenAI 模型先走预置吞吐（PTU）部署，再走按量付费部署。PTU 部署服务请求时用的是你已经预留的容量，同时仍然收取 model router 费用。</li>
+<li>故障切换不超出你的子集。出现可重试的错误时，model router 会先尝试同一模型的可用容量，再考虑配置子集里排名次之的合格模型。</li>
+</ul>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-routing-controls?WT.mc_id=AI-MVP-5003172">按请求控制路由</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-session-affinity?WT.mc_id=AI-MVP-5003172">让对话留在一个模型上</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-configure?WT.mc_id=AI-MVP-5003172#use-your-own-deployments-for-routed-requests">让路由请求使用你自己的部署</a></p>
+<h2 id="model-router-如何权衡质量与成本">model router 如何权衡质量与成本</h2>
+<p>只有答案质量还过得去，便宜才有意义，所以质量是每个路由决策的一部分。对每个 prompt，model router 会估算每个合格模型相对排名第一的模型能答得多好，再由路由模式决定为了省钱可以偏离第一名多远：</p>
+<table>
+	<thead>
+			<tr>
+					<th>路由模式</th>
+					<th>优化目标</th>
+					<th>选择方式*</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Balanced（默认）</td>
+					<td>成本和质量兼顾</td>
+					<td>在第一名模型的小幅质量区间内（例如 1–2%）选性价比最高的模型</td>
+			</tr>
+			<tr>
+					<td>Cost</td>
+					<td>成本优先</td>
+					<td>在更宽的质量区间内（例如 5–6%）选性价比最高的模型</td>
+			</tr>
+			<tr>
+					<td>Quality</td>
+					<td>质量优先</td>
+					<td>选该 prompt 下预估质量最高的模型，不考虑成本</td>
+			</tr>
+	</tbody>
+</table>
+<p>会话亲和遵循同样的规则：只要当前模型的预估质量接近第一名，对话就留在当前模型上。每个决策都能检查：响应会标明是哪个模型回答的，路由详情（预览）还会给出路由模式以及 model router 尝试过的每个模型。</p>
+<p>*性价比和质量是基于一系列内部和外部基准估算的。基准能展示 model router 在很多任务上的表现，但没有哪个基准了解你的负载，真正的测试是你自己的 prompt。路由模式用预估的模型质量来指导选择，这些估算不保证单个响应正确，也不保证应用层面的结果，成本和质量的结果取决于你的负载和配置。建议用自己的负载把两者都评估一遍。</p>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works?WT.mc_id=AI-MVP-5003172#routing-modes-in-depth">model router 的工作原理</a></p>
+<h2 id="上线前评估上线后监控">上线前评估，上线后监控</h2>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-evaluate.png">
+            <img class="mx-auto" alt="从第一次测试到生产流量，共四步。评估：Foundry 门户里的评估在 16 个示例任务上比较 Cost、Balanced 和 Quality 三种路由模式。Quality 总体得分 97%，预估成本 $0.05；Balanced 94%，Cost 91%，两者成本都低于 $0.01。P50 延迟在 1.7 到 2.7 秒之间，P95 延迟在 4.3 到 9.1 秒之间。上线：把 model 设成 auto 或你的部署名。监控：Monitor 标签页显示请求量、缓存命中率、预估成本，以及 Anthropic、OpenAI、DeepSeek 和 xAI 各模型服务的请求占比。检查（预览）：响应的路由详情显示路由模式、会话亲和决策和模型尝试记录。" src="/uploads/2026-11-model-router-evaluate.png" />
+        </a>
+    </p>
+<p>采用 model router 的团队通常会问三个问题：省钱了吗，质量有没有受影响？生产环境里它健康吗？某个请求到底发生了什么？Foundry 现在可以分别回答：</p>
+<ul>
+<li>上线前评估。先想清楚你的负载里什么算成功，比如回答质量、代码正确性，或者 Agent 的任务完成率，再选相应的评估器。然后在 Foundry 门户里，用同一份数据集、同一组评估器，分别跑 model router 部署和单模型基线。每次运行都会报告质量分数、P50 和 P95 延迟，Global Standard 部署还会给出预估成本，并按 model router 选中的模型拆分。想自动化比较，可以用 <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/evaluate-model-router?WT.mc_id=AI-MVP-5003172#evaluate-with-the-sdk">Foundry SDK 里的云评估</a>，或者开源的 <a href="https://aka.ms/modelrouter/evaluations?WT.mc_id=AI-MVP-5003172">Model Router Auto Evaluation 工具包</a>，一条命令就能生成单文件 HTML 报告。</li>
+<li>用 Auto 或自己的部署上线。可以从 <code>&quot;auto&quot;</code> 开始，也可以部署 model router，用评估中胜出的路由模式和模型子集。代码不用改。</li>
+<li>生产环境里盯着它。model router 部署的 Monitor 标签页在 2026 年 11 月 5 日上线，能看到按模型拆分的请求量、延迟、缓存命中率、回退率，以及和单模型基线对比的预估成本，也就是同样的流量全走一个模型要花多少。评估和 Monitor 里的成本都按标价估算，可能和账单有出入。</li>
+<li>检查任意请求（预览）。带上预览请求头，响应里会包含 <code>model_selection_details</code>：model router 应用的路由模式、按顺序记录的模型尝试（包括故障切换），以及会话亲和的决策。</li>
+</ul>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/evaluate-model-router?WT.mc_id=AI-MVP-5003172">针对你的负载评估 model router</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/monitor-model-router?WT.mc_id=AI-MVP-5003172">监控 model router</a></p>
+<h2 id="把-model-router-带进-ai-gateway">把 model router 带进 AI Gateway</h2>
+<p>AI 用得越多，平台团队越想有个统一的地方来管：谁能调用哪些模型，能花多少钱，哪部分容量优先。<a href="https://ai.gateway.azure.com?WT.mc_id=AI-MVP-5003172">AI Gateway</a> 是 Microsoft 托管 AI 流量的网关，就是这样一个地方：不管模型由哪家提供，都是同一个受管控的入口。应用用 Microsoft Entra ID 或网关密钥登录，不用自己持有各家的凭据；平台团队可以设置 token 和成本上限，并优先使用已经付费的容量，比如预置吞吐。</p>
+<p>从 Ignite 开始，AI Gateway 正式可用，model router 也在其中工作：你可以为网关的某个模型别名打开自动模型选择（预览），model router 会为每个请求给这个别名后面的模型排序，网关再应用客户定义的优先级、权重和策略。</p>
+<p>请求由你自己的后端来服务，后端在哪都行，可以是 Foundry 或 Azure OpenAI 部署、OpenAI 和 Anthropic、Amazon Bedrock、Google Vertex AI，或者为自托管开源模型准备的、兼容 OpenAI 的端点，只要运行的是 model router 支持的模型。接入 Application Insights 后，网关的链路追踪会显示排序后的模型，以及每个请求实际由哪个模型服务。</p>
+<p>自动模型选择在 AI Gateway 里处于预览阶段，预览期间不收 model router 费用，正式可用后会开始收费。AI Gateway 和后端本身的费用照常计算。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-model-router-ai-gateway.png">
+            <img class="mx-auto" alt="应用调用 AI Gateway 的模型别名。model router 给别名后面的模型排序，网关应用优先级、权重和策略，由你的后端服务请求：Foundry、Azure OpenAI、OpenAI、Anthropic、Amazon Bedrock、Google Vertex AI 或自托管模型。" src="/uploads/2026-11-model-router-ai-gateway.png" />
+        </a>
+    </p>
+<p>延伸阅读：<a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-ai-gateway?WT.mc_id=AI-MVP-5003172">在 AI Gateway 中使用 model router</a> · <a href="https://learn.microsoft.com/azure/ai-gateway/overview?WT.mc_id=AI-MVP-5003172">什么是 AI Gateway？</a></p>
+<h2 id="接下来还有什么">接下来还有什么</h2>
+<p>从八月到现在，model router 从一个需要部署的模型，变成了一个能从很多地方接入的路由层：Auto 的一行代码、你已经在用的 API 和 Agent 框架、编码工具，还有网关。它能选的模型和提供方更多了，上线前可以评估它对你的效果，上线后可以持续监控。这些都在管理员设定的管控范围内：模型子集把路由限制在管理员批准的模型里，<a href="https://learn.microsoft.com/azure/foundry/how-to/model-router-policy?WT.mc_id=AI-MVP-5003172">Azure Policy</a> 会在创建或更新部署时检查这些模型，管理员还可以对每个 Foundry 资源限制 Auto 只能使用已批准的模型，或者直接关掉。</p>
+<p>接下来还会有更多。新的模型会持续加入，团队也会继续分享学到的东西。可以从这些地方开始：</p>
+<table>
+	<thead>
+			<tr>
+					<th>你想做的事</th>
+					<th>从哪里开始</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>试用 model router</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router?WT.mc_id=AI-MVP-5003172">快速入门</a></td>
+			</tr>
+			<tr>
+					<td>选一个 API，或者接入 Agent 框架、编码工具</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-apis?WT.mc_id=AI-MVP-5003172">API</a> · <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-agents?WT.mc_id=AI-MVP-5003172">Agent 与编码工具</a></td>
+			</tr>
+			<tr>
+					<td>用自己的 prompt 评估成本和质量</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/evaluate-model-router?WT.mc_id=AI-MVP-5003172">评估 model router</a> · <a href="https://aka.ms/modelrouter/evaluations?WT.mc_id=AI-MVP-5003172">Auto Evaluation 工具包</a></td>
+			</tr>
+			<tr>
+					<td>通过网关做路由</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router-ai-gateway?WT.mc_id=AI-MVP-5003172">在 AI Gateway 中使用 model router</a></td>
+			</tr>
+			<tr>
+					<td>查看每一项改动的细节</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/foundry-models/whats-new-model-router?WT.mc_id=AI-MVP-5003172">model router 的新变化</a></td>
+			</tr>
+			<tr>
+					<td>动手搭建 Agent</td>
+					<td><a href="https://aka.ms/modelrouter-agentslab?WT.mc_id=AI-MVP-5003172">Model router agents lab</a></td>
+			</tr>
+			<tr>
+					<td>了解 model router 怎么决策</td>
+					<td><a href="https://learn.microsoft.com/azure/foundry/openai/concepts/model-router-how-it-works?WT.mc_id=AI-MVP-5003172">model router 的工作原理</a></td>
+			</tr>
+			<tr>
+					<td>现场看演示、提问</td>
+					<td><a href="https://ignite.microsoft.com/en-US/sessions/LAB663?WT.mc_id=AI-MVP-5003172">Ignite lab LAB663</a> · <a href="https://aka.ms/model-mondays/model-router?WT.mc_id=AI-MVP-5003172">Model Mondays</a> · <a href="https://aka.ms/model-mondays/discord?WT.mc_id=AI-MVP-5003172">Foundry Discord</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>已经在用 model router 的话，如果你的部署跑的是最新版本、启用了完整池子，所在区域的新能力和新模型会自动加入路由（预览）。部署新的 Claude 模型、启用 Fireworks 模型，也能把它们带进来；再打开 Monitor 标签页，就能看到预估成本和单模型方案的对比。刚接触的话，从一行开始：把 model 设成 <code>&quot;auto&quot;</code>，用你自己的 prompt 跑一跑，看看是哪些模型在回答。</p>
+<p>标注为预览的功能适用 <a href="https://azure.microsoft.com/support/legal/preview-supplemental-terms/?WT.mc_id=AI-MVP-5003172">Microsoft Azure 预览版补充使用条款</a>。</p>
+
+        </div>
+
+        
+<div class="post-archive">
+    <ul class="post-copyright">
+        <li><strong>本文作者：</strong><a rel="author" href="https://beanhsiang.github.io/">BeanHsiang</a></li>
+        <li style="word-break:break-all"><strong>本文链接：</strong><a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/">https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/</a></li>
+        <li><strong>版权声明：</strong>本作品采用<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议</a>. 进行许可，非商业转载请注明出处（作者，原文链接），商业转载请联系作者获得授权。</li>
+    </ul>
+</div>
+<br/>
+
+
+
+        
+
+<div class="post-archive">
+    <h2>相关文章</h2>
+    <ul class="listing">
+        
+        <li><a href="/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a></li>
+        
+        <li><a href="/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/">Programmed Training：循环你来写，GPU 交给 Foundry</a></li>
+        
+        <li><a href="/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/">在 Foundry 之外构建的 Agent，如何观测和改进</a></li>
+        
+        <li><a href="/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a></li>
+        
+        <li><a href="/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a></li>
+        
+    </ul>
+</div>
+
+
+        <div class="post-meta meta-tags">
+            
+            <ul class="clearfix">
+                
+                <li><a href='/tags/Microsoft-Foundry' target="_blank">Microsoft Foundry</a></li>
+                
+            </ul>
+            
+        </div>
+    </article>
+    
+    
+
+    
+    
+    <div class="post bg-white">
+      <script src="https://utteranc.es/client.js"
+            repo= "BeanHsiang/Greedy"
+            issue-term="pathname"
+            theme="github-light"
+            crossorigin="anonymous"
+            async>
+      </script>
+    </div>
+    
+    
+    
+
+</div>
+
+                    <footer id="footer">
+    <div>
+        &copy; 2026 <a href="https://beanhsiang.github.io/">Innovation with tech By BeanHsiang</a>
+        
+    </div>
+    <br />
+    <div>
+        <div class="github-badge">
+            <a href="https://gohugo.io/" target="_black" rel="nofollow"><span class="badge-subject">Powered by</span><span class="badge-value bg-blue">Hugo</span></a>
+        </div>
+        <div class="github-badge">
+            <a href="https://github.com/flysnow-org/maupassant-hugo" target="_black"><span class="badge-subject">Theme</span><span class="badge-value bg-yellowgreen">Maupassant</span></a>
+        </div>
+    </div>
+</footer>
+
+
+    
+    
+    <script type="text/javascript">
+        window.MathJax = {
+            tex2jax: {
+                inlineMath: [['$', '$']],
+                processEscapes: true
+                },
+            TeX: {
+                extensions: ["color.js"]
+                }
+            };
+    </script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script><script src="//cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
+
+<style type="text/css">
+div.highlight {
+    position: relative;
+    margin: 1em 0px;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0 5px;
+    font: inherit;
+    user-select: none;
+    cursor: pointer;
+    border: 0;
+    --radius: 8px;
+}
+
+div.highlight:hover .copy-code,pre:hover .copy-code {
+    display: block;
+}
+
+</style>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+    <script type="text/javascript" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+
+
+
+
+                </div>
+
+                <div id="secondary">
+    <section class="widget">
+        <form id="search" action='https://beanhsiang.github.io/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
+      
+      <input type="text" name="q" maxlength="20" placeholder="Search">
+      <input type="hidden" name="sitesearch" value="https://beanhsiang.github.io/">
+      <button type="submit" class="submit icon-search"></button>
+</form>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title">最近文章</h3>
+<ul class="widget-list">
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
+    </li>
+    
+</ul>
+    </section>
+
+    
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
+<ul class="widget-list">
+    
+    <li><a href="https://beanhsiang.github.io/categories/AI-Agent/">AI Agent (3)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Azure-AI/">Azure AI (39)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/FireUG/">FireUG (7)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/GitHub-Copilot/">GitHub Copilot (4)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (57)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
+    
+</ul>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/tags/'>标签</a></h3>
+<div class="tagcloud">
+    
+    <a href="https://beanhsiang.github.io/tags/.NET/">.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/A2A/">A2A</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agent/">Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agentic-AI/">Agentic AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agent/">AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agents/">AI Agents</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AutoGen/">AutoGen</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI/">Azure AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Agent/">Azure AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Search/">Azure AI Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Machine-Learning/">Azure Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-OpenAI/">Azure OpenAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Speech/">Azure Speech</a>
+    
+    <a href="https://beanhsiang.github.io/tags/CSnakes/">CSnakes</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Edge-AI/">Edge AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Evaluation/">Evaluation</a>
+    
+    <a href="https://beanhsiang.github.io/tags/FireUG/">FireUG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Gemini/">Gemini</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GitHub-Copilot/">GitHub Copilot</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Governance/">Governance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o/">GPT-4o</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o-Realtime-Preview/">GPT-4o Realtime Preview</a>
+    
+    <a href="https://beanhsiang.github.io/tags/HydraFusion/">HydraFusion</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Machine-Learning/">Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Magentic-One/">Magentic-One</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MarkItDown/">MarkItDown</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MCP/">MCP</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+    
+    <a href="https://beanhsiang.github.io/tags/ML.NET/">ML.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MLX/">MLX</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Context-Protocol/">Model Context Protocol</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Based/">Model-Based</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Multi-Agent/">Multi-Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Olive/">Olive</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Performance/">Performance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-3/">Phi-3</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-4/">Phi-4</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Prompt-Engineering/">Prompt Engineering</a>
+    
+    <a href="https://beanhsiang.github.io/tags/PydanticAI/">PydanticAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/q-learning/">Q-Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAFT/">RAFT</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAG/">RAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Real-Time-API/">Real-Time API</a>
+    
+    <a href="https://beanhsiang.github.io/tags/reinforcement-learning/">Reinforcement Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Kernel/">Semantic Kernel</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Ranking/">Semantic Ranking</a>
+    
+    <a href="https://beanhsiang.github.io/tags/SLM/">SLM</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Speech-Recognition/">Speech Recognition</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Transcribe/">Transcribe</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Vector-Search/">Vector Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VoiceRAG/">VoiceRAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VS-Code/">VS Code</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VSCode/">VSCode</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Websocket/">Websocket</a>
+    
+    <a href="https://beanhsiang.github.io/tags/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际</a>
+    
+</div>
+    </section>
+
+    
+<section class="widget">
+    <h3 class="widget-title">友情链接</h3>
+    <ul class="widget-list">
+        
+        <li>
+            <a target="_blank" href="https://fireusergroup.com/" title="FireUG">FireUG 技术社区</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://space.bilibili.com/545713776" title="FireUG 技术社区 - B 站">FireUG 技术社区 - B 站</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://www.douyin.com/user/MS4wLjABAAAAYGG_Q3--hpBKc7rq2h-slFNFObDCmrxYc8OF2tl_mV4" title="火油鸡">火油鸡</a>
+        </li>
+        
+    </ul>
+</section>
+
+
+    <section class="widget">
+        <h3 class="widget-title">其它</h3>
+        <ul class="widget-list">
+            <li><a href="https://beanhsiang.github.io/index.xml">文章 RSS</a></li>
+        </ul>
+    </section>
+</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

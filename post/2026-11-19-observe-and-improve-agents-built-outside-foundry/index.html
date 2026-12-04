@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+
+    <title>在 Foundry 之外构建的 Agent，如何观测和改进 | Innovation with tech</title>
+    <meta property="og:title" content="在 Foundry 之外构建的 Agent，如何观测和改进 - Innovation with tech">
+    <meta property="og:type" content="article">
+        
+    <meta property="article:published_time" content='2026-11-19T12:00:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2026-11-19T12:00:00&#43;08:00'>
+        
+    <meta name="Keywords" content="C#,.Net,Python,Nodejs,Java,Golang,博客,软件架构,云原生,机器学习,数据分析,RPA,自动化,技术管理">
+    <meta name="description" content="在 Foundry 之外构建的 Agent，如何观测和改进">
+    <meta name="author" content="">
+    <meta property="og:url" content="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/">
+    <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <link rel="stylesheet" href='/css/normalize.css'>
+    <link rel="stylesheet" href='/css/style.css'>
+    <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    
+    
+    
+        <link href="https://cdn.bootcdn.net/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+    
+    
+    
+    
+</head>
+
+<body>
+    <header id="header" class="clearfix">
+    <div class="container">
+        <div class="col-group">
+            <div class="site-name ">
+                
+                    <a id="logo" href="https://beanhsiang.github.io/">
+                        Innovation with tech
+                    </a>
+                
+                <p class="description">一个技术老兵工作的点滴记录，专注、沟通、乐在分享!</p>
+            </div>
+            <div>
+                <nav id="nav-menu" class="clearfix">
+                    <a class="current" href="https://beanhsiang.github.io/">首页</a>
+                    
+                    <a  href="https://beanhsiang.github.io/tools/" title="工具">工具</a>
+                    
+                    <a  href="https://beanhsiang.github.io/archives/" title="归档">归档</a>
+                    
+                    <a  href="https://beanhsiang.github.io/about/" title="关于">关于</a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="body">
+        <div class="container">
+            <div class="col-group">
+
+                <div class="col-8" id="main">
+                    
+<div class="res-cons">
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">在 Foundry 之外构建的 Agent，如何观测和改进</h1>
+        </header>
+        
+  <time datetime="2026-11-19T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年11月19日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        
+        <div class="post-meta">
+            <span id="busuanzi_container_page_pv">&nbsp;|
+                <span id="busuanzi_value_page_pv"></span> <span>阅读</span>
+            </span>
+        </div>
+        
+        
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-external-agents-observe-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：观测和改进在 Foundry 之外构建的 Agent" src="/uploads/2026-11-external-agents-observe-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/observe-and-improve-agents-built-outside-foundry/4574508?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 katelynrothney。原文发布于 2026 年 11 月 18 日，版本 1.0。</em></p>
+<p>Agent 搭在 Foundry 外面，Foundry 还能帮上忙吗？能，而且不用迁移。</p>
+<p>Microsoft Foundry 的外部 Agent 功能已经正式可用。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry trace 发到 Application Insights，就可以<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent?tabs=portal&amp;WT.mc_id=AI-MVP-5003172">把它注册到 Foundry，用这些 trace 做观测和评估</a>。Agent 不用搬走，也不用重写。外部 Agent 注册、Agent trace 视图、Insights，以及对生产 trace 的持续评估，现在都已正式可用；文中其他能力仍在预览阶段，出现时会标注。</p>
+<p>上线前，你测的是能想到的场景。Agent 上线之后，用户会带来你没计划过的场景。</p>
+<blockquote>
+<p>还是拿虚构的 Contoso Travel 举例。这家公司有一个自己跑的行程规划 Agent。</p>
+<p>上线前，Agent 通过了团队写的每一项测试。上线后，用户开始问随身行李规则，还规划三到四个城市的行程。这两类场景都不在测试集里。</p>
+<p>测试只能覆盖团队想到的场景，生产环境会把没想到的补上。</p>
+</blockquote>
+<p>接下来的内容跟着 Contoso 走一遍：把 Agent 接到 Foundry，在生产里发现问题，把人工专家的判断沉淀下来变成测试，然后反复运行这些测试。</p>
+<h2 id="接入已有的-agent">接入已有的 Agent</h2>
+<p>接一个外部 Agent，不等于迁移。Agent 继续在原来的地方、原来的端点上运行。你把它的 trace 发到 Application Insights，再在 Foundry 里注册，Foundry 就从那里读 trace。</p>
+<p>开始之前，你需要：</p>
+<ul>
+<li>一个已连接到 Foundry 项目的 Application Insights 资源。</li>
+<li>一个按 GenAI 语义约定发出 OpenTelemetry trace 的 Agent，它的 span 上要带 <code>gen_ai.agent.id</code> 和 <code>microsoft.foundry.project.id</code> 两个属性。用其他框架搭建的 Agent，只要能发出兼容的 trace，也能接进来。</li>
+<li>项目上的 Foundry User 角色，以及 Application Insights 资源上的 Monitoring Reader 角色，用来查看 trace。</li>
+</ul>
+<p>完整的先决条件列表，见 <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent?WT.mc_id=AI-MVP-5003172#prerequisites">为观测和评估注册外部 Agent</a>。</p>
+<p>Contoso 的 Agent 用 Python 版 Microsoft Agent Framework 搭建，跑在 Azure Kubernetes Service 上。接入分三步。</p>
+<h3 id="第-1-步把-trace-发到-application-insights">第 1 步：把 trace 发到 Application Insights</h3>
+<pre tabindex="0"><code>import os
+
+from microsoft.opentelemetry import use_microsoft_opentelemetry
+
+from opentelemetry import trace
+
+from opentelemetry.sdk.trace import SpanProcessor
+
+use_microsoft_opentelemetry(
+    enable_azure_monitor=True,
+    azure_monitor_connection_string=os.environ[&#34;APPLICATIONINSIGHTS_CONNECTION_STRING&#34;],
+    enable_sensitive_data=True,
+    instrumentation_options={
+        &#34;agent-framework&#34;: {
+            &#34;enabled&#34;: True,
+            # Emitted as gen_ai.agent.id. Register the agent with the same ID in step 2.
+            &#34;agent_id&#34;: &#34;contoso-trip-planner&#34;,
+            &#34;agent_name&#34;: &#34;contoso-trip-planner&#34;,
+        },
+    },
+)
+
+# Tag every span with the Foundry project, so the agent&#39;s Traces tab can find it.
+class FoundryProject(SpanProcessor):
+    def on_start(self, span, parent_context=None):
+        span.set_attribute(&#34;microsoft.foundry.project.id&#34;, os.environ[&#34;FOUNDRY_PROJECT_RESOURCE_ID&#34;])
+
+trace.get_tracer_provider().add_span_processor(FoundryProject())
+</code></pre><p>这里用的是 Microsoft OpenTelemetry distro。启动时运行一次，之后照常创建和运行 Agent。把 <code>FOUNDRY_PROJECT_RESOURCE_ID</code> 设成项目的资源 ID，格式是 <code>/subscriptions/&lt;subscription&gt;/resourceGroups/&lt;group&gt;/providers/Microsoft.CognitiveServices/accounts/&lt;account&gt;/projects/&lt;project&gt;</code>。</p>
+<p>消息内容怎么处理要早点定。<code>enable_sensitive_data=True</code> 会把 prompt 和响应记进 trace，质量、rubric 这类评估器要判断 Agent 说了什么，离不开这些内容。追踪文档的建议是，除非确实需要，生产环境应当关闭内容记录。在生产环境打开之前，先想清楚允许采集哪些内容、谁能看到、保留多久、是否要先脱敏。完整的考虑清单见 <a href="https://learn.microsoft.com/azure/foundry/observability/how-to/traces-sensitive-content?WT.mc_id=AI-MVP-5003172">限制对 Microsoft Foundry trace 中敏感内容的访问</a>和 <a href="https://learn.microsoft.com/azure/foundry/observability/concepts/trace-data?WT.mc_id=AI-MVP-5003172">追踪与数据处理</a>。</p>
+<h3 id="第-2-步在-foundry-里注册-agent">第 2 步：在 Foundry 里注册 Agent</h3>
+<p>在 Foundry 门户里依次进入 <strong>Build</strong> &gt; <strong>Agents</strong> &gt; <strong>New agent</strong> &gt; <strong>Link external agent</strong>，填上 Agent 名称和它的 OpenTelemetry ID。</p>
+<p>也可以用 SDK（azure-ai-projects 2.11.0 或更高版本）：</p>
+<pre tabindex="0"><code>import os
+
+from azure.ai.projects import AIProjectClient
+
+from azure.ai.projects.models import ExternalAgentDefinition
+
+from azure.identity import DefaultAzureCredential
+
+project = AIProjectClient(
+    endpoint=os.environ[&#34;FOUNDRY_PROJECT_ENDPOINT&#34;],
+    credential=DefaultAzureCredential(),
+)
+
+project.agents.create_version(
+    agent_name=&#34;contoso-trip-planner&#34;,
+    definition=ExternalAgentDefinition(otel_agent_id=&#34;contoso-trip-planner&#34;),
+)
+</code></pre><h3 id="第-3-步确认-trace-已到达">第 3 步：确认 trace 已到达</h3>
+<ul>
+<li>给 Agent 发几次请求，然后在 Foundry 里打开它的 <strong>Traces</strong> 标签页。trace 通常几分钟内就会出现。</li>
+<li>如果没看到，参考<a href="https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent?WT.mc_id=AI-MVP-5003172#troubleshoot-missing-traces">排查 trace 缺失</a>。</li>
+</ul>
+<p>到这儿接入就完成了。后面的内容都建立在这些 trace 上，每一部分都可以单独采用。</p>
+<h2 id="在生产环境里找问题">在生产环境里找问题</h2>
+<p>trace 流动起来之后，下一步是找到哪里出了问题。Agent 上线后，会话多到没法一条条读，而且坏答案在日志里往往不会表现为错误。</p>
+<p>先从 trace 视图看起。按时间范围、状态或模型过滤，缩小要检查的范围，再打开某一次运行。trace 视图会按你的 trace 记录逐步展示这次运行，比如模型调用、带输入输出的工具调用、消息。有了这些上下文，你能顺着步骤查一次运行为什么出错，而不是只看最终结果。</p>
+<p>要看很多 trace 的整体情况，用 Insights。它可以按需运行，也可以定期运行。它用你选的 GPT 模型分析 Agent 最近的 trace，把反复出现的问题归类，逐条给出严重程度、关联的 trace 和建议的下一步。Foundry 拿不到外部 Agent 的代码，所以对这类 Agent，建议只是一般性的指导，需要你自己在代码里落实。修改 insight 的状态只是记录你的决定，不会改动 Agent。</p>
+<p>Contoso 跑 Insights 时发现了两个问题。第一，有些随身行李的回答引用了一个过期的尺寸限制。trace 显示，Agent 是照着自己的指令回答的，从没调用 <code>policy_lookup</code>，也就是那个返回当前政策的工具。第二，多城市行程里，Agent 搜索航段的顺序不一致，还会重复搜已经搜过的航段。团队没有一条条读 trace，而是靠这些问题决定重点看哪些。</p>
+<h2 id="把人工专家复核变成可复用的测试">把人工专家复核变成可复用的测试</h2>
+<p>Insights 告诉你该往哪看。但判断一个答案是不是真错了，往往得懂业务的人来定。LLM judge 可以帮忙判断答案是否相关、是否有依据，可通用 judge 未必知道你的航司伙伴上个月改了行李规则。领域专家知道，但他们的判断常常只留在聊天记录或工单里，回不到测试环节。</p>
+<p>在 Foundry 里，人工专家的复核可以变成一个反复运行的测试。Foundry 把这叫作 human in the loop，分三步。标注和 task-level rubric 处于预览阶段，从 trace 生成数据集和 shared quality rubric 已经正式可用。</p>
+<ol>
+<li>**标注 trace（预览）。**复核人可以给一次运行打分、加标签、写评论，并写出他认为正确的答案。Contoso 的客服负责人查看了 insight 指向的随身行李 trace，把它们标为错误，并按当时的限制写了期望答案。几个多城市行程也做了同样处理。标注时有个值得养成的习惯（标注文档里也这么建议）：好运行和坏运行都标，并在评论里讲清楚答案为什么错。只有一个分数，记录不下原因。</li>
+<li>**把标注变成测试用例。**Foundry 可以从标注过的 trace 生成数据集行。生成的行会保留用户的问题和复核人给的期望答案，Foundry 还可以加上 task-level rubric（预览），也就是针对这个具体用例的通过/失败标准。拿随身行李那个问题来说，有一条标准要求 Agent 在给出行李规则之前必须调用 <code>policy_lookup</code>。团队检查了这些行，改掉一条过于严格的，然后把它们加入 golden dataset：一组经过复核、团队信得过的小规模测试用例，用来反复运行、比较不同的 Agent 版本。</li>
+<li>**定义共享的质量标准。**task-level rubric 检查的是具体问题，shared rubric 则在一次评估中应用同一套标准。Foundry 可以根据你写的 Agent 职责描述，加上它的生产 trace，生成一份 shared rubric，再由团队修改成自己的标准。Contoso 加了一条：政策类回答必须来自 <code>policy_lookup</code>。这样随身行李的教训也覆盖到了费用和座位规则。之后重新生成 rubric 时，Foundry 会保留他们改过的维度和版本历史。</li>
+</ol>
+<p>结果就是，客服负责人的判断被固化成了团队能复用的评估资料，而测试题目来自用户真正问过的问题。</p>
+<h2 id="每次改动前后用同一种方式衡量">每次改动前后，用同一种方式衡量</h2>
+<p>有了 <a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/human-in-the-loop-golden-datasets?WT.mc_id=AI-MVP-5003172">golden dataset</a>和 shared rubric，Contoso 每次都能用同一种方式衡量 Agent。这很重要，因为上线之后质量是会变的，比如工具的数据变了，或者有人改了 prompt。想知道一次改动有没有帮助，就得在改动前后用同样的方式测。</p>
+<p>你也可以<a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation?tabs=python&amp;WT.mc_id=AI-MVP-5003172">持续评估 Agent</a>。Foundry 会按你设定的间隔（比如每小时）给生产 trace 抽样打分。智能抽样挑的是一组有差异的 trace，不是随机的。评估可以用 shared rubric、内置评估器，也可以用自己的自定义评估器。Agent Monitoring Dashboard 会展示分数随时间的变化，你还能在 Azure Monitor 里设置分数下降时的警报。分数低的地方，也正好是下一步该去标注的 trace。</p>
+<p>问题找到了，团队有两条路来改进 Agent。</p>
+<ul>
+<li>**自己修。**随身行李这个问题原因很清楚。团队把指令改成：遇到行李和费用问题必须先调用 <code>policy_lookup</code>，然后重跑 golden dataset。在这个例子里，行李相关的行通过了，其他行也照样通过。</li>
+<li>**用 agent optimizer。**agent optimizer 同样可以用在外部 Agent 上。多城市行程手动改起来更难，团队试了 skill optimization（预览），它会从历史 trace 里学习：分析过去的 trace，连同标注和评估结果，提出一个新的或更新过的 skill。skill 是一个带版本的文件夹，里面有 SKILL.md，可能还有脚本和参考文件，Agent 需要时可以加载。团队拿最近的多城市 trace 跑了一次，附上改进多城市规划的 focus 指令，得到了一组发现和一个建议的 skill 版本。它具体怎么工作，见 Improve production agents with agent optimizer in Microsoft Foundry。</li>
+</ul>
+<p>运行成功只代表跑完了，不代表建议一定更好。团队看了发现和建议的 skill，决定试一试。因为 Agent 跑在 Foundry 外面，他们把 skill 下载到 Agent 的项目里，再重跑 golden dataset 对比。在这个例子里，多城市相关的行通过了，其他行也照样通过，于是他们就上线了。</p>
+<p>无论走哪条路，检查方法都一样：改动前后跑同一份 golden dataset，然后对比。</p>
+<h2 id="从发现问题到上线修复">从发现问题到上线修复</h2>
+<p>每一块都能单独用，合起来就是一个闭环。还是拿随身行李这个问题，从头到尾走一遍：</p>
+<ol>
+<li>**发现。**Insights 运行后标出了过期的行李答案。</li>
+<li>**复核。**客服负责人把相关 trace 标为错误，写下期望答案。</li>
+<li>**测试。**标注过的 trace 变成 golden dataset 里的行。</li>
+<li>**修复并重跑。**团队更新指令，重跑 golden dataset。</li>
+<li>**上线并监控。**Foundry 持续评估生产流量的抽样。</li>
+</ol>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-external-agents-observe-loop.gif">
+            <img class="mx-auto" alt="从发现问题到上线修复的完整闭环。" src="/uploads/2026-11-external-agents-observe-loop.gif" />
+        </a>
+    </p>
+<p>两个循环都从同一批生产 trace 出发。第 1 到第 4 步解决的是眼前的问题。随着时间推移，团队把复核过的用例不断加进 golden dataset，打磨 shared rubric，之后的评估就会包含之前学到的东西。</p>
+<p>上线前的测试依然重要。生产环境会冒出测试没覆盖的场景，包括意料之外的请求和误用，专家复核能帮你判断哪些该变成测试用例。</p>
+<h2 id="从你现在的位置开始">从你现在的位置开始</h2>
+<p>不必一次全上。从最上面开始，做到你需要的那一步就行：</p>
+<table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>做什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>接入</td>
+					<td>关联 Agent，确认 trace 能看到</td>
+			</tr>
+			<tr>
+					<td>学习</td>
+					<td>过滤和查看 trace，运行 Insights，标注团队关心的问题</td>
+			</tr>
+			<tr>
+					<td>沉淀</td>
+					<td>建立 golden dataset，定义评估标准</td>
+			</tr>
+			<tr>
+					<td>衡量</td>
+					<td>持续评估生产 trace 的抽样</td>
+			</tr>
+			<tr>
+					<td>改进</td>
+					<td>每个改动都拿同一份 golden dataset 去测</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="上手">上手</h2>
+<ul>
+<li>**在 Microsoft Foundry 里开始。**打开 <a href="https://ai.azure.com?WT.mc_id=AI-MVP-5003172">ai.azure.com</a>，注册外部 Agent，给它发几次请求，然后打开 <strong>Traces</strong> 标签页。</li>
+<li>**走完整流程。**从行程规划器的示例开始。</li>
+<li><strong>读公告。</strong><a href="http://aka.ms/ignite26foundry?WT.mc_id=AI-MVP-5003172">Continuous improvement comes to Microsoft Foundry</a>里介绍了完整的改进闭环。</li>
+<li><strong>Ignite 见。</strong><a href="https://ignite.microsoft.com/en-US/sessions/BRK249?WT.mc_id=AI-MVP-5003172">BRK249: From traces to better agents: The Foundry improvement loop</a>和 <a href="https://ignite.microsoft.com/en-US/sessions/BRK251?WT.mc_id=AI-MVP-5003172">BRK251: Agents in production: From issue detection to continuous improvement</a>。</li>
+</ul>
+<p><strong>参考资料</strong></p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/trace-agent-framework?WT.mc_id=AI-MVP-5003172">为 AI Agent 框架配置追踪</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/agent-insights?WT.mc_id=AI-MVP-5003172">用 insights 发现反复出现的问题</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/human-in-the-loop?WT.mc_id=AI-MVP-5003172">Human in the loop</a>（预览）</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators?WT.mc_id=AI-MVP-5003172">Rubric 评估器</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/continuous-scheduled-evaluation?tabs=python&amp;WT.mc_id=AI-MVP-5003172">设置持续和计划评估</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-skills-from-traces?pivots=portal&amp;WT.mc_id=AI-MVP-5003172">在 Microsoft Foundry 中优化 skill</a>（预览）</li>
+</ul>
+<p>预览功能适用 <a href="https://azure.microsoft.com/support/legal/preview-supplemental-terms/?WT.mc_id=AI-MVP-5003172">Microsoft Azure 预览版补充使用条款</a>。</p>
+<p><em>*Contoso Travel 以及文中所有数据和结果均为虚构，仅用于说明。</em></p>
+
+        </div>
+
+        
+<div class="post-archive">
+    <ul class="post-copyright">
+        <li><strong>本文作者：</strong><a rel="author" href="https://beanhsiang.github.io/">BeanHsiang</a></li>
+        <li style="word-break:break-all"><strong>本文链接：</strong><a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/">https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/</a></li>
+        <li><strong>版权声明：</strong>本作品采用<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议</a>. 进行许可，非商业转载请注明出处（作者，原文链接），商业转载请联系作者获得授权。</li>
+    </ul>
+</div>
+<br/>
+
+
+
+        
+
+<div class="post-archive">
+    <h2>相关文章</h2>
+    <ul class="listing">
+        
+        <li><a href="/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a></li>
+        
+        <li><a href="/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/">Programmed Training：循环你来写，GPU 交给 Foundry</a></li>
+        
+        <li><a href="/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a></li>
+        
+        <li><a href="/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a></li>
+        
+        <li><a href="/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a></li>
+        
+    </ul>
+</div>
+
+
+        <div class="post-meta meta-tags">
+            
+            <ul class="clearfix">
+                
+                <li><a href='/tags/Microsoft-Foundry' target="_blank">Microsoft Foundry</a></li>
+                
+            </ul>
+            
+        </div>
+    </article>
+    
+    
+
+    
+    
+    <div class="post bg-white">
+      <script src="https://utteranc.es/client.js"
+            repo= "BeanHsiang/Greedy"
+            issue-term="pathname"
+            theme="github-light"
+            crossorigin="anonymous"
+            async>
+      </script>
+    </div>
+    
+    
+    
+
+</div>
+
+                    <footer id="footer">
+    <div>
+        &copy; 2026 <a href="https://beanhsiang.github.io/">Innovation with tech By BeanHsiang</a>
+        
+    </div>
+    <br />
+    <div>
+        <div class="github-badge">
+            <a href="https://gohugo.io/" target="_black" rel="nofollow"><span class="badge-subject">Powered by</span><span class="badge-value bg-blue">Hugo</span></a>
+        </div>
+        <div class="github-badge">
+            <a href="https://github.com/flysnow-org/maupassant-hugo" target="_black"><span class="badge-subject">Theme</span><span class="badge-value bg-yellowgreen">Maupassant</span></a>
+        </div>
+    </div>
+</footer>
+
+
+    
+    
+    <script type="text/javascript">
+        window.MathJax = {
+            tex2jax: {
+                inlineMath: [['$', '$']],
+                processEscapes: true
+                },
+            TeX: {
+                extensions: ["color.js"]
+                }
+            };
+    </script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script><script src="//cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
+
+<style type="text/css">
+div.highlight {
+    position: relative;
+    margin: 1em 0px;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0 5px;
+    font: inherit;
+    user-select: none;
+    cursor: pointer;
+    border: 0;
+    --radius: 8px;
+}
+
+div.highlight:hover .copy-code,pre:hover .copy-code {
+    display: block;
+}
+
+</style>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+    <script type="text/javascript" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+
+
+
+
+                </div>
+
+                <div id="secondary">
+    <section class="widget">
+        <form id="search" action='https://beanhsiang.github.io/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
+      
+      <input type="text" name="q" maxlength="20" placeholder="Search">
+      <input type="hidden" name="sitesearch" value="https://beanhsiang.github.io/">
+      <button type="submit" class="submit icon-search"></button>
+</form>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title">最近文章</h3>
+<ul class="widget-list">
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-19-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
+    </li>
+    
+</ul>
+    </section>
+
+    
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
+<ul class="widget-list">
+    
+    <li><a href="https://beanhsiang.github.io/categories/AI-Agent/">AI Agent (3)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Azure-AI/">Azure AI (39)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/FireUG/">FireUG (7)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/GitHub-Copilot/">GitHub Copilot (4)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (57)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (9)</a></li>
+    
+</ul>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/tags/'>标签</a></h3>
+<div class="tagcloud">
+    
+    <a href="https://beanhsiang.github.io/tags/.NET/">.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/A2A/">A2A</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agent/">Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agentic-AI/">Agentic AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agent/">AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agents/">AI Agents</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AutoGen/">AutoGen</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI/">Azure AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Agent/">Azure AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Search/">Azure AI Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Machine-Learning/">Azure Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-OpenAI/">Azure OpenAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Speech/">Azure Speech</a>
+    
+    <a href="https://beanhsiang.github.io/tags/CSnakes/">CSnakes</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Edge-AI/">Edge AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Evaluation/">Evaluation</a>
+    
+    <a href="https://beanhsiang.github.io/tags/FireUG/">FireUG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Gemini/">Gemini</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GitHub-Copilot/">GitHub Copilot</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Governance/">Governance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o/">GPT-4o</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o-Realtime-Preview/">GPT-4o Realtime Preview</a>
+    
+    <a href="https://beanhsiang.github.io/tags/HydraFusion/">HydraFusion</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Machine-Learning/">Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Magentic-One/">Magentic-One</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MarkItDown/">MarkItDown</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MCP/">MCP</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+    
+    <a href="https://beanhsiang.github.io/tags/ML.NET/">ML.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MLX/">MLX</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Context-Protocol/">Model Context Protocol</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Based/">Model-Based</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Multi-Agent/">Multi-Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Olive/">Olive</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Performance/">Performance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-3/">Phi-3</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-4/">Phi-4</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Prompt-Engineering/">Prompt Engineering</a>
+    
+    <a href="https://beanhsiang.github.io/tags/PydanticAI/">PydanticAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/q-learning/">Q-Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAFT/">RAFT</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAG/">RAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Real-Time-API/">Real-Time API</a>
+    
+    <a href="https://beanhsiang.github.io/tags/reinforcement-learning/">Reinforcement Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Kernel/">Semantic Kernel</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Ranking/">Semantic Ranking</a>
+    
+    <a href="https://beanhsiang.github.io/tags/SLM/">SLM</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Speech-Recognition/">Speech Recognition</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Transcribe/">Transcribe</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Vector-Search/">Vector Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VoiceRAG/">VoiceRAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VS-Code/">VS Code</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VSCode/">VSCode</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Websocket/">Websocket</a>
+    
+    <a href="https://beanhsiang.github.io/tags/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际</a>
+    
+</div>
+    </section>
+
+    
+<section class="widget">
+    <h3 class="widget-title">友情链接</h3>
+    <ul class="widget-list">
+        
+        <li>
+            <a target="_blank" href="https://fireusergroup.com/" title="FireUG">FireUG 技术社区</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://space.bilibili.com/545713776" title="FireUG 技术社区 - B 站">FireUG 技术社区 - B 站</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://www.douyin.com/user/MS4wLjABAAAAYGG_Q3--hpBKc7rq2h-slFNFObDCmrxYc8OF2tl_mV4" title="火油鸡">火油鸡</a>
+        </li>
+        
+    </ul>
+</section>
+
+
+    <section class="widget">
+        <h3 class="widget-title">其它</h3>
+        <ul class="widget-list">
+            <li><a href="https://beanhsiang.github.io/index.xml">文章 RSS</a></li>
+        </ul>
+    </section>
+</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

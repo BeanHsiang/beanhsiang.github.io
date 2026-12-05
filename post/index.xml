@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://beanhsiang.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Personal Agent 这一年：Agent 没变，接进来的东西变了</title>
+				<link>https://beanhsiang.github.io/post/2026-12-05-personal-agent-same-agent-different-resources/</link>
+				<pubDate>Sat, 05 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://beanhsiang.github.io/post/2026-12-05-personal-agent-same-agent-different-resources/</guid>
+				<description>&lt;p&gt;2026 年 9 月 8 日，Meta 的 Muse 上线。不到十天，它登顶美国 App Store 免费榜。一个月后，OpenAI 在 DevDay 上发布常驻个人 Agent Dots，Manus 推出给每个 Agent 配邮箱、手机号和钱包的 Cue，阿里上线千问 Go。再往前追，Google 从 1 月就开始把 Gmail、日历、相册接进 Gemini。媒体把这年叫 Personal Agent 元年。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</title>
 				<link>https://beanhsiang.github.io/post/2026-12-03-external-agents-in-microsoft-foundry-are-now-generally-available/</link>

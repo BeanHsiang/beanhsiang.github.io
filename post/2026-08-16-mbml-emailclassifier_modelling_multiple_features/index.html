@@ -158,7 +158,7 @@
 </blockquote>
 <p>最后，假设 4.7 陈述了我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>包含了与预测用户是否会回复一封邮件相关的所有信息。我们将在下一节看到如何开发一个尽可能贴近地满足这个假设的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>，但首先我们需要更好地理解<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>所扮演的角色。</p>
 <h3 id="特征是模型的一部分">特征是模型的一部分</h3>
-<p>要使用我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>，我们需要选择一组<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>来变换数据，使其更好地符合<a href="">表 4.3</a> 的<a href="/post/2025-04-21-mbml-introduction/">模型</a>假设。看待这一点的另一种方式是：<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>与<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>合起来的假设必须在数据中成立。从<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>的视角看，这意味着<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>集与<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>合起来构成了一个更大的整体<a href="/post/2025-04-21-mbml-introduction/">模型</a>。在这种看待方式下，<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>是这个整体<a href="/post/2025-04-21-mbml-introduction/">模型</a>中通常容易更改的部分（通过更改<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>计算代码），而<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a>部分则是通常难以更改的部分（例如，如果你使用现成的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>软件，没有简单的方法来更改它）。</p>
+<p>要使用我们的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>，我们需要选择一组<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>来变换数据，使其更好地符合<a href="/post/2026-08-16-mbml-emailclassifier_modelling_multiple_features/#">表 4.3</a> 的<a href="/post/2025-04-21-mbml-introduction/">模型</a>假设。看待这一点的另一种方式是：<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>与<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>合起来的假设必须在数据中成立。从<a href="/post/2025-04-21-mbml-introduction/">基于模型的机器学习</a>的视角看，这意味着<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>集与<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a><a href="/post/2025-04-21-mbml-introduction/">模型</a>合起来构成了一个更大的整体<a href="/post/2025-04-21-mbml-introduction/">模型</a>。在这种看待方式下，<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征集</a>是这个整体<a href="/post/2025-04-21-mbml-introduction/">模型</a>中通常容易更改的部分（通过更改<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>计算代码），而<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类</a>部分则是通常难以更改的部分（例如，如果你使用现成的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">分类器</a>软件，没有简单的方法来更改它）。</p>
 <p>我们可以通过把<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>计算包含进图中，在一个<a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子图</a>中表示这个整体合并<a href="/post/2025-04-21-mbml-introduction/">模型</a>，如图 4.7 所示。<code>email</code> 变量保存关于邮件本身的所有数据（你可以把它想成一个邮件对象）。<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>计算表现为<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a><a href="/post/2026-06-26-mbml-learning-skills_moving_to_real_data/">板</a>内的确定性 <code>ComputeFeature</code> <a href="/post/2025-05-19-mbml-murder-mystery_a_model_of_a_murder/">因子</a>，每个这样的因子在给定 <code>email</code> 时计算该<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>的<a href="/post/2026-08-11-mbml-emailclassifier_a_model_for_classification/">特征</a>值。注意，尽管只有 <code>email</code> 被显示为已观测（带阴影），<code>featureValue</code> 实际上也是被观测的，因为它是从 <code>email</code> 确定性地计算出来的。</p>
 <p>
         <a data-fancybox="gallery" href="/uploads/EmailClassifier_MultipleFeaturesWithFeatureCalc.png">
@@ -381,6 +381,18 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
 <ul class="widget-list">
     
     <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-16-how-microsoft-foundry-observes-evaluates-and-improves-your-agents-wherever-they-run/" title="Microsoft Foundry 如何观测、评估并改进你的智能体，无论它运行在哪里" target="_blank">Microsoft Foundry 如何观测、评估并改进你的智能体，无论它运行在哪里</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-07-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
+    </li>
+    
+    <li>
         <a href="https://beanhsiang.github.io/post/2026-12-05-personal-agent-same-agent-different-resources/" title="Personal Agent 这一年：Agent 没变，接进来的东西变了" target="_blank">Personal Agent 这一年：Agent 没变，接进来的东西变了</a>
     </li>
     
@@ -408,18 +420,6 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
         <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
     </li>
     
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/" title="Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住" target="_blank">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/" title="从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍" target="_blank">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a>
-    </li>
-    
-    <li>
-        <a href="https://beanhsiang.github.io/post/2026-11-08-improve-production-agents-with-closed-loop-evaluations-in-microsoft-foundry/" title="用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程" target="_blank">用闭环评估改进生产环境的 Agent：Microsoft Foundry 的六步发布流程</a>
-    </li>
-    
 </ul>
     </section>
 
@@ -439,7 +439,7 @@ div.highlight:hover .copy-code,pre:hover .copy-code {
     
     <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
     
-    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (55)</a></li>
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (58)</a></li>
     
     <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
     

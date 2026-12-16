@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+
+    <title>Programmed Training：循环你来写，GPU 交给 Foundry | Innovation with tech</title>
+    <meta property="og:title" content="Programmed Training：循环你来写，GPU 交给 Foundry - Innovation with tech">
+    <meta property="og:type" content="article">
+        
+    <meta property="article:published_time" content='2026-12-08T12:00:00&#43;08:00'>
+        
+        
+    <meta property="article:modified_time" content='2026-12-08T12:00:00&#43;08:00'>
+        
+    <meta name="Keywords" content="C#,.Net,Python,Nodejs,Java,Golang,博客,软件架构,云原生,机器学习,数据分析,RPA,自动化,技术管理">
+    <meta name="description" content="Programmed Training：循环你来写，GPU 交给 Foundry">
+    <meta name="author" content="">
+    <meta property="og:url" content="https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/">
+    <link rel="shortcut icon" href='/favicon.ico'  type="image/x-icon">
+
+    <link rel="stylesheet" href='/css/normalize.css'>
+    <link rel="stylesheet" href='/css/style.css'>
+    <script type="text/javascript" src="//cdn.bootcdn.net/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    
+    
+    
+        <link href="https://cdn.bootcdn.net/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css" rel="stylesheet">
+    
+    
+    
+    
+</head>
+
+<body>
+    <header id="header" class="clearfix">
+    <div class="container">
+        <div class="col-group">
+            <div class="site-name ">
+                
+                    <a id="logo" href="https://beanhsiang.github.io/">
+                        Innovation with tech
+                    </a>
+                
+                <p class="description">一个技术老兵工作的点滴记录，专注、沟通、乐在分享!</p>
+            </div>
+            <div>
+                <nav id="nav-menu" class="clearfix">
+                    <a class="current" href="https://beanhsiang.github.io/">首页</a>
+                    
+                    <a  href="https://beanhsiang.github.io/tools/" title="工具">工具</a>
+                    
+                    <a  href="https://beanhsiang.github.io/archives/" title="归档">归档</a>
+                    
+                    <a  href="https://beanhsiang.github.io/about/" title="关于">关于</a>
+                    
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <div id="body">
+        <div class="container">
+            <div class="col-group">
+
+                <div class="col-8" id="main">
+                    
+<div class="res-cons">
+    
+    <article class="post">
+        <header>
+            <h1 class="post-title">Programmed Training：循环你来写，GPU 交给 Foundry</h1>
+        </header>
+        
+  <time datetime="2026-12-08T04:00:00Z" class="post-meta meta-date dt-published">
+    2026年12月8日
+  </time>
+
+
+<div class="post-meta meta-category">
+  <span>&nbsp;|</span>
+  
+    <a href='/categories/Microsoft-Foundry' target="_blank">Microsoft Foundry</a>
+  
+</div>
+
+
+        
+        <div class="post-meta">
+            <span id="busuanzi_container_page_pv">&nbsp;|
+                <span id="busuanzi_value_page_pv"></span> <span>阅读</span>
+            </span>
+        </div>
+        
+        
+        <div class="post-content">
+            <p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-programmed-training-hero.png">
+            <img class="mx-auto" alt="Microsoft Foundry Blog 题图：Programmed Training" src="/uploads/2026-11-programmed-training-hero.png" />
+        </a>
+    </p>
+<p><em>题图来自 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/programmed-training-you-write-the-loop-foundry-runs-the-gpus/4573299?WT.mc_id=AI-MVP-5003172">Microsoft Foundry Blog 原文</a>，作者 coreyhill。原文发布于 2026 年 11 月 18 日，版本 2.0。</em></p>
+<p>Microsoft Foundry 的 Programmed Training 进入公开预览。你写训练循环，Foundry 负责跑 GPU。</p>
+<p>它给开发者一套 Python API，用来编写自定义训练 recipe：采样什么、怎么给回答打分、什么时候更新模型权重，都由你的代码决定。预览内容包括 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/sdk-cheatsheet?WT.mc_id=AI-MVP-5003172">Fine-Tuning Sessions Python SDK</a>、公开的<a href="https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172">训练 recipe cookbook</a>，以及对四个开放权重模型的 LoRA 训练：Qwen3.8-27B、Qwen3.6-35B-A3B、gpt-oss-120b 和 Muse-Glimmer-30B。Nemotron Ultra 可按需提供，包括一个 256K 上下文变体；Muse-Glimmer-30B 和 Qwen3.8-27B 的长上下文变体即将推出。</p>
+<p>Programmed Training 是 Foundry 微调近期更新的一部分：<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-fine-tuning-open-source-model-expansion-mai-code-and-shared-multi-lora-d/4565915?WT.mc_id=AI-MVP-5003172">Managed Fine-Tuning 中的开源模型与 MAI-Code-1.1-Flash</a>，以及 <a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-fine-tuning-to-shared-serving-multi-lora-deployment-on-foundry-managed-comp/4565959?WT.mc_id=AI-MVP-5003172">Managed Compute 上的 Multi-LoRA 部署</a>。合起来，团队可以从训练数据一路走到部署好的适配器，按每个负载需要选择控制粒度。受支持的 recipe 够用，就配一个 Managed Training 作业；应用需要更多，就自己写循环。</p>
+<p>对训练 Agent 的团队，Programmed Training 还能和 RL Environments（RLE，目前私有预览）配合使用。RLE 在接近生产的沙箱里运行你的 Agent，给每次尝试打分，再把结果送回你的循环。文章最后一节讲这两者怎么配合。</p>
+<h2 id="为什么需要可编程的训练循环">为什么需要可编程的训练循环</h2>
+<p>Foundry 团队接触的模型训练场景很多。对不少客户来说，目标是训出一个小而省、在明确任务上表现好的模型。<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview?WT.mc_id=AI-MVP-5003172">Managed Training</a> 给这类团队最短的见效路径：专心收集正确的训练和评估数据，不用先成为算法专家。</p>
+<p>Agentic 应用多起来之后，客户要训的任务越来越复杂。比如一家企业要做定制的编码 Agent。让模型学会检查仓库、调用工具、对测试失败做出反应，再修改自己提交的变更，这很难。模型要在环境里多轮行动，训练程序得协调这个环境、给结果打分，还要决定哪些经验进入训练数据。</p>
+<p>做这类负载的团队通常来自两个方向，各自撞上不同的墙。</p>
+<p>**从 Managed Training 过来：需要更多控制。**托管作业拿你的数据和设置，端到端跑一个受支持的方法。训练逻辑本身成为差异点时，它就不够用了：</p>
+<ul>
+<li>自定义 reward。用自己的代码打分，比如跑测试套件，或把几个 grader 合成一个信号。</li>
+<li>训练环境。每次 rollout 和更新之间，在接近生产的沙箱里执行真实工具调用和多轮交互。</li>
+<li>课程（curricula）。编排不同阶段，比如先 SFT 再 RL，或者随着模型变强调整数据配比和难度。</li>
+</ul>
+<p>这些都要求你的代码跑在循环里，比配置式作业提供的 API 更底层。</p>
+<p>**从自建栈过来：需要 GPU，而且要跑得好。**用 TRL、verl、prime-rl 这类开源框架做后训练的团队已经有控制权，挑战在下面的基础设施：</p>
+<ul>
+<li>获取。凑够加速器容量很难，模型越大越难，实验要跑的时候容量常常没有。</li>
+<li>效率。RL 运行在采样和训练之间交替。让两边都忙起来、调分布式配置、从失败中恢复，都是持续的工程工作。</li>
+<li>成本。预留的 GPU 按小时计费，不管它是在忙，还是在等环境或 reward 计算。</li>
+</ul>
+<p>Programmed Training 为这两类团队而做。循环级控制留在你自己的 Python 里，每个操作背后的 GPU 由 Foundry 提供并运行，按循环处理的 token 计费。更多场景见 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/overview?WT.mc_id=AI-MVP-5003172#when-to-use-it">什么时候用 Programmed Training</a>。</p>
+<h2 id="五个可组合的-gpu-操作">五个可组合的 GPU 操作</h2>
+<p>现代后训练方法大多由同样的几步构成：生成回答、把它变成学习信号、计算梯度、更新权重。监督微调、偏好学习、蒸馏和强化学习的主要区别，在于训练数据从哪来、loss 怎么算。Programmed Training 把这些共同步骤暴露成五个操作，跑在 Foundry 管理的 GPU 上。你的 Python driver 把它们组合成需要的算法，从一次监督更新到多轮 RL 循环。</p>
+<p><a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/sdk-cheatsheet?WT.mc_id=AI-MVP-5003172">Fine-Tuning Sessions Python SDK</a>让每个操作彼此独立，中间发生什么由你的程序决定：</p>
+<table>
+	<thead>
+			<tr>
+					<th>操作</th>
+					<th>Foundry 执行什么</th>
+					<th>你的 driver 决定什么</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>sample</code></td>
+					<td>从选定的 sampler checkpoint 生成回答</td>
+					<td>用哪些 prompt、每个生成几条、是 rollout 还是评估</td>
+			</tr>
+			<tr>
+					<td><code>forward_backward</code></td>
+					<td>计算受支持的 objective 并累积梯度</td>
+					<td>用哪个 batch、哪个 loss、哪些 token 参与学习</td>
+			</tr>
+			<tr>
+					<td><code>optim_step</code></td>
+					<td>把累积的梯度应用到 LoRA 适配器</td>
+					<td>何时更新、用什么优化器设置</td>
+			</tr>
+			<tr>
+					<td><code>save_weights_for_sampler</code></td>
+					<td>用当前适配器刷新 sampler 权重</td>
+					<td>下一轮采样何时使用这次更新</td>
+			</tr>
+			<tr>
+					<td><code>save_weights</code></td>
+					<td>保存适配器和优化器状态</td>
+					<td>多久 checkpoint 一次，以便在兼容的会话里续训</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>一套操作，多种后训练方法</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>driver 如何组合这些操作</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>监督微调</td>
+					<td>在示范数据上用 <code>cross_entropy</code> 跑 <code>forward_backward</code>，再执行 <code>optim_step</code>。不需要采样。</td>
+			</tr>
+			<tr>
+					<td>强化学习</td>
+					<td><code>sample</code> 出 rollout，在 driver 里打分并计算优势，用 policy loss 跑 <code>forward_backward</code>，再执行 <code>optim_step</code>。下一轮前用 <code>save_weights_for_sampler</code> 刷新。</td>
+			</tr>
+			<tr>
+					<td>多轮与工具调用 RL</td>
+					<td>同样的循环，driver 在轮次之间协调工具调用和环境观察，并把观察排除在学习信号之外。</td>
+			</tr>
+			<tr>
+					<td>偏好学习</td>
+					<td>在 Python 里组合偏好 loss。cookbook 的自定义 loss helper 把服务的前向输出和 driver 计算的 loss 结合起来。</td>
+			</tr>
+			<tr>
+					<td>蒸馏</td>
+					<td>让 student 模型向 teacher 模型的回答学习，从 cookbook 的蒸馏 recipe 起步。</td>
+			</tr>
+	</tbody>
+</table>
+<p>SDK 提供 loss 原语：<code>loss_fn</code> 接受 <code>cross_entropy</code>、<code>importance_sampling</code>、<code>ppo</code>、<code>cispo</code> 和 <code>sapo</code>。其余算法由 driver 提供，包括分组、评分和优势计算。需要列表之外的 objective 时，cookbook 的自定义 loss helper 会把服务的前向输出和你用 Python 计算的可微 loss 组合起来；服务不接受上传任意训练代码。每种方法在 <a href="https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172">cookbook</a> 里都有起点，<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/concepts?WT.mc_id=AI-MVP-5003172#loss-functions-and-token-weights">关键概念</a> 讲了 loss 输入和 token 权重。</p>
+<p>最短的组合是一次监督更新：</p>
+<pre tabindex="0"><code>from azure.ai.finetuningsessions.models import AdamParams, LossFn
+
+session.forward_backward(batch, loss_fn=LossFn.CROSS_ENTROPY)
+session.optim_step(
+    AdamParams(
+        learning_rate=2e-5,
+        beta1=0.9,
+        beta2=0.95,
+        eps=1e-8,
+        weight_decay=0.0,
+    )
+)
+saved = session.save_weights(&#34;first-update&#34;)
+checkpoint = f&#34;{session.session_id}/{saved.checkpoint_id}&#34;
+</code></pre><p><em>这段代码假设 session 已认证并打开，tokenized batch 非空且按 SDK cheatsheet 准备好；优化器数值只是示例。</em></p>
+<h2 id="rl-示例逐步拆解">RL 示例，逐步拆解</h2>
+<p><a href="https://github.com/microsoft-foundry/fine-tuning/blob/main/programmed_training/docs/quickstart.md?WT.mc_id=AI-MVP-5003172#6-run-the-bounded-remote-workflow">quickstart 的数学 RL recipe</a>把五个操作组合成一次迭代：8 道题，每题采样 4 个答案，再根据每个答案在组内的相对表现学习。你的 Python 程序就是训练 driver：准备输入、给结果打分、决定下一步。模型和适配器状态由 Foundry 持有，它执行 driver 请求的每个操作。</p>
+<p>
+        <a data-fancybox="gallery" href="/uploads/2026-11-programmed-training-rl-loop.png">
+            <img class="mx-auto" alt="RL 循环里五个操作的组合：采样、打分、前向反向、优化步和权重保存，青色步骤由你的 driver 控制。" src="/uploads/2026-11-programmed-training-rl-loop.png" />
+        </a>
+    </p>
+<p>青色的步骤由你改。数据、reward、token mask、更新节奏和评估逻辑都归你。driver 可以跑在 CPU 上，包括你的笔记本。你加进来的 reward 模型或环境有自己的算力需求。完整顺序见 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/overview?WT.mc_id=AI-MVP-5003172#how-an-rl-loop-works">RL 循环如何工作</a>。</p>
+<h2 id="programmed-training-实战">Programmed Training 实战</h2>
+<p>想看自定义循环在真实 Agent 任务上的效果，可以读 <a href="https://www.trywhitney.com/journal/actor-meet-critic-rl-for-code-review?WT.mc_id=AI-MVP-5003172">Whitney AI 怎么用 Programmed Training 训练代码审查 Agent</a>。他们的 driver 拿每条 review 对照 PR 作者实际做出的修改来打分，然后在 Qwen3.8-27B 上先做监督微调、再做 RL。大约 250 个训练样本，调好的模型审查质量几乎翻倍，在高推理档位上略微胜过一个领先的前沿模型，同时少用 4.5 倍 token。</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>约 2 倍</strong>于基础模型的审查质量</td>
+					<td>比领先前沿模型少 <strong>4.5 倍</strong> token</td>
+					<td>约 <strong>250</strong> 个训练样本</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="managed-training-还是-programmed-training">Managed Training 还是 Programmed Training？</h2>
+<p>Managed Training 已经支持<a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reinforcement-fine-tuning?WT.mc_id=AI-MVP-5003172">带 grader 的强化微调（RFT）</a>，所以决定性问题变成了<strong>谁来跑循环</strong>。需要控制 rollout 收集、环境交互、batch 构造，或者更新与评估的时机，就选 Programmed Training。</p>
+<table>
+	<thead>
+			<tr>
+					<th>比较维度</th>
+					<th>Managed Training</th>
+					<th>Programmed Training</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>工作流</td>
+					<td>提交数据和设置，Foundry 运行训练作业</td>
+					<td>编写 Python driver，Foundry 执行模型操作</td>
+			</tr>
+			<tr>
+					<td>控制</td>
+					<td>受支持的超参数、数据集和 RFT grader</td>
+					<td>rollout、reward、loss、梯度累积、更新和 checkpoint</td>
+			</tr>
+			<tr>
+					<td>适合谁</td>
+					<td>使用受支持 SFT、DPO 或 RFT 工作流的团队（取决于模型）</td>
+					<td>构建自定义学习工作流或多轮环境交互的 ML 从业者</td>
+			</tr>
+	</tbody>
+</table>
+<p>两种方式都用 Foundry 管理的训练基础设施，模型适用范围不同。并排比较见<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview?WT.mc_id=AI-MVP-5003172#choose-your-training-approach">选择训练方式</a>。</p>
+<h2 id="模型与部署">模型与部署</h2>
+<h4 id="模型">模型</h4>
+<p>Programmed Training 发布时通过 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview?WT.mc_id=AI-MVP-5003172#training-types">Global</a> 支持 4 个开源模型，后续还会增加：</p>
+<ul>
+<li>Qwen3.8-27B</li>
+<li>Qwen3.6-35B-A3B</li>
+<li>gpt-oss-120b</li>
+<li>Muse-Glimmer-30B</li>
+</ul>
+<p>按需提供或即将推出的还有：</p>
+<ul>
+<li>Nemotron Ultra（按需提供）</li>
+<li>Nemotron Ultra，256K 上下文（按需提供）</li>
+<li>Muse-Glimmer-30B，128K 上下文（即将推出）</li>
+<li>Qwen3.8-27B，256K 上下文（即将推出）</li>
+</ul>
+<p>按需模型在申请预览访问时，请联系 Microsoft 客户团队。</p>
+<p>MAI-Code-2-Flash 将通过 Managed Training 支持 RFT，即将推出，不属于本次 Programmed Training 预览。</p>
+<h4 id="部署">部署</h4>
+<p>适配器可以对外服务后，用 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/deploy-fine-tuned-models?WT.mc_id=AI-MVP-5003172#deploy-with-managed-compute-preview">Managed Compute</a> 部署。Managed Compute 在专属 GPU 容量上运行匹配的基础模型和一个或多个兼容的 LoRA 适配器。使用 <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/adapter-deployment-overview?WT.mc_id=AI-MVP-5003172">Multi-LoRA 适配器部署</a>，多个适配器可以共享一个基础模型部署。</p>
+<p>部署和训练会话内的采样是两回事。选择训练和部署配置之前，先看<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview?WT.mc_id=AI-MVP-5003172#supported-models">模型兼容矩阵</a>。</p>
+<h2 id="定价按循环使用的-token-付费">定价：按循环使用的 token 付费</h2>
+<p>Programmed Training 分四类计量循环所做的工作：</p>
+<ul>
+<li>Prefill：未缓存的采样输入</li>
+<li>Cached prefill：由 prompt 缓存提供的输入</li>
+<li>Sampling：生成的输出</li>
+<li>Training：训练操作处理的 token</li>
+</ul>
+<p><strong>每百万 token 的美元标价：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>模型</th>
+					<th>Prefill</th>
+					<th>Cached prefill</th>
+					<th>Sampling</th>
+					<th>Training</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Qwen3.6-35B-A3B</td>
+					<td>$0.54</td>
+					<td>$0.108</td>
+					<td>$1.335</td>
+					<td>$1.177</td>
+			</tr>
+			<tr>
+					<td>Qwen3.8-27B</td>
+					<td>$1.86</td>
+					<td>$0.372</td>
+					<td>$5.595</td>
+					<td>$4.103</td>
+			</tr>
+			<tr>
+					<td>gpt-oss-120b</td>
+					<td>$0.33</td>
+					<td>$0.066</td>
+					<td>$0.84</td>
+					<td>$0.737</td>
+			</tr>
+			<tr>
+					<td>Muse-Glimmer-30B</td>
+					<td>$1.96</td>
+					<td>$0.392</td>
+					<td>$4.88</td>
+					<td>$5.86</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>注：价格反映发布时的费率，最新价格请看 <a href="https://aka.ms/oai/pricing?WT.mc_id=AI-MVP-5003172">Fine-Tuning 定价页</a>。</em></p>
+<h2 id="programmed-training-与-rl-environments你的循环建立在真实生产环境上">Programmed Training 与 RL Environments：你的循环，建立在真实生产环境上</h2>
+<blockquote>
+<p>**RL Environments（RLE）处于私有预览。**访问需要申请，与 Programmed Training 的公开预览分开。在更广泛可用之前，能力可能变化。</p>
+</blockquote>
+<p>后训练过去从标注数据集开始，现在可以从成功标准开始：你定义什么叫好结果，Agent 在接近生产的设置里练习，直到达到标准。</p>
+<p>上面的数学例子里，打分只有一行 Python：答案对，或者不对。对 Agent 来说，这一步就是大部分工作。回到文章开头的编码 Agent。给一次尝试打分，你需要一个处于已知状态的仓库、Agent 真正会用的工具、一个隔离的执行位置，以及一个能分辨正确修改和“看起来正确”的修改的 grader。然后 batch 里每个 rollout 都要并行地再来一遍。</p>
+<p>Programmed Training 刻意把这部分留给 driver，接住它的是 RL Environments：托管沙箱，Agent 像在生产里一样完成任务，被打分，然后改进。</p>
+<h4 id="rle-怎么工作">RLE 怎么工作</h4>
+<ul>
+<li>环境（environment）是一组带版本的任务，加上给每次尝试打分的 grader。</li>
+<li>harness 是 Agent 在任务上行动的方式：system prompt、工具，以及围绕模型决定下一步的控制循环。</li>
+<li>rollout 把两者放在一起：一个模型、一个 harness，在一个全新的隔离沙箱里尝试环境中的一个任务，然后由环境给结果打分。</li>
+<li>每次 rollout 返回两样东西：trajectory（模型调用、工具调用、重试和最终状态）和 grader 给出的 reward。</li>
+</ul>
+<p>**用任意 harness 跑 rollout。**用你生产里已经在跑的 harness 和它自己的工具。可以是预置 harness，比如用于 Harbor 风格编码任务的 OpenCode，也可以是你现有的 Agent，托管在 Foundry 或其他云上，把 RLE 指过去就行。</p>
+<p>还没有 harness？搭一个 OpenEnv 风格的环境，把工具和规则内置进去，RLE 就用这个环境和选定的模型跑 rollout。</p>
+<h4 id="两者怎么配合">两者怎么配合</h4>
+<p>Programmed Training 循环通过 RLE SDK 调用 <code>execute_rollout</code>。RLE 并行跑 rollout、打分，把 reward 和 trajectory 作为可直接使用的学习样本返回。之后的循环就是熟悉的那套：driver 把 reward 变成优势、构造 batch，Foundry 在无服务器 GPU 上跑 <code>forward_backward</code> 和 <code>optim_step</code>。</p>
+<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th>Programmed Training</th>
+					<th>RL Environments</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>状态</td>
+					<td>公开预览</td>
+					<td>私有预览</td>
+			</tr>
+			<tr>
+					<td>给你什么</td>
+					<td>学习循环的控制：reward、loss、采样和更新时机</td>
+					<td>你可选 harness 里可复用的任务、工具和可验证评分</td>
+			</tr>
+			<tr>
+					<td>Foundry 跑什么</td>
+					<td>无服务器 GPU 上的模型操作和 LoRA 更新</td>
+					<td>隔离托管沙箱里的并发 rollout</td>
+			</tr>
+			<tr>
+					<td>返回什么</td>
+					<td>样本、log probability 和更新后的适配器权重</td>
+					<td>每次 rollout 的 reward 和完整 trajectory</td>
+			</tr>
+	</tbody>
+</table>
+<h4 id="为什么要一起用">为什么要一起用</h4>
+<ul>
+<li>训练能带到生产。带现有 Agent、预置 harness 或自己的循环进来。Agent 在它实际发布的 harness 里练习，而不是带 mock 工具的简化副本。</li>
+<li>为整个任务打分，不只看答案。grader 既评结果也评过程：工具调用、重试与恢复、Agent 最后留下的状态。</li>
+<li>评估和训练共用一个环境。同一个带版本的环境两边都用，训练前后的结果可以直接比较。</li>
+<li>不用自己搭也能扩展。rollout 并行运行，内置和预置 harness 的沙箱由 RLE 管理。</li>
+<li>rollout 完全可追踪。打开任意 rollout 的 trace，能看到每次工具调用、调用的子 Agent、消耗的 token 和获得的 reward。trace 可以并排比较，reward 图可以跨运行追踪。内置 skill 帮你在规模上分析 rollout，在 reward hacking 影响模型之前发现它。</li>
+</ul>
+<p>两者互不依赖。Programmed Training 可以用 driver 能跑的任何环境和 reward 代码；RLE 也能配合 Managed Training，由 Foundry 替你跑 RL 循环。合起来覆盖 Agent 训练的两半：你编排模型怎么学，RLE 把学的东西落到真实任务、工具和你定义的成功标准上。</p>
+<p>想试 RL Environments，可以<a href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR-_nlgNmKWJIkOy-f9YRTjRUOU02TzY4WVNVOVhRRVdKSzg4QjVWWDRTUy4u&amp;route=shorturl&amp;WT.mc_id=AI-MVP-5003172">申请私有预览访问</a>，并说明你的团队和场景。</p>
+<h2 id="上手">上手</h2>
+<p>三步从拿到访问到跑起第一个自定义训练循环：</p>
+<ol>
+<li>**申请访问。**填写<a href="https://aka.ms/foundry-interactive-training-signup?WT.mc_id=AI-MVP-5003172">访问申请表</a>。批准后，在<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/overview?WT.mc_id=AI-MVP-5003172#supported-global-training-regions">受支持区域</a>使用 Foundry 项目，并给自己分配 <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry?WT.mc_id=AI-MVP-5003172">Foundry User 角色</a>。</li>
+<li><strong>跑 quickstart。</strong><a href="https://github.com/microsoft-foundry/fine-tuning/blob/main/programmed_training/docs/quickstart.md?WT.mc_id=AI-MVP-5003172">quickstart</a> 带你安装 cookbook、用 Azure CLI 登录，端到端跑一个小型数学 RL recipe。</li>
+<li>**改成你自己的。**用 <a href="https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172">cookbook</a> 的 recipe 换成自己的数据或 reward 函数，扩大规模之前先和留出的 baseline 比较。</li>
+</ol>
+<p>完整内容见 <a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/programmed-training/overview?WT.mc_id=AI-MVP-5003172">Programmed Training 概览</a>和<a href="https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/programmed-training/concepts?WT.mc_id=AI-MVP-5003172">关键概念</a>。</p>
+<p><strong>想写自己的循环？<a href="https://aka.ms/foundry-interactive-training-signup?WT.mc_id=AI-MVP-5003172">申请 Programmed Training 预览访问</a>。</strong></p>
+
+        </div>
+
+        
+<div class="post-archive">
+    <ul class="post-copyright">
+        <li><strong>本文作者：</strong><a rel="author" href="https://beanhsiang.github.io/">BeanHsiang</a></li>
+        <li style="word-break:break-all"><strong>本文链接：</strong><a href="https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/">https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/</a></li>
+        <li><strong>版权声明：</strong>本作品采用<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">知识共享署名-非商业性使用-禁止演绎 4.0 国际许可协议</a>. 进行许可，非商业转载请注明出处（作者，原文链接），商业转载请联系作者获得授权。</li>
+    </ul>
+</div>
+<br/>
+
+
+
+        
+
+<div class="post-archive">
+    <h2>相关文章</h2>
+    <ul class="listing">
+        
+        <li><a href="/post/2026-12-07-observe-and-improve-agents-built-outside-foundry/">在 Foundry 之外构建的 Agent，如何观测和改进</a></li>
+        
+        <li><a href="/post/2026-12-03-external-agents-in-microsoft-foundry-are-now-generally-available/">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a></li>
+        
+        <li><a href="/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a></li>
+        
+        <li><a href="/post/2026-11-11-new-microsoft-copilot-harness-more-power-token-efficiency-and-control-for-agents-in-foundry/">Microsoft Copilot Harness：让 Foundry 的 agent 能干活、省 token、还管得住</a></li>
+        
+        <li><a href="/post/2026-11-10-from-python-agents-to-copilot-harness-putting-microsoft-foundry-to-the-test/">从 Python Agent 到 Copilot Harness：把 Microsoft Foundry 真跑一遍</a></li>
+        
+    </ul>
+</div>
+
+
+        <div class="post-meta meta-tags">
+            
+            <ul class="clearfix">
+                
+                <li><a href='/tags/Microsoft-Foundry' target="_blank">Microsoft Foundry</a></li>
+                
+            </ul>
+            
+        </div>
+    </article>
+    
+    
+
+    
+    
+    <div class="post bg-white">
+      <script src="https://utteranc.es/client.js"
+            repo= "BeanHsiang/Greedy"
+            issue-term="pathname"
+            theme="github-light"
+            crossorigin="anonymous"
+            async>
+      </script>
+    </div>
+    
+    
+    
+
+</div>
+
+                    <footer id="footer">
+    <div>
+        &copy; 2026 <a href="https://beanhsiang.github.io/">Innovation with tech By BeanHsiang</a>
+        
+    </div>
+    <br />
+    <div>
+        <div class="github-badge">
+            <a href="https://gohugo.io/" target="_black" rel="nofollow"><span class="badge-subject">Powered by</span><span class="badge-value bg-blue">Hugo</span></a>
+        </div>
+        <div class="github-badge">
+            <a href="https://github.com/flysnow-org/maupassant-hugo" target="_black"><span class="badge-subject">Theme</span><span class="badge-value bg-yellowgreen">Maupassant</span></a>
+        </div>
+    </div>
+</footer>
+
+
+    
+    
+    <script type="text/javascript">
+        window.MathJax = {
+            tex2jax: {
+                inlineMath: [['$', '$']],
+                processEscapes: true
+                },
+            TeX: {
+                extensions: ["color.js"]
+                }
+            };
+    </script>
+    <script src='//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML' async></script><script src="//cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<a id="rocket" href="#top"></a>
+<script type="text/javascript" src='/js/totop.js?v=0.0.0' async=""></script>
+
+<style type="text/css">
+div.highlight {
+    position: relative;
+    margin: 1em 0px;
+}
+
+.copy-code {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(78, 78, 78, 0.8);
+    border-radius: var(--radius);
+    padding: 0 5px;
+    font: inherit;
+    user-select: none;
+    cursor: pointer;
+    border: 0;
+    --radius: 8px;
+}
+
+div.highlight:hover .copy-code,pre:hover .copy-code {
+    display: block;
+}
+
+</style>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+
+
+    <script type="text/javascript" src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+
+
+
+
+                </div>
+
+                <div id="secondary">
+    <section class="widget">
+        <form id="search" action='https://beanhsiang.github.io/search' method="get" accept-charset="utf-8" target="_blank" _lpchecked="1">
+      
+      <input type="text" name="q" maxlength="20" placeholder="Search">
+      <input type="hidden" name="sitesearch" value="https://beanhsiang.github.io/">
+      <button type="submit" class="submit icon-search"></button>
+</form>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title">最近文章</h3>
+<ul class="widget-list">
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-16-how-microsoft-foundry-observes-evaluates-and-improves-your-agents-wherever-they-run/" title="Microsoft Foundry 如何观测、评估并改进你的智能体，无论它运行在哪里" target="_blank">Microsoft Foundry 如何观测、评估并改进你的智能体，无论它运行在哪里</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/" title="Programmed Training：循环你来写，GPU 交给 Foundry" target="_blank">Programmed Training：循环你来写，GPU 交给 Foundry</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-07-observe-and-improve-agents-built-outside-foundry/" title="在 Foundry 之外构建的 Agent，如何观测和改进" target="_blank">在 Foundry 之外构建的 Agent，如何观测和改进</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-05-personal-agent-same-agent-different-resources/" title="Personal Agent 这一年：Agent 没变，接进来的东西变了" target="_blank">Personal Agent 这一年：Agent 没变，接进来的东西变了</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-03-external-agents-in-microsoft-foundry-are-now-generally-available/" title="Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估" target="_blank">Microsoft Foundry 的外部 Agent 正式可用：不迁移代码，也能观测和评估</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-12-02-model-router-in-foundry-models-start-in-one-line-route-intelligently-evaluate-cost-and-quality/" title="Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量" target="_blank">Foundry Models 里的 model router：一行代码起步，智能路由，评估成本与质量</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-27-mbml-crowdsourcing_making_use_of_the_tweets/" title="[译]基于模型的机器学习 - 7.5 利用推文本身" target="_blank">[译]基于模型的机器学习 - 7.5 利用推文本身</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-22-mbml-crowdsourcing_communities_of_workers/" title="[译]基于模型的机器学习 - 7.4 工作者社群" target="_blank">[译]基于模型的机器学习 - 7.4 工作者社群</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-17-mbml-crowdsourcing_correcting_for_worker_biases/" title="[译]基于模型的机器学习 - 7.3 校正工作者的偏见" target="_blank">[译]基于模型的机器学习 - 7.3 校正工作者的偏见</a>
+    </li>
+    
+    <li>
+        <a href="https://beanhsiang.github.io/post/2026-11-12-mbml-crowdsourcing_trying_out_the_worker_model/" title="[译]基于模型的机器学习 - 7.2 试用工作者模型" target="_blank">[译]基于模型的机器学习 - 7.2 试用工作者模型</a>
+    </li>
+    
+</ul>
+    </section>
+
+    
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/categories/'>分类</a></h3>
+<ul class="widget-list">
+    
+    <li><a href="https://beanhsiang.github.io/categories/AI-Agent/">AI Agent (3)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Azure-AI/">Azure AI (39)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/FireUG/">FireUG (7)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/GitHub-Copilot/">GitHub Copilot (4)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Machine-Learning/">Machine Learning (1)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Microsoft-Foundry/">Microsoft Foundry (58)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/ML.NET/">ML.NET (8)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/Model-Based-Machine-Learning/">Model-Based Machine Learning (48)</a></li>
+    
+    <li><a href="https://beanhsiang.github.io/categories/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际 (10)</a></li>
+    
+</ul>
+    </section>
+
+    <section class="widget">
+        <h3 class="widget-title"><a href='/tags/'>标签</a></h3>
+<div class="tagcloud">
+    
+    <a href="https://beanhsiang.github.io/tags/.NET/">.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/A2A/">A2A</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agent/">Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Agentic-AI/">Agentic AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agent/">AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AI-Agents/">AI Agents</a>
+    
+    <a href="https://beanhsiang.github.io/tags/AutoGen/">AutoGen</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI/">Azure AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Agent/">Azure AI Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-AI-Search/">Azure AI Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Machine-Learning/">Azure Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-OpenAI/">Azure OpenAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Azure-Speech/">Azure Speech</a>
+    
+    <a href="https://beanhsiang.github.io/tags/CSnakes/">CSnakes</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Edge-AI/">Edge AI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Evaluation/">Evaluation</a>
+    
+    <a href="https://beanhsiang.github.io/tags/FireUG/">FireUG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Gemini/">Gemini</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GitHub-Copilot/">GitHub Copilot</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Governance/">Governance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o/">GPT-4o</a>
+    
+    <a href="https://beanhsiang.github.io/tags/GPT-4o-Realtime-Preview/">GPT-4o Realtime Preview</a>
+    
+    <a href="https://beanhsiang.github.io/tags/HydraFusion/">HydraFusion</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Machine-Learning/">Machine Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Magentic-One/">Magentic-One</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MarkItDown/">MarkItDown</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MCP/">MCP</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Entra-ID/">Microsoft Entra ID</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Microsoft-Foundry/">Microsoft Foundry</a>
+    
+    <a href="https://beanhsiang.github.io/tags/ML.NET/">ML.NET</a>
+    
+    <a href="https://beanhsiang.github.io/tags/MLX/">MLX</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Context-Protocol/">Model Context Protocol</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Model-Based/">Model-Based</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Multi-Agent/">Multi-Agent</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Olive/">Olive</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Performance/">Performance</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-3/">Phi-3</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Phi-4/">Phi-4</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Prompt-Engineering/">Prompt Engineering</a>
+    
+    <a href="https://beanhsiang.github.io/tags/PydanticAI/">PydanticAI</a>
+    
+    <a href="https://beanhsiang.github.io/tags/q-learning/">Q-Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAFT/">RAFT</a>
+    
+    <a href="https://beanhsiang.github.io/tags/RAG/">RAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Real-Time-API/">Real-Time API</a>
+    
+    <a href="https://beanhsiang.github.io/tags/reinforcement-learning/">Reinforcement Learning</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Kernel/">Semantic Kernel</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Semantic-Ranking/">Semantic Ranking</a>
+    
+    <a href="https://beanhsiang.github.io/tags/SLM/">SLM</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Speech-Recognition/">Speech Recognition</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Transcribe/">Transcribe</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Vector-Search/">Vector Search</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VoiceRAG/">VoiceRAG</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VS-Code/">VS Code</a>
+    
+    <a href="https://beanhsiang.github.io/tags/VSCode/">VSCode</a>
+    
+    <a href="https://beanhsiang.github.io/tags/Websocket/">Websocket</a>
+    
+    <a href="https://beanhsiang.github.io/tags/%E7%A9%BF%E8%B6%8A%E4%BA%BA%E6%9C%BA%E8%9E%8D%E5%90%88%E4%B9%8B%E9%99%85/">穿越人机融合之际</a>
+    
+</div>
+    </section>
+
+    
+<section class="widget">
+    <h3 class="widget-title">友情链接</h3>
+    <ul class="widget-list">
+        
+        <li>
+            <a target="_blank" href="https://fireusergroup.com/" title="FireUG">FireUG 技术社区</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://space.bilibili.com/545713776" title="FireUG 技术社区 - B 站">FireUG 技术社区 - B 站</a>
+        </li>
+        
+        <li>
+            <a target="_blank" href="https://www.douyin.com/user/MS4wLjABAAAAYGG_Q3--hpBKc7rq2h-slFNFObDCmrxYc8OF2tl_mV4" title="火油鸡">火油鸡</a>
+        </li>
+        
+    </ul>
+</section>
+
+
+    <section class="widget">
+        <h3 class="widget-title">其它</h3>
+        <ul class="widget-list">
+            <li><a href="https://beanhsiang.github.io/index.xml">文章 RSS</a></li>
+        </ul>
+    </section>
+</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

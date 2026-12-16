@@ -10,9 +10,30 @@
 		
 		
 		
-			<lastBuildDate>Sat, 05 Dec 2026 12:00:00 +0800</lastBuildDate>
+			<lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://beanhsiang.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Microsoft Foundry 如何观测、评估并改进你的智能体，无论它运行在哪里</title>
+				<link>https://beanhsiang.github.io/post/2026-12-16-how-microsoft-foundry-observes-evaluates-and-improves-your-agents-wherever-they-run/</link>
+				<pubDate>Wed, 16 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://beanhsiang.github.io/post/2026-12-16-how-microsoft-foundry-observes-evaluates-and-improves-your-agents-wherever-they-run/</guid>
+				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/20261216141443-c3c448fff9554c7081e3e361ecb7b6f3.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;&#34; src=&#34;https://beanhsiang.github.io/uploads/20261216141443-c3c448fff9554c7081e3e361ecb7b6f3.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;你的 agent 把所有 demo 都跑通了。上线两周之后，某个工具调用开始超时，token 用量慢慢往上爬，还有几位客户拿到了语气笃定、内容却错误的回答。直到有人提了支持工单，问题才被发现。&lt;/p&gt;&#xA;&lt;p&gt;这就是跑起一个 AI agent 和真正运营一个 AI agent 之间的差距。Ignite 2026 之后发布的一系列能力，让 Microsoft Foundry 能把这个差距从头到尾补齐：它观察 agent 做了什么，给它做得怎么样打分，再提出经过验证的改进方案。agent 是在 Foundry 里构建的，还是跑在其他云或本地环境，这套能力都成立。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Programmed Training：循环你来写，GPU 交给 Foundry</title>
+				<link>https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/</link>
+				<pubDate>Tue, 08 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://beanhsiang.github.io/post/2026-12-08-programmed-training-you-write-the-loop-foundry-runs-the-gpus/</guid>
+				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-programmed-training-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：Programmed Training&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-programmed-training-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/programmed-training-you-write-the-loop-foundry-runs-the-gpus/4573299?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 coreyhill。原文发布于 2026 年 11 月 18 日，版本 2.0。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的 Programmed Training 进入公开预览。你写训练循环，Foundry 负责跑 GPU。&lt;/p&gt;&#xA;&lt;p&gt;它给开发者一套 Python API，用来编写自定义训练 recipe：采样什么、怎么给回答打分、什么时候更新模型权重，都由你的代码决定。预览内容包括 &lt;a href=&#34;https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/interactive-post-training/sdk-cheatsheet?WT.mc_id=AI-MVP-5003172&#34;&gt;Fine-Tuning Sessions Python SDK&lt;/a&gt;、公开的&lt;a href=&#34;https://github.com/microsoft-foundry/fine-tuning/tree/main/programmed_training?WT.mc_id=AI-MVP-5003172&#34;&gt;训练 recipe cookbook&lt;/a&gt;，以及对四个开放权重模型的 LoRA 训练：Qwen3.8-27B、Qwen3.6-35B-A3B、gpt-oss-120b 和 Muse-Glimmer-30B。Nemotron Ultra 可按需提供，包括一个 256K 上下文变体；Muse-Glimmer-30B 和 Qwen3.8-27B 的长上下文变体即将推出。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>在 Foundry 之外构建的 Agent，如何观测和改进</title>
+				<link>https://beanhsiang.github.io/post/2026-12-07-observe-and-improve-agents-built-outside-foundry/</link>
+				<pubDate>Mon, 07 Dec 2026 12:00:00 +0800</pubDate>
+				<guid>https://beanhsiang.github.io/post/2026-12-07-observe-and-improve-agents-built-outside-foundry/</guid>
+				<description>&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-observe-hero.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;Microsoft Foundry Blog 题图：观测和改进在 Foundry 之外构建的 Agent&#34; src=&#34;https://beanhsiang.github.io/uploads/2026-11-external-agents-observe-hero.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;题图来自 &lt;a href=&#34;https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/observe-and-improve-agents-built-outside-foundry/4574508?WT.mc_id=AI-MVP-5003172&#34;&gt;Microsoft Foundry Blog 原文&lt;/a&gt;，作者 katelynrothney。原文发布于 2026 年 11 月 18 日，版本 1.0。&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Agent 搭在 Foundry 外面，Foundry 还能帮上忙吗？能，而且不用迁移。&lt;/p&gt;&#xA;&lt;p&gt;Microsoft Foundry 的外部 Agent 功能已经正式可用。如果你的 Agent 跑在 Foundry 之外，并且会把 OpenTelemetry trace 发到 Application Insights，就可以&lt;a href=&#34;https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/register-external-agent?tabs=portal&amp;amp;WT.mc_id=AI-MVP-5003172&#34;&gt;把它注册到 Foundry，用这些 trace 做观测和评估&lt;/a&gt;。Agent 不用搬走，也不用重写。外部 Agent 注册、Agent trace 视图、Insights，以及对生产 trace 的持续评估，现在都已正式可用；文中其他能力仍在预览阶段，出现时会标注。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Personal Agent 这一年：Agent 没变，接进来的东西变了</title>
 				<link>https://beanhsiang.github.io/post/2026-12-05-personal-agent-same-agent-different-resources/</link>
@@ -1089,7 +1110,7 @@
 				<link>https://beanhsiang.github.io/post/2023-11-27-coding-with-github-copilot-in-vs-code/</link>
 				<pubDate>Mon, 27 Nov 2023 12:00:00 +0800</pubDate>
 				<guid>https://beanhsiang.github.io/post/2023-11-27-coding-with-github-copilot-in-vs-code/</guid>
-				<description>&lt;p&gt;在 AI 加持下的代码助手已经有很多了，如果你使用的是 VS Code，那么推荐安装 GitHub Copilot 来提升编码的效率。GitHub Copilot 为多种语言和各种框架提供支持建议，相信用过后就再也离不开飞一般的体验了。&lt;/p&gt;&#xA;&lt;h2 id=&#34;安装扩展&#34;&gt;安装扩展&lt;/h2&gt;&#xA;&lt;p&gt;在左侧点击扩展栏，输入“github copilot”搜索进行安装。或者由此&lt;a href=&#34;#ZgotmplZ&#34;&gt;一键安装&lt;/a&gt;。&lt;/p&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://user-images.githubusercontent.com/3881276/292948584-a0ec29a8-34ff-42c2-a5f4-384763fb5874.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;image&#34; src=&#34;https://user-images.githubusercontent.com/3881276/292948584-a0ec29a8-34ff-42c2-a5f4-384763fb5874.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;em&gt;&lt;strong&gt;强烈建议把 Github Copilot Chat 安装上。&lt;/strong&gt;&lt;/em&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://user-images.githubusercontent.com/3881276/292949063-1e627051-2949-4056-8edf-838afe102fb0.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;image&#34; src=&#34;https://user-images.githubusercontent.com/3881276/292949063-1e627051-2949-4056-8edf-838afe102fb0.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;</description>
+				<description>&lt;p&gt;在 AI 加持下的代码助手已经有很多了，如果你使用的是 VS Code，那么推荐安装 GitHub Copilot 来提升编码的效率。GitHub Copilot 为多种语言和各种框架提供支持建议，相信用过后就再也离不开飞一般的体验了。&lt;/p&gt;&#xA;&lt;h2 id=&#34;安装扩展&#34;&gt;安装扩展&lt;/h2&gt;&#xA;&lt;p&gt;在左侧点击扩展栏，输入“github copilot”搜索进行安装。或者由此&lt;a href=&#34;vscode:extension/GitHub.copilot&#34;&gt;一键安装&lt;/a&gt;。&lt;/p&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://user-images.githubusercontent.com/3881276/292948584-a0ec29a8-34ff-42c2-a5f4-384763fb5874.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;image&#34; src=&#34;https://user-images.githubusercontent.com/3881276/292948584-a0ec29a8-34ff-42c2-a5f4-384763fb5874.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;em&gt;&lt;strong&gt;强烈建议把 Github Copilot Chat 安装上。&lt;/strong&gt;&lt;/em&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;&#xA;        &lt;a data-fancybox=&#34;gallery&#34; href=&#34;https://user-images.githubusercontent.com/3881276/292949063-1e627051-2949-4056-8edf-838afe102fb0.png&#34;&gt;&#xA;            &lt;img class=&#34;mx-auto&#34; alt=&#34;image&#34; src=&#34;https://user-images.githubusercontent.com/3881276/292949063-1e627051-2949-4056-8edf-838afe102fb0.png&#34; /&gt;&#xA;        &lt;/a&gt;&#xA;    &lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>新加入 Azure AI Model Catalog 的模型</title>
